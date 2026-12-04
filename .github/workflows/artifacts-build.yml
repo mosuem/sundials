@@ -462,18 +462,18 @@ jobs:
           root="$PWD"
           if [[ "$RUNNER_OS" == "Windows" ]]; then root="$(cygpath -m "$PWD")"; fi
           mkdir -p consumer/bin
-          cp sundials/example/sundials_example.dart consumer/bin/main.dart
+          cp sundials/example/sundials_solvers_example.dart consumer/bin/main.dart
           cat > consumer/pubspec.yaml <<EOF
           name: sundials_consumer_smoke
           publish_to: none
           environment:
             sdk: '>=3.10.0 <4.0.0'
           dependencies:
-            sundials:
+            sundials_solvers:
               path: ${root}/sundials
           hooks:
             user_defines:
-              sundials:
+              sundials_solvers:
                 buildMode: local
                 localPath: ${root}/prebuilt
           EOF

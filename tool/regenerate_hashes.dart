@@ -6,9 +6,9 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:path/path.dart' as p;
-import 'package:sundials/src/hook_helpers/build_options.dart';
-import 'package:sundials/src/hook_helpers/fetcher.dart';
-import 'package:sundials/src/hook_helpers/target.dart';
+import 'package:sundials_solvers/src/hook_helpers/build_options.dart';
+import 'package:sundials_solvers/src/hook_helpers/fetcher.dart';
+import 'package:sundials_solvers/src/hook_helpers/target.dart';
 
 const String _defaultRepo = 'mosuem/sundials';
 const String _defaultOutputPath = 'lib/src/hook_helpers/hashes.dart';

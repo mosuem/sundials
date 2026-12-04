@@ -4,7 +4,7 @@
 /// Idiomatic Dart API for SUNDIALS ODE, DAE, and nonlinear algebraic solvers
 /// (CVODE/CVODES, ARKODE, IDA/IDAS, and KINSOL).
 ///
-/// For direct low-level `@Native` C bindings, import `package:sundials/ffi.dart`.
+/// For direct low-level `@Native` C bindings, import `package:sundials_solvers/ffi.dart`.
 library;
 
 export 'src/arkode.dart';

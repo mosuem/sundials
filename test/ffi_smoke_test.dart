@@ -4,7 +4,7 @@
 import 'dart:ffi' as ffi;
 
 import 'package:ffi/ffi.dart';
-import 'package:sundials/ffi.dart';
+import 'package:sundials_solvers/ffi.dart';
 import 'package:test/test.dart';
 
 /// Exact IEEE-754 double value of `exp(-1.0)`.

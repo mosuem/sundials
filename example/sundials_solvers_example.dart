@@ -4,7 +4,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:sundials/sundials.dart';
+import 'package:sundials_solvers/sundials_solvers.dart';
 
 void main() {
   // 1. Linked SUNDIALS library version.

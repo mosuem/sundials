@@ -6,10 +6,11 @@ import 'dart:io';
 import 'package:code_assets/code_assets.dart';
 import 'package:hooks/hooks.dart';
 import 'package:meta/meta.dart';
-import 'package:sundials/src/hook_helpers/build_options.dart';
-import 'package:sundials/src/hook_helpers/fetcher.dart';
-import 'package:sundials/src/hook_helpers/hashes.dart' show fileHashes, version;
-import 'package:sundials/src/hook_helpers/target.dart';
+import 'package:sundials_solvers/src/hook_helpers/build_options.dart';
+import 'package:sundials_solvers/src/hook_helpers/fetcher.dart';
+import 'package:sundials_solvers/src/hook_helpers/hashes.dart'
+    show fileHashes, version;
+import 'package:sundials_solvers/src/hook_helpers/target.dart';
 
 /// Entry point for the `sundials` native build hook.
 Future<void> main(List<String> args) => runSundialsBuildHook(args);
@@ -33,7 +34,7 @@ Future<void> runSundialsBuildHook(
     final codeConfig = input.config.code;
     if (codeConfig.linkModePreference == LinkModePreference.static) {
       throw UnsupportedError(
-        'package:sundials currently supports dynamic linking only '
+        'package:sundials_solvers currently supports dynamic linking only '
         '(LinkModePreference.static is unsupported).',
       );
     }

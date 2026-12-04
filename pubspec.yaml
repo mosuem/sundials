@@ -1,4 +1,4 @@
-name: sundials
+name: sundials_solvers
 description: >-
   SUNDIALS for Dart - raw FFI bindings and an ODE, DAE, and nonlinear solver
   API (CVODES, ARKODE, IDAS, KINSOL), with the native library shipped as a

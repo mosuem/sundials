@@ -72,7 +72,7 @@ jobs:
 
           hooks:
             user_defines:
-              sundials:
+              sundials_solvers:
                 buildMode: local
                 localPath: /tmp/sundials-lib
           EOF

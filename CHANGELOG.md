@@ -1,7 +1,7 @@
 ## 0.1.0
 
-- Initial release of `sundials` for Dart (targeting SUNDIALS 7.9.0).
-- Raw `@Native` FFI bindings (`package:sundials/ffi.dart`) covering SUNDIALS
+- Initial release of `sundials_solvers` for Dart (targeting SUNDIALS 7.9.0).
+- Raw `@Native` FFI bindings (`package:sundials_solvers/ffi.dart`) covering SUNDIALS
   core (`SUNContext`, `N_Vector`, `SUNMatrix`, `SUNLinearSolver`,
   `SUNNonlinearSolver`, `SUNAdaptController`, `SUNMemoryHelper`,
   `SUNDomEigEstimator`, `SUNAdjointCheckpointScheme`), CVODES, ARKODE

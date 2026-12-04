@@ -1,7 +1,7 @@
-# sundials
+# sundials_solvers
 
-[![pub package](https://img.shields.io/pub/v/sundials.svg)](https://pub.dev/packages/sundials)
-[![pub points](https://img.shields.io/pub/points/sundials)](https://pub.dev/packages/sundials/score)
+[![pub package](https://img.shields.io/pub/v/sundials_solvers.svg)](https://pub.dev/packages/sundials_solvers)
+[![pub points](https://img.shields.io/pub/points/sundials_solvers)](https://pub.dev/packages/sundials_solvers/score)
 [![CI](https://github.com/mosuem/sundials/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mosuem/sundials/actions/workflows/ci.yml)
 [![Binaries](https://github.com/mosuem/sundials/actions/workflows/artifacts-build.yml/badge.svg?branch=main)](https://github.com/mosuem/sundials/actions/workflows/artifacts-build.yml)
 [![Update SUNDIALS](https://github.com/mosuem/sundials/actions/workflows/upstream-update.yml/badge.svg)](https://github.com/mosuem/sundials/actions/workflows/upstream-update.yml)
@@ -14,7 +14,7 @@ through Dart native code assets. Licensed under BSD-3-Clause.
 
 ## Features
 
-- A high-level API in `package:sundials/sundials.dart` covering CVODES (BDF and
+- A high-level API in `package:sundials_solvers/sundials_solvers.dart` covering CVODES (BDF and
   Adams-Moulton ODE solvers), ARKODE (explicit, implicit, and IMEX Runge-Kutta
   methods), IDAS (DAE solver with `calcIc` for consistent initial conditions),
   and KINSOL (Newton, line-search, Picard, and fixed-point nonlinear solvers
@@ -28,11 +28,11 @@ through Dart native code assets. Licensed under BSD-3-Clause.
 - Isolate safety through per-solver `SUNContext` instances.
 - Raw FFI bindings for SUNDIALS core, NVector, SUNMatrix, SUNLinearSolver,
   SUNNonlinearSolver, SUNAdaptController, CVODES, ARKODE, IDAS, and KINSOL in
-  `package:sundials/ffi.dart`.
+  `package:sundials_solvers/ffi.dart`.
 
 ## Build hook modes
 
-The build hook is configured under `hooks.user_defines.sundials`:
+The build hook is configured under `hooks.user_defines.sundials_solvers`:
 
 - `fetch` (default) downloads the prebuilt shared library from the
   `mosuem/sundials` GitHub releases and verifies its SHA-256.
@@ -47,7 +47,7 @@ To use a system install:
 # pubspec.yaml of the application (or workspace root)
 hooks:
   user_defines:
-    sundials:
+    sundials_solvers:
       buildMode: system
       # Optional override (library name or absolute path):
       # library: /usr/local/lib/libsundials.so
@@ -58,7 +58,7 @@ To bundle a local build:
 ```yaml
 hooks:
   user_defines:
-    sundials:
+    sundials_solvers:
       buildMode: local
       localPath: path/to/libs/
       # Or specify the file directly:
@@ -110,11 +110,11 @@ publishing. To release other changes, run `release.yml` by hand.
 ## Example
 
 A runnable tour is in
-[`example/sundials_example.dart`](example/sundials_example.dart)
-(`dart run example/sundials_example.dart`).
+[`example/sundials_solvers_example.dart`](example/sundials_solvers_example.dart)
+(`dart run example/sundials_solvers_example.dart`).
 
 ```dart
-import 'package:sundials/sundials.dart';
+import 'package:sundials_solvers/sundials_solvers.dart';
 
 void main() {
   final result = solveOde(

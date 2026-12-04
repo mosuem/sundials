@@ -10,10 +10,10 @@ import 'package:code_assets/code_assets.dart';
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:hooks/hooks.dart';
 import 'package:path/path.dart' as p;
-import 'package:sundials/src/hook_helpers/build_options.dart';
-import 'package:sundials/src/hook_helpers/fetcher.dart';
-import 'package:sundials/src/hook_helpers/hashes.dart' as manifest;
-import 'package:sundials/src/hook_helpers/target.dart';
+import 'package:sundials_solvers/src/hook_helpers/build_options.dart';
+import 'package:sundials_solvers/src/hook_helpers/fetcher.dart';
+import 'package:sundials_solvers/src/hook_helpers/hashes.dart' as manifest;
+import 'package:sundials_solvers/src/hook_helpers/target.dart';
 import 'package:test/test.dart';
 
 import '../hook/build.dart' as build_hook;
@@ -107,7 +107,7 @@ CodeConfig _makeCodeConfig({
     final inputBuilder = BuildInputBuilder()
       ..setupShared(
         packageRoot: Directory.current.uri,
-        packageName: 'sundials',
+        packageName: 'sundials_solvers',
         outputFile: tempDir.uri.resolve('output.json'),
         outputDirectoryShared: tempDir.uri,
       )
@@ -161,7 +161,7 @@ Future<BuildOutput> _invokeHookWithSharedDir({
   final inputBuilder = BuildInputBuilder()
     ..setupShared(
       packageRoot: Directory.current.uri,
-      packageName: 'sundials',
+      packageName: 'sundials_solvers',
       outputFile: outputFile,
       outputDirectoryShared: outputDirectoryShared,
       userDefines: userDefines,
@@ -400,7 +400,10 @@ void main() {
         check: (input, output) {
           expect(output.assets.code, hasLength(1));
           final asset = output.assets.code.single;
-          expect(asset.id, equals('package:sundials/$sundialsAssetName'));
+          expect(
+            asset.id,
+            equals('package:sundials_solvers/$sundialsAssetName'),
+          );
           expect(asset.file, isNull);
           expect(
             asset.linkMode,
@@ -580,7 +583,10 @@ void main() {
           check: (input, output) {
             expect(output.assets.code, hasLength(1));
             final asset = output.assets.code.single;
-            expect(asset.id, equals('package:sundials/$sundialsAssetName'));
+            expect(
+              asset.id,
+              equals('package:sundials_solvers/$sundialsAssetName'),
+            );
             expect(asset.linkMode, equals(DynamicLoadingBundled()));
             expect(
               p.basename(asset.file!.toFilePath()),
@@ -1019,7 +1025,10 @@ void main() {
 
             expect(output.assets.code, hasLength(1));
             final asset = output.assets.code.single;
-            expect(asset.id, equals('package:sundials/$sundialsAssetName'));
+            expect(
+              asset.id,
+              equals('package:sundials_solvers/$sundialsAssetName'),
+            );
             expect(asset.linkMode, equals(DynamicLoadingBundled()));
             expect(
               p.basename(asset.file!.toFilePath()),

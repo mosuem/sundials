@@ -5,7 +5,7 @@ import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:sundials/sundials.dart';
+import 'package:sundials_solvers/sundials_solvers.dart';
 import 'package:test/test.dart';
 
 final class _TestCallbackException implements Exception {

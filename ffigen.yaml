@@ -5,7 +5,7 @@ description: >-
   IDAS, and KINSOL).
 output: 'lib/src/bindings/sundials_bindings.g.dart'
 ffi-native:
-  asset-id: 'package:sundials/src/bindings/sundials_bindings.g.dart'
+  asset-id: 'package:sundials_solvers/src/bindings/sundials_bindings.g.dart'
 exclude-all-by-default: true
 sort: true
 silence-enum-warning: true

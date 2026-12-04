@@ -7,7 +7,7 @@ import 'package:meta/meta.dart';
 /// Relative code asset name for the unified SUNDIALS native bindings.
 const String sundialsAssetName = 'src/bindings/sundials_bindings.g.dart';
 
-/// Supported native build/distribution target for `package:sundials`.
+/// Supported native build/distribution target for `package:sundials_solvers`.
 @immutable
 final class SundialsTarget {
   /// Stable release target identifier (e.g. `linux-x64`, `ios-arm64-sim`).

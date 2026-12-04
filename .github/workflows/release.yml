@@ -69,7 +69,7 @@ jobs:
           title: Release ${{ steps.version.outputs.release }}
           body: >-
             Releases version ${{ steps.version.outputs.release }} of
-            `sundials`. Once this is merged, `release.yml` tags it and
+            `sundials_solvers`. Once this is merged, `release.yml` tags it and
             `publish.yaml` publishes it to pub.dev.
           labels: release
           delete-branch: true

@@ -10,7 +10,7 @@ import 'package:meta/meta.dart';
 const String defaultReleaseBaseUrl =
     'https://github.com/mosuem/sundials/releases/download';
 
-/// Native library resolution mode for `package:sundials`.
+/// Native library resolution mode for `package:sundials_solvers`.
 enum SundialsBuildMode {
   /// Download prebuilt binaries from pinned GitHub Releases with SHA-256
   /// verification.
@@ -23,7 +23,7 @@ enum SundialsBuildMode {
   local,
 }
 
-/// Parsed user-defines controlling `package:sundials` `hook/build.dart`.
+/// Parsed user-defines controlling `package:sundials_solvers` `hook/build.dart`.
 @immutable
 final class SundialsBuildOptions {
   /// Selected native library resolution mode.
@@ -50,7 +50,7 @@ final class SundialsBuildOptions {
     this.localLibraryPath,
   });
 
-  /// Parses `hooks.user_defines.sundials` with strict validation.
+  /// Parses `hooks.user_defines.sundials_solvers` with strict validation.
   ///
   /// Defaults to [SundialsBuildMode.fetch] only when `buildMode` is omitted
   /// (`null`). Throws [FormatException] with actionable configuration
@@ -225,13 +225,13 @@ final class SundialsBuildOptions {
       '''
 $detail
 
-Configure `sundials` build mode in your root pubspec.yaml:
+Configure `sundials_solvers` build mode in your root pubspec.yaml:
 
 * fetch (default): Download prebuilt binaries from GitHub Releases with SHA-256 verification.
 ```yaml
 hooks:
   user_defines:
-    sundials:
+    sundials_solvers:
       buildMode: fetch
 ```
 
@@ -239,7 +239,7 @@ hooks:
 ```yaml
 hooks:
   user_defines:
-    sundials:
+    sundials_solvers:
       buildMode: system
       # Optional library name or absolute path override:
       # library: libsundials.so
@@ -249,7 +249,7 @@ hooks:
 ```yaml
 hooks:
   user_defines:
-    sundials:
+    sundials_solvers:
       buildMode: local
       localPath: path/to/libs/
       # Or specify the file explicitly:
