@@ -11,3 +11,4 @@
   Android, and iOS.
 - High-level Dart API for ODE, DAE, forward sensitivity, and nonlinear system
   solving.
+- Use the prebuilt libraries of `binaries-7.9.0-20261204-529bc2420575`.
