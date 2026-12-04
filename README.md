@@ -7,111 +7,38 @@
 [![Update SUNDIALS](https://github.com/mosuem/sundials/actions/workflows/upstream-update.yml/badge.svg)](https://github.com/mosuem/sundials/actions/workflows/upstream-update.yml)
 [![Publish](https://github.com/mosuem/sundials/actions/workflows/publish.yaml/badge.svg)](https://github.com/mosuem/sundials/actions/workflows/publish.yaml)
 
-Dart bindings for [SUNDIALS](https://computing.llnl.gov/projects/sundials) 7.9.0
-from Lawrence Livermore National Laboratory (CVODES, ARKODE, IDAS, and KINSOL),
-plus a high-level solver API on top of them. The native library is shipped
-through Dart native code assets. Licensed under BSD-3-Clause.
+ODE, DAE, and nonlinear equation solvers for Dart, backed by
+[SUNDIALS](https://computing.llnl.gov/projects/sundials) (CVODES, ARKODE,
+IDAS, and KINSOL). Prebuilt libraries for all platforms ship through Dart
+native assets, so `dart pub add sundials_solvers` is all it takes - no system
+install needed.
 
-## Features
+## Why sundials_solvers?
 
-- A high-level API in `package:sundials_solvers/sundials_solvers.dart` covering CVODES (BDF and
-  Adams-Moulton ODE solvers), ARKODE (explicit, implicit, and IMEX Runge-Kutta
-  methods), IDAS (DAE solver with `calcIc` for consistent initial conditions),
-  and KINSOL (Newton, line-search, Picard, and fixed-point nonlinear solvers
-  with Anderson acceleration).
-- Linear solvers for dense, banded, and matrix-free Krylov methods (SPGMR,
-  SPFGMR, SPBCGS, and SPTFQMR).
-- Rootfinding and optional analytical Jacobian callbacks.
-- Zero-copy `Float64List` views over native `N_Vector` storage. Native memory is
-  freed by a `NativeFinalizer`, or earlier by calling `dispose()`, which is safe
-  to call more than once.
-- Isolate safety through per-solver `SUNContext` instances.
-- Raw FFI bindings for SUNDIALS core, NVector, SUNMatrix, SUNLinearSolver,
-  SUNNonlinearSolver, SUNAdaptController, CVODES, ARKODE, IDAS, and KINSOL in
+- Covers the four core SUNDIALS solvers: CVODES (stiff BDF and non-stiff
+  Adams-Moulton ODEs), ARKODE (explicit, implicit, and IMEX Runge-Kutta),
+  IDAS (differential-algebraic equations with `calcIc` for consistent initial
+  conditions), and KINSOL (Newton, line-search, Picard, and fixed-point
+  nonlinear solvers with Anderson acceleration).
+- Dense, banded, and matrix-free Krylov linear solvers (SPGMR, SPFGMR, SPBCGS,
+  and SPTFQMR), with optional analytical Jacobian and rootfinding callbacks.
+- One-shot helpers such as `solveOde` and `solveNonlinear`, plus reusable
+  solver instances (`CvodeSolver`, `ArkodeSolver`, `IdaSolver`,
+  `KinsolSolver`) with zero-copy `Float64List` views over native `N_Vector`
+  storage, freed by a finalizer or earlier with `dispose()`.
+- Solvers can run concurrently across isolates, as each solver uses its own
+  `SUNContext`.
+- Raw bindings to SUNDIALS core, NVector, SUNMatrix, SUNLinearSolver,
+  SUNNonlinearSolver, CVODES, ARKODE, IDAS, and KINSOL in
   `package:sundials_solvers/ffi.dart`.
+- A differential test suite checks the solvers against SciPy and analytical
+  solutions.
 
-## Build hook modes
+## Quick start
 
-The build hook is configured under `hooks.user_defines.sundials_solvers`:
-
-- `fetch` (default) downloads the prebuilt shared library from the
-  `mosuem/sundials` GitHub releases and verifies its SHA-256.
-- `system` loads the `sundials` shared library installed on the system
-  (`DynamicLoadingSystem`), with an optional `library` override.
-- `local` bundles a locally built shared library from `localPath` (directory) or
-  `localLibraryPath` (file).
-
-To use a system install:
-
-```yaml
-# pubspec.yaml of the application (or workspace root)
-hooks:
-  user_defines:
-    sundials_solvers:
-      buildMode: system
-      # Optional override (library name or absolute path):
-      # library: /usr/local/lib/libsundials.so
+```bash
+dart pub add sundials_solvers
 ```
-
-To bundle a local build:
-
-```yaml
-hooks:
-  user_defines:
-    sundials_solvers:
-      buildMode: local
-      localPath: path/to/libs/
-      # Or specify the file directly:
-      # localLibraryPath: path/to/libsundials.so
-```
-
-## Status
-
-Pre-release. All SUNDIALS modules are linked into a single unified pure-C shared
-library across all 11 supported targets (11 binaries plus `SHA256SUMS.txt`),
-with no Fortran or C++ runtime dependencies.
-
-They are published as
-[GitHub releases](https://github.com/mosuem/sundials/releases) and pinned by tag
-and SHA-256 in `lib/src/hook_helpers/hashes.dart`. The default `fetch` mode
-downloads and verifies them for you.
-
-## Automated updates
-
-Updating to a new SUNDIALS release needs no manual steps until publishing:
-
-- `upstream-update.yml` runs weekly and opens a PR when there is a new SUNDIALS
-  release. The PR updates the pinned upstream tarball (version and SHA-256) and
-  the changelog. `artifacts-build.yml` builds and smoke-tests all 11 targets on
-  that PR.
-- Once that PR is merged, `artifacts-build.yml` publishes the libraries as an
-  immutable `binaries-<sundials version>-<date>-<commit>` release and opens a
-  second PR which pins their hashes in `lib/src/hook_helpers/hashes.dart`.
-- Both bot PRs merge themselves through GitHub auto-merge once the required
-  checks pass.
-- On every PR, `health.yaml` runs
-  [dart_apitool](https://pub.dev/packages/dart_apitool) against the latest
-  version on pub.dev to check that the version in `pubspec.yaml` is bumped
-  enough for the API changes. It also checks the changelog.
-- `ci.yml` fails for a release version whose pinned binaries do not match the
-  pinned SUNDIALS version.
-
-The bot PRs need the `PR_TOKEN` repository secret, a token with contents,
-pull-requests, and workflows write access. Without it, the update PR cannot be
-pushed (it edits a workflow file), and the PRs do not trigger CI and cannot be
-auto-merged.
-
-Releases happen the same way. Once a pin PR lands, `release.yml` opens a PR
-which turns the `-wip` version into a release version, and it merges itself like
-the others. The release version on main then gets a `v<version>` tag, and
-`publish.yaml` publishes that tag to pub.dev through pub.dev's automated
-publishing. To release other changes, run `release.yml` by hand.
-
-## Example
-
-A runnable tour is in
-[`example/sundials_solvers_example.dart`](example/sundials_solvers_example.dart)
-(`dart run example/sundials_solvers_example.dart`).
 
 ```dart
 import 'package:sundials_solvers/sundials_solvers.dart';
@@ -131,24 +58,45 @@ void main() {
 }
 ```
 
-## Testing
+The one-shot helpers allocate and free the native solver on every call. To
+step repeatedly or re-solve with different initial conditions, keep a
+`CvodeSolver` (or `ArkodeSolver`, `IdaSolver`, `KinsolSolver`) around, call
+`reInit(...)`, and call `dispose()` when done.
 
-`dart test` runs three layers of tests:
+[`example/sundials_solvers_example.dart`](example/sundials_solvers_example.dart)
+has a longer tour covering CVODE, ARKODE IMEX, IDA, and KINSOL, and the
+[API reference](https://pub.dev/documentation/sundials_solvers/latest/) covers
+everything else.
 
-- `test/hook_test.dart` covers the build hook modes, downloading and caching,
-  and the SHA-256 checks.
-- `test/ffi_smoke_test.dart` and `test/sundials_api_test.dart` are smoke tests
-  for the binding ABI and the high-level API.
-- `test/conformance/` is a differential suite (tags `tier1`..`tier4`). It
-  compares SUNDIALS ODE, DAE, and nonlinear solver results against SciPy via
-  `tool/oracle/oracle.py`, and checks numerical invariants (conservation,
-  residuals, and root accuracy).
+## Platforms
 
-The conformance tests need Python 3 with `numpy` and `scipy`. If that is not the
-`python3` on `PATH`, point `ORACLE_PYTHON` at the right interpreter:
+The package ships a single unified pure-C SUNDIALS shared library (no Fortran
+or C++ runtime dependencies) for Android (arm64, x64), iOS (arm64, arm64 and
+x64 simulators), Linux (arm64, x64), macOS (arm64, x64), and Windows (arm64,
+x64). It is downloaded during the first build, checked against pinned SHA-256
+hashes, and cached.
 
-```sh
-python3 -m pip install numpy scipy
-ORACLE_PYTHON="$(command -v python3)" dart test
-dart test -t tier1          # a single tier
+To use a unified SUNDIALS shared library installed on the system instead, set
+the build mode in the `pubspec.yaml` of your app:
+
+```yaml
+hooks:
+  user_defines:
+    sundials_solvers:
+      buildMode: system
+      # Optional, library name or absolute path:
+      # library: /usr/local/lib/libsundials.so
 ```
+
+`buildMode: local` bundles your own build instead, from `localLibraryPath` or
+from a `localPath` directory.
+
+## License
+
+BSD-3-Clause, same as SUNDIALS.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for running the tests and regenerating
+bindings, and [RELEASING.md](RELEASING.md) for how SUNDIALS updates and
+releases are automated.

@@ -1,3 +1,7 @@
+## 0.1.1-wip
+
+- Rewrite the README and move contributor and release docs to CONTRIBUTING.md and RELEASING.md.
+
 ## 0.1.0
 
 - Initial release of `sundials_solvers` for Dart (targeting SUNDIALS 7.9.0).
