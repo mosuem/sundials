@@ -557,7 +557,7 @@ jobs:
           RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
           dart pub get
-          dart run tool/regenerate_hashes.dart --dir release-assets \
+          dart tool/regenerate_hashes.dart --dir release-assets \
             --version "${RELEASE_TAG}" --output hashes.generated.dart
           cat hashes.generated.dart
 
@@ -644,7 +644,7 @@ jobs:
           TAG: ${{ needs.release.outputs.tag }}
         run: |
           dart pub get
-          dart run tool/regenerate_hashes.dart --version "${TAG}"
+          dart tool/regenerate_hashes.dart --version "${TAG}"
           dart format lib/src/hook_helpers/hashes.dart
 
       # hashes.dart is published with the package, so the pin needs a changelog
@@ -653,7 +653,7 @@ jobs:
         env:
           TAG: ${{ needs.release.outputs.tag }}
         run: >-
-          dart run tool/update_changelog.dart
+          dart tool/update_changelog.dart
           --replace-pattern '^Use the prebuilt libraries of '
           --entry "Use the prebuilt libraries of \`${TAG}\`."
 

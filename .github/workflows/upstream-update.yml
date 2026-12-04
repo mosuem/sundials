@@ -61,7 +61,7 @@ jobs:
         env:
           VERSION: ${{ steps.bump.outputs.version }}
         run: >-
-          dart run tool/update_changelog.dart
+          dart tool/update_changelog.dart
           --replace-pattern '^Update the prebuilt libraries to SUNDIALS '
           --entry "Update the prebuilt libraries to SUNDIALS
           [${VERSION}](https://github.com/LLNL/sundials/releases/tag/v${VERSION})."
