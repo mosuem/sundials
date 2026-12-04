@@ -8,13 +8,13 @@
 //    dart run tool/regenerate_hashes.dart --version <tag>
 //
 
-const String version = 'binaries-7.9.0-20261204-529bc2420575';
+const String version = 'binaries-7.9.0-20261204-ecea9eff2e90';
 
 const Map<String, String> fileHashes = <String, String>{
   'libsundials-android-arm64.so':
-      'ecfc02285cdf0a42aaa582ab093325f6a4eaf0e31dc88d3fb36a37e49edf717c',
+      'b1542a165b986a495a415df9ca10f74c6c879886963e10d62f4a8f0b9f3567d6',
   'libsundials-android-x64.so':
-      'e58f0ac403471f4646232af2e4c1ccd276864f411ff5b27a5813c1aaaf81a01e',
+      '934db181e0e07d6b944d47f8022dece8b94b6e3e9abc05e1b24c2641a9a52c6b',
   'libsundials-ios-arm64-sim.dylib':
       '68b17aff0e0b6dea38c92ce00e5d6943de4a6ee7c4d50426c66e3f2ced98d067',
   'libsundials-ios-arm64.dylib':
@@ -30,7 +30,7 @@ const Map<String, String> fileHashes = <String, String>{
   'libsundials-macos-x64.dylib':
       '1a25e1cad6ba5c17b54bfe7de8255dd7d9800fa751b27a57c5e386413d1f2060',
   'sundials-windows-arm64.dll':
-      '22fcaa4220b42b498a0a8e3c0087a6fed7985fa832ab01dcb86b9e9f339d8e19',
+      '592b84a2dc310f561ac2a00e5df271e15d7150e4d0c449b43baa0b18b0a0f007',
   'sundials-windows-x64.dll':
-      'bd47727019eed4323c502a79c562c9625c58f168558960a2d4340fe007e72df0',
+      '8297fa12501771e7b3d1aa6dc8d467744dbb1928b7cf604242b0d7dfa0d59f26',
 };

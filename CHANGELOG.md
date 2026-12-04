@@ -1,6 +1,7 @@
 ## 0.1.1-wip
 
 - Rewrite the README and move contributor and release docs to CONTRIBUTING.md and RELEASING.md.
+- Use the prebuilt libraries of `binaries-7.9.0-20261204-ecea9eff2e90`.
 
 ## 0.1.0
 
