@@ -60,7 +60,12 @@ exported_symbols() {
     elf) "$NM" -D --defined-only "$1" | awk '{print $NF}' | sed 's/@.*//' ;;
     macho) "$NM" -gU "$1" | awk '{print $NF}' | sed 's/^_//' ;;
     pe)
-      "$OBJDUMP" -p "$1" | tr -s ' \t\r' '\n\n\n'
+      if command -v dumpbin >/dev/null 2>&1; then
+        # MSVC dumpbin handles both x64 and ARM64 PE binaries natively.
+        MSYS_NO_PATHCONV=1 dumpbin /NOLOGO /EXPORTS "$1" | tr -s ' \t\r' '\n\n\n'
+      else
+        "$OBJDUMP" -p "$1" | tr -s ' \t\r' '\n\n\n'
+      fi
       ;;
   esac
 }
@@ -108,8 +113,16 @@ case "$format" in
     codesign --verify --verbose "$lib"
     ;;
   pe)
-    if "$OBJDUMP" -p "$lib" | grep 'DLL Name' | awk '{print $3}' |
-      grep -Eiv '^(kernel32\.dll|msvcrt\.dll|ucrtbase\.dll|api-ms-win-.*\.dll|advapi32\.dll|user32\.dll)$'; then
+    if command -v dumpbin >/dev/null 2>&1; then
+      pe_deps="$(
+        MSYS_NO_PATHCONV=1 dumpbin /NOLOGO /DEPENDENTS "$lib" |
+          tr -d '\r' |
+          awk '/Image has the following dependencies:/{flag=1; next} /Summary/{flag=0} flag && NF==1 {print $1}'
+      )"
+    else
+      pe_deps="$("$OBJDUMP" -p "$lib" | grep 'DLL Name' | awk '{print $3}')"
+    fi
+    if grep -Eiv '^(kernel32\.dll|msvcrt\.dll|ucrtbase\.dll|api-ms-win-.*\.dll|advapi32\.dll|user32\.dll)$' <<<"$pe_deps"; then
       fail "$lib imports non-system DLLs (see above)"
     fi
     echo "OK: $lib imports only system DLLs (static CRT)"

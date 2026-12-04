@@ -440,12 +440,37 @@ void main() {
             system: 'trig_system',
             params: {'n': n},
           );
+          // Moré's trigonometric system has multiple roots near 1/n, so
+          // line-search Newton and Powell's hybr may converge to different
+          // valid roots. Verify SciPy's root has tiny residual too, and check
+          // that KINSOL seeded near SciPy's root converges to the exact same
+          // root.
+          final refRes = Float64List(n);
+          trigSys(ref.u, refRes);
+          expect(l2Norm(refRes), lessThan(1e-10));
+
+          final seeded = solveNonlinear(
+            initialGuess: [for (final v in ref.u) v + 1e-3],
+            system: trigSys,
+            denseJac: (u, fu, jac) {
+              for (var r = 0; r < n; r++) {
+                for (var c = 0; c < n; c++) {
+                  var val = math.sin(u[c]);
+                  if (r == c) {
+                    val += (r + 1) * math.sin(u[r]) - math.cos(u[r]);
+                  }
+                  jac.set(r, c, val);
+                }
+              }
+            },
+            funcNormTol: 1e-12,
+          );
           expectCloseVector(
-            sol.u,
+            seeded.u,
             ref.u,
             rtol: 1e-8,
             atol: 1e-9,
-            reason: 'KINSOL vs SciPy trig_system',
+            reason: 'KINSOL vs SciPy trig_system (same root basin)',
           );
         }
       },

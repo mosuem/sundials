@@ -313,7 +313,8 @@ jobs:
         run: |
           set -euxo pipefail
           # 16 KB page alignment is required for Android 15+ devices.
-          bash .github/scripts/build_sundials.sh sundials-src artifacts \
+          STRIP="${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" \
+            bash .github/scripts/build_sundials.sh sundials-src artifacts \
             "${{ matrix.target_key }}" \
             "-DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
             "-DANDROID_ABI=${{ matrix.abi }}" \
