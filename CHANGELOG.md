@@ -1,0 +1,13 @@
+## 0.1.0-wip
+
+- Initial release of `sundials` for Dart (targeting SUNDIALS 7.9.0).
+- Raw `@Native` FFI bindings (`package:sundials/ffi.dart`) covering SUNDIALS
+  core (`SUNContext`, `N_Vector`, `SUNMatrix`, `SUNLinearSolver`,
+  `SUNNonlinearSolver`, `SUNAdaptController`, `SUNMemoryHelper`,
+  `SUNDomEigEstimator`, `SUNAdjointCheckpointScheme`), CVODES, ARKODE
+  (ERKStep, ARKStep, MRIStep, LSRKStep, SPRKStep, SplittingStep, ForcingStep),
+  IDAS, and KINSOL.
+- Unified single-library native asset packaging for Linux, macOS, Windows,
+  Android, and iOS.
+- High-level Dart API for ODE, DAE, forward sensitivity, and nonlinear system
+  solving.

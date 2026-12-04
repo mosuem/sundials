@@ -1,0 +1,149 @@
+name: SundialsBindings
+description: >-
+  Raw FFI bindings for SUNDIALS 7.9.0 (core, NVector, SUNMatrix,
+  SUNLinearSolver, SUNNonlinearSolver, SUNAdaptController, CVODES, ARKODE,
+  IDAS, and KINSOL).
+output: 'lib/src/bindings/sundials_bindings.g.dart'
+ffi-native:
+  asset-id: 'package:sundials/src/bindings/sundials_bindings.g.dart'
+exclude-all-by-default: true
+sort: true
+silence-enum-warning: true
+preamble: |
+  // Copyright (c) 2026, Moritz and sundials Dart package contributors.
+  // Licensed under the BSD 3-Clause License (see LICENSE).
+headers:
+  entry-points:
+    - 'third_party/headers/sundials_all.h'
+  include-directives:
+    - '**third_party/headers/**'
+compiler-opts:
+  - '-Ithird_party/headers'
+functions:
+  include:
+    - 'SUN.*'
+    - 'N_V.*'
+    - 'CVode.*'
+    - 'CVBBDPrec.*'
+    - 'CVBandPrec.*'
+    - 'CVDiag.*'
+    - 'ARKode.*'
+    - 'ARKBandPrec.*'
+    - 'ARKBBDPrec.*'
+    - 'ERKStep.*'
+    - 'ARKStep.*'
+    - 'MRIStep.*'
+    - 'LSRKStep.*'
+    - 'SPRKStep.*'
+    - 'ForcingStep.*'
+    - 'SplittingStep.*'
+    - 'IDA.*'
+    - 'IDABBDPrec.*'
+    - 'KIN.*'
+    - 'KINBBDPrec.*'
+    - 'SUNDIALS.*'
+  exclude:
+    # Exclude variadic and FILE*-based helpers to keep bindings portable and
+    # free of libc _IO_FILE / va_list struct layouts.
+    - 'SUNLogger_QueueMsg'
+    - 'SUNLogger_(Set|Get)(Error|Warning|Debug|Info)File'
+    - '.*Print.*'
+    - '.*Write.*'
+    - '.*CheckOrder'
+    - '.*CheckARKOrder'
+    - 'SUNFileOpen'
+    - 'SUNFileClose'
+    # Declared in sundials_band.h but not exported by SUNDIALS 7.9.0.
+    - 'SUNDlsMat_BandScale'
+    - 'SUNDlsMat_bandAddIdentity'
+structs:
+  dependency-only: opaque
+  include:
+    - 'ARKodeButcherTableMem'
+    - 'ARKodeSPRKTableMem'
+    - 'MRIStepCouplingMem'
+  rename:
+    '_generic_N_Vector': 'GenericNVector'
+    '_generic_SUNMatrix': 'GenericSUNMatrix'
+    '_generic_SUNLinearSolver': 'GenericSUNLinearSolver'
+    '_generic_SUNNonlinearSolver': 'GenericSUNNonlinearSolver'
+    '_generic_SUNAdaptController': 'GenericSUNAdaptController'
+    '_MRIStepInnerStepper': 'MRIStepInnerStepper_'
+    '_DlsMat': 'DlsMat'
+enums:
+  include:
+    - 'ARKODE_.*'
+    - 'ARKRelaxSolver'
+    - 'ARKAccumError'
+    - 'MRISTEP_METHOD_TYPE'
+    - 'SUN.*'
+    - 'N_Vector_ID'
+  as-int:
+    include:
+      - '.*'
+macros:
+  include:
+    - 'CV_.*'
+    - 'ARK_.*'
+    - 'IDA_.*'
+    - 'KIN_.*'
+    - 'SUN_.*'
+    - 'SUNTRUE'
+    - 'SUNFALSE'
+    - 'CSC_MAT'
+    - 'CSR_MAT'
+    - 'SUNDIALS_VERSION.*'
+    - 'SUNDIALS_DOUBLE_PRECISION'
+    - 'SUNDIALS_INT64_T'
+  exclude:
+    - 'SUN_RCONST'
+    - 'SUN_STRING.*'
+    - 'SUN_FORMAT_.*'
+    - 'SUN_BIG_REAL'
+    - 'SUN_SMALL_REAL'
+    - 'SUN_UNIT_ROUNDOFF'
+    - 'SUN_C_COMPILER.*'
+    - 'SUN_CXX_COMPILER.*'
+    - 'SUN_FORTRAN_COMPILER.*'
+    - 'SUN_BUILD_TYPE'
+    - 'SUN_JOB_.*'
+    - 'SUN_TPL_.*'
+    - 'SUNDIALS_SPACK_VERSION'
+    - 'SUNDIALS_GIT_VERSION'
+    - 'SUNDIALS_VERSION_LABEL'
+    - 'SUN_LOGGING_.*'
+    - 'SUN_LOG_.*'
+    - 'SUN_CHECK.*'
+    - 'SUN_ASSERT.*'
+typedefs:
+  include:
+    - 'sunrealtype'
+    - 'sunindextype'
+    - 'suncountertype'
+    - 'SUNComm'
+    - 'SUNErrCode'
+    - 'SUNContext'
+    - 'SUNErrHandler.*'
+    - 'SUNProfiler'
+    - 'SUNLogger'
+    - 'N_Vector'
+    - 'SUNMatrix'
+    - 'SUNLinearSolver'
+    - 'SUNNonlinearSolver'
+    - 'SUNAdaptController'
+    - 'SUNMemory.*'
+    - 'SUNDomEigEstimator'
+    - 'SUNStepper'
+    - 'SUNAdjoint.*'
+    - 'SUNDataNode'
+    - 'ARKodeButcherTable'
+    - 'ARKodeSPRKTable'
+    - 'MRIStepCoupling'
+    - 'MRIStepInnerStepper'
+    - 'SplittingStepCoefficients'
+    - 'CV.*Fn'
+    - 'ARK.*Fn'
+    - 'MRI.*Fn'
+    - 'IDA.*Fn'
+    - 'KIN.*Fn'
+    - 'SUN.*Fn'

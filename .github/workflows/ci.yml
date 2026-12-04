@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    name: Analyze, Format, and Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read pinned SUNDIALS version
+        id: sundials
+        run: |
+          set -euo pipefail
+          version="$(sed -nE "s/^  SUNDIALS_VERSION: '([^']+)'$/\1/p" .github/workflows/artifacts-build.yml)"
+          sha256="$(sed -nE "s/^  SUNDIALS_SHA256: '([^']+)'$/\1/p" .github/workflows/artifacts-build.yml)"
+          if [[ -z "$version" || -z "$sha256" ]]; then
+            echo "::error::Could not read SUNDIALS_VERSION or SUNDIALS_SHA256 from .github/workflows/artifacts-build.yml."
+            exit 1
+          fi
+          case "${RUNNER_OS}-${RUNNER_ARCH}" in
+            Linux-X64)    target_key="linux-x64" ;;
+            Linux-ARM64)  target_key="linux-arm64" ;;
+            macOS-ARM64)  target_key="macos-arm64" ;;
+            macOS-X64)    target_key="macos-x64" ;;
+            *)
+              echo "::error::Unsupported runner ${RUNNER_OS}-${RUNNER_ARCH}."
+              exit 1
+              ;;
+          esac
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${sha256}" >> "$GITHUB_OUTPUT"
+          echo "target_key=${target_key}" >> "$GITHUB_OUTPUT"
+          echo "SUNDIALS_VERSION=${version}" >> "$GITHUB_ENV"
+          echo "SUNDIALS_SHA256=${sha256}" >> "$GITHUB_ENV"
+
+      - name: Cache built SUNDIALS library
+        id: cache-sundials
+        uses: actions/cache@v4
+        with:
+          path: /tmp/sundials-lib
+          key: ${{ runner.os }}-${{ runner.arch }}-sundials-${{ steps.sundials.outputs.version }}-${{ steps.sundials.outputs.sha256 }}-${{ hashFiles('.github/scripts/**') }}
+
+      - name: Build SUNDIALS from pinned source
+        if: steps.cache-sundials.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          bash .github/scripts/fetch_sundials.sh /tmp/sundials-src
+          bash .github/scripts/build_sundials.sh /tmp/sundials-src /tmp/sundials-lib "${{ steps.sundials.outputs.target_key }}"
+          ls -la /tmp/sundials-lib
+
+      - name: Configure local SUNDIALS library for build hook
+        run: |
+          set -euo pipefail
+          ls -la /tmp/sundials-lib
+          cat >> pubspec.yaml <<'EOF'
+
+          hooks:
+            user_defines:
+              sundials:
+                buildMode: local
+                localPath: /tmp/sundials-lib
+          EOF
+          tail -n 8 pubspec.yaml
+
+      - name: Setup Python for the reference oracle
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install NumPy and SciPy (conformance reference oracle)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy
+          echo "ORACLE_PYTHON=$(python -c 'import sys; print(sys.executable)')" >> "$GITHUB_ENV"
+
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install Dart dependencies
+        run: dart pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Run static analysis
+        run: dart analyze --fatal-infos
+
+      - name: Run unit, hook, and conformance tests
+        run: dart test -r expanded
+
+  # The `fetch` build mode downloads the libraries pinned in hashes.dart, which
+  # artifacts-build.yml builds from the upstream release it pins. A release of
+  # the package mustn't ship libraries of another SUNDIALS release, so this
+  # fails once the version is no longer a -wip one (like package:boring).
+  prebuilt-binaries:
+    name: Check that the pinned libraries match the upstream release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check the pinned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tool/check_prebuilt_binaries.sh

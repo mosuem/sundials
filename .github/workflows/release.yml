@@ -1,0 +1,113 @@
+# Releases the package without manual steps, together with publish.yaml:
+#
+# 1. When a pin pull request lands on main (new prebuilt binaries), or on a
+#    manual run, the `prepare` job opens a pull request which turns the `-wip`
+#    version in pubspec.yaml and CHANGELOG.md into a release version. Like the
+#    other bot pull requests, it merges itself once the required checks pass.
+# 2. When a release version lands on main, the `tag` job pushes the tag
+#    `v<version>`, which publish.yaml publishes to pub.dev.
+#
+# Both jobs need the PR_TOKEN secret: pull requests and tags created with the
+# default GITHUB_TOKEN do not trigger other workflows.
+name: Release
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'mosuem/sundials' &&
+      (github.event_name == 'workflow_dispatch' ||
+       startsWith(github.event.head_commit.message, 'Pin the prebuilt binaries of '))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      HAS_PR_TOKEN: ${{ secrets.PR_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Turn the -wip version into a release version
+        id: version
+        run: |
+          version="$(sed -nE 's/^version: *([^ ]+) *$/\1/p' pubspec.yaml)"
+          if [[ "$version" != *-wip ]]; then
+            echo "Version $version is not a -wip version, nothing to release."
+            exit 0
+          fi
+          release="${version%-wip}"
+          sed -i -E "s/^version: .*/version: ${release}/" pubspec.yaml
+          sed -i -E "0,/^## ${version//./\\.}$/s//## ${release}/" CHANGELOG.md
+          grep -qx "## ${release}" CHANGELOG.md
+          grep -qx "version: ${release}" pubspec.yaml
+          echo "release=${release}" >> "$GITHUB_OUTPUT"
+
+      - name: Create pull request
+        id: create-pr
+        if: steps.version.outputs.release != ''
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.PR_TOKEN || github.token }}
+          base: main
+          add-paths: |
+            pubspec.yaml
+            CHANGELOG.md
+          commit-message: Release ${{ steps.version.outputs.release }}
+          branch: release-${{ steps.version.outputs.release }}
+          title: Release ${{ steps.version.outputs.release }}
+          body: >-
+            Releases version ${{ steps.version.outputs.release }} of
+            `sundials`. Once this is merged, `release.yml` tags it and
+            `publish.yaml` publishes it to pub.dev.
+          labels: release
+          delete-branch: true
+
+      - name: Enable auto-merge
+        if: steps.create-pr.outputs.pull-request-number != '' && env.HAS_PR_TOKEN == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ steps.create-pr.outputs.pull-request-number }}
+        run: gh pr merge "$PR" --auto --squash --delete-branch
+
+  tag:
+    if: github.repository == 'mosuem/sundials' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      HAS_PR_TOKEN: ${{ secrets.PR_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_PR_TOKEN == 'true'
+        with:
+          token: ${{ secrets.PR_TOKEN }}
+
+      - name: Tag the release version
+        if: env.HAS_PR_TOKEN == 'true'
+        run: |
+          version="$(sed -nE 's/^version: *([^ ]+) *$/\1/p' pubspec.yaml)"
+          if [[ "$version" == *-* ]]; then
+            echo "Version $version is not a release version, nothing to tag."
+            exit 0
+          fi
+          tag="v${version}"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/${tag}")" ]; then
+            echo "Tag ${tag} already exists."
+            exit 0
+          fi
+          git tag "${tag}" "${GITHUB_SHA}"
+          git push origin "${tag}"
+          echo "Pushed ${tag}, publish.yaml publishes it to pub.dev."

@@ -1,0 +1,27 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  # benchmark/ holds separate runner packages (with their own dependencies);
+  # analyze them from their own directories.
+  exclude:
+    - benchmark/**
+  language:
+    strict-casts: true
+    strict-inference: true
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - combinators_ordering
+    - directives_ordering
+    - prefer_const_constructors
+    - prefer_final_locals
+    - prefer_single_quotes
+    - sort_pub_dependencies
+    - test_types_in_equals
+    - throw_in_finally
+    - unawaited_futures
+    - unnecessary_lambdas
+    - unnecessary_parenthesis
+    - use_is_even_rather_than_modulo

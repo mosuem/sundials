@@ -1,0 +1,709 @@
+name: Build and Release SUNDIALS Prebuilt Artifacts
+
+# Builds the 11 prebuilt release artifacts (11 targets x 1 unified shared
+# library) consumed by the default `fetch` build mode of hook/build.dart, from
+# a pinned, checksum-verified upstream SUNDIALS source release.
+#
+# Modeled on boring_binaries.yaml of package:boring (dart-lang/tools):
+# - Pull requests that change the native build (for example the automated
+#   SUNDIALS updates of upstream-update.yml) build and smoke-test every
+#   target, without releasing anything.
+# - When such a change lands on main (or on `workflow_dispatch` on main), the
+#   libraries are published as an immutable
+#   `binaries-<sundials version>-<date>-<commit>` pre-release, and the `pin`
+#   job opens a pull request that pins their SHA-256 hashes in
+#   lib/src/hook_helpers/hashes.dart.
+#
+# tool/check_prebuilt_binaries.sh (run by ci.yml) fails a non-`-wip` package
+# version whose pinned libraries were built from another SUNDIALS release, so
+# merge the pin pull request before releasing the package.
+#
+# Per target, a single unified shared library (`libsundials.{so,dylib}` /
+# `sundials.dll`) is produced, bundling core + NVECTOR + SUNMatrix +
+# SUNLinearSolver + SUNNonlinearSolver + CVODE + CVODES + IDA + IDAS +
+# ARKODE + KINSOL.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/artifacts-build.yml'
+      - '.github/scripts/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Releases are named after the commit, so builds of the same ref run one after
+# the other instead of racing for the release.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: write
+
+env:
+  SUNDIALS_VERSION: '7.9.0'
+  SUNDIALS_SHA256: '13f898a27b48fe3449483f9e438a800ed545abf93bc2e2ceec2d1e00ae8db5ef'
+
+jobs:
+  # Pull requests only build the libraries when they change the native build.
+  changes:
+    name: Detect native build changes
+    runs-on: ubuntu-latest
+    outputs:
+      native: ${{ steps.diff.outputs.native }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check for changes to the native build
+        id: diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" != pull_request ]]; then
+            echo "native=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed="$(git diff --name-only "${BASE_SHA}...HEAD")"
+          echo "$changed"
+          if grep -qE '^\.github/(workflows/artifacts-build\.yml|scripts/)' <<<"$changed"; then
+            echo "native=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "native=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-linux:
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
+    name: Build linux-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            target_key: linux-x64
+            runner: ubuntu-24.04
+            image: quay.io/pypa/manylinux_2_28_x86_64
+            lib_out: libsundials-linux-x64.so
+          - arch: arm64
+            target_key: linux-arm64
+            runner: ubuntu-24.04-arm
+            image: quay.io/pypa/manylinux_2_28_aarch64
+            lib_out: libsundials-linux-arm64.so
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and verify SUNDIALS sources
+        run: bash .github/scripts/fetch_sundials.sh sundials-src
+
+      - name: Build unified SUNDIALS shared library (manylinux_2_28 container)
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work "${{ matrix.image }}" \
+            bash .github/scripts/build_sundials.sh sundials-src artifacts \
+            "${{ matrix.target_key }}"
+          sudo chown -R "$(id -u):$(id -g)" artifacts sundials-src
+
+      - name: Check exported symbols and linkage
+        env:
+          MAX_GLIBC: '2.28'
+        run: |
+          bash .github/scripts/check_artifacts.sh elf \
+            "artifacts/${{ matrix.lib_out }}"
+
+      - name: Smoke test
+        run: |
+          gcc -O1 -o smoke_test .github/scripts/smoke_test.c -ldl -lm
+          ./smoke_test "$PWD/artifacts/${{ matrix.lib_out }}"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target_key }}
+          path: artifacts/*
+          if-no-files-found: error
+
+  build-macos:
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
+    name: Build macos-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            target_key: macos-arm64
+            runner: macos-15
+            deployment_target: '11.0'
+            lib_out: libsundials-macos-arm64.dylib
+          - arch: x64
+            target_key: macos-x64
+            runner: macos-15-intel
+            deployment_target: '10.15'
+            lib_out: libsundials-macos-x64.dylib
+    env:
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment_target }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and verify SUNDIALS sources
+        run: bash .github/scripts/fetch_sundials.sh sundials-src
+
+      - name: Build unified SUNDIALS dynamic library
+        run: |
+          bash .github/scripts/build_sundials.sh sundials-src artifacts \
+            "${{ matrix.target_key }}" \
+            "-DCMAKE_OSX_DEPLOYMENT_TARGET=${{ matrix.deployment_target }}"
+
+      - name: Check exported symbols and linkage
+        run: |
+          bash .github/scripts/check_artifacts.sh macho \
+            "artifacts/${{ matrix.lib_out }}"
+
+      - name: Smoke test
+        run: |
+          clang -g -O1 -o smoke_test .github/scripts/smoke_test.c -lm
+          if ! ./smoke_test "$PWD/artifacts/${{ matrix.lib_out }}"; then
+            # Print a backtrace to make crashes debuggable.
+            lldb --batch -o run -k bt -k quit \
+              -- ./smoke_test "$PWD/artifacts/${{ matrix.lib_out }}" || true
+            exit 1
+          fi
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target_key }}
+          path: artifacts/*
+          if-no-files-found: error
+
+  build-ios:
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
+    name: Build ${{ matrix.target_key }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target_key: ios-arm64
+            runner: macos-15
+            simulator_smoke: false
+            sdk: iphoneos
+            osx_arch: arm64
+            clang_target: arm64-apple-ios13.0
+            build_platform: '2' # PLATFORM_IOS
+            build_platform_name: IOS
+            lib_out: libsundials-ios-arm64.dylib
+          - target_key: ios-arm64-sim
+            runner: macos-15
+            simulator_smoke: true
+            sdk: iphonesimulator
+            osx_arch: arm64
+            clang_target: arm64-apple-ios13.0-simulator
+            build_platform: '7' # PLATFORM_IOSSIMULATOR
+            build_platform_name: IOSSIMULATOR
+            lib_out: libsundials-ios-arm64-sim.dylib
+          - target_key: ios-x64-sim
+            runner: macos-15-intel
+            simulator_smoke: true
+            sdk: iphonesimulator
+            osx_arch: x86_64
+            clang_target: x86_64-apple-ios13.0-simulator
+            build_platform: '7' # PLATFORM_IOSSIMULATOR
+            build_platform_name: IOSSIMULATOR
+            lib_out: libsundials-ios-x64-sim.dylib
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and verify SUNDIALS sources
+        run: bash .github/scripts/fetch_sundials.sh sundials-src
+
+      - name: Cross-compile unified SUNDIALS library for iOS
+        run: |
+          set -euxo pipefail
+          SDK_PATH="$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-path)"
+          bash .github/scripts/build_sundials.sh sundials-src artifacts \
+            "${{ matrix.target_key }}" \
+            -DCMAKE_SYSTEM_NAME=iOS \
+            "-DCMAKE_OSX_SYSROOT=${SDK_PATH}" \
+            "-DCMAKE_OSX_ARCHITECTURES=${{ matrix.osx_arch }}" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+            -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY
+
+      - name: Check exported symbols and platform
+        run: |
+          set -euxo pipefail
+          bash .github/scripts/check_artifacts.sh macho \
+            "artifacts/${{ matrix.lib_out }}"
+          otool -l "artifacts/${{ matrix.lib_out }}" | grep -A4 LC_BUILD_VERSION | tee /dev/stderr \
+            | grep -qE "platform (${{ matrix.build_platform }}|${{ matrix.build_platform_name }})$"
+
+      - name: Smoke test in the iOS simulator
+        # Device builds cannot run on the runner; each simulator build runs on
+        # a runner of its own architecture.
+        if: matrix.simulator_smoke
+        timeout-minutes: 15
+        run: |
+          set -euxo pipefail
+          SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          CC="$(xcrun --sdk iphonesimulator -f clang) -target ${{ matrix.clang_target }} -isysroot ${SDK}"
+          ${CC} -O2 -o smoke_test .github/scripts/smoke_test.c -lm
+          codesign --force --sign - smoke_test
+          UDID="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for runtime, ds in sorted(devices.items(), reverse=True)
+                     if "iOS" in runtime for d in ds if "iPhone" in d["name"]))
+          ')"
+          xcrun simctl boot "${UDID}" || true
+          xcrun simctl bootstatus "${UDID}" -b
+          xcrun simctl spawn "${UDID}" "$PWD/smoke_test" "$PWD/artifacts/${{ matrix.lib_out }}"
+          xcrun simctl shutdown "${UDID}" || true
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target_key }}
+          path: artifacts/*
+          if-no-files-found: error
+
+  build-android:
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
+    name: Build android-${{ matrix.arch }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            target_key: android-arm64
+            abi: arm64-v8a
+            lib_out: libsundials-android-arm64.so
+          - arch: x64
+            target_key: android-x64
+            abi: x86_64
+            lib_out: libsundials-android-x64.so
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r27c
+          add-to-path: false
+
+      - name: Download and verify SUNDIALS sources
+        run: bash .github/scripts/fetch_sundials.sh sundials-src
+
+      - name: Cross-compile unified SUNDIALS library for Android
+        env:
+          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+        run: |
+          set -euxo pipefail
+          # 16 KB page alignment is required for Android 15+ devices.
+          bash .github/scripts/build_sundials.sh sundials-src artifacts \
+            "${{ matrix.target_key }}" \
+            "-DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
+            "-DANDROID_ABI=${{ matrix.abi }}" \
+            -DANDROID_PLATFORM=android-24 \
+            -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON \
+            "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"
+
+      - name: Check exported symbols and alignment
+        env:
+          NDK: ${{ steps.setup-ndk.outputs.ndk-path }}
+          PAGE_ALIGN: '16384'
+        run: |
+          TC="${NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          NM="${TC}/llvm-nm" READELF="${TC}/llvm-readelf" \
+            bash .github/scripts/check_artifacts.sh elf \
+            "artifacts/${{ matrix.lib_out }}"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target_key }}
+          path: artifacts/*
+          if-no-files-found: error
+
+  build-windows:
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
+    name: Build windows-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            target_key: windows-x64
+            runner: windows-2022
+            msvc_arch: x64
+            lib_out: sundials-windows-x64.dll
+          - arch: arm64
+            target_key: windows-arm64
+            runner: windows-11-arm
+            msvc_arch: arm64
+            lib_out: sundials-windows-arm64.dll
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.msvc_arch }}
+
+      - name: Download and verify SUNDIALS sources
+        run: bash .github/scripts/fetch_sundials.sh sundials-src
+
+      - name: Build unified SUNDIALS DLL via CMake and Ninja
+        run: |
+          set -euxo pipefail
+          if ! command -v ninja >/dev/null 2>&1; then
+            python -m pip install --quiet ninja
+          fi
+          bash .github/scripts/build_sundials.sh sundials-src artifacts \
+            "${{ matrix.target_key }}" \
+            -G Ninja \
+            -DCMAKE_POLICY_DEFAULT_CMP0091=NEW \
+            -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+
+      - name: Check exported symbols and dependencies
+        run: |
+          set -euxo pipefail
+          bash .github/scripts/check_artifacts.sh pe \
+            "artifacts/${{ matrix.lib_out }}"
+          MSYS_NO_PATHCONV=1 dumpbin /headers "artifacts/${{ matrix.lib_out }}" | grep -i machine
+          deps="$(MSYS_NO_PATHCONV=1 dumpbin /dependents "artifacts/${{ matrix.lib_out }}" | tr -d '\r' | grep -iE '^\s+\S+\.dll$' || true)"
+          echo "$deps"
+          # Static CRT (/MT): no Visual C++ runtime redistributable needed.
+          if echo "$deps" | grep -iqE 'vcruntime|msvcp|ucrtbase|api-ms-win-crt'; then
+            echo "unexpected CRT dependency in artifacts/${{ matrix.lib_out }}" >&2
+            exit 1
+          fi
+
+      - name: Smoke test
+        run: |
+          set -euxo pipefail
+          cl -nologo -O2 -Fe:smoke_test.exe .github/scripts/smoke_test.c
+          ./smoke_test.exe "artifacts/${{ matrix.lib_out }}"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target_key }}
+          path: artifacts/*
+          if-no-files-found: error
+
+  # Runs the package example through the real Dart native-assets build hook in
+  # `local` mode against the freshly built artifact on every runner that can
+  # execute it.
+  dart-smoke:
+    name: Dart smoke test ${{ matrix.target_key }}
+    needs: [build-linux, build-macos, build-windows]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target_key: linux-x64
+            runner: ubuntu-24.04
+          - target_key: linux-arm64
+            runner: ubuntu-24.04-arm
+          - target_key: macos-arm64
+            runner: macos-15
+          - target_key: macos-x64
+            runner: macos-15-intel
+          - target_key: windows-x64
+            runner: windows-2022
+          - target_key: windows-arm64
+            runner: windows-11-arm
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: sundials
+
+      - name: Download ${{ matrix.target_key }} artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.target_key }}
+          path: prebuilt
+
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Run example through the build hook (local mode)
+        run: |
+          set -euo pipefail
+          ls -la prebuilt
+          root="$PWD"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then root="$(cygpath -m "$PWD")"; fi
+          mkdir -p consumer/bin
+          cp sundials/example/sundials_example.dart consumer/bin/main.dart
+          cat > consumer/pubspec.yaml <<EOF
+          name: sundials_consumer_smoke
+          publish_to: none
+          environment:
+            sdk: '>=3.10.0 <4.0.0'
+          dependencies:
+            sundials:
+              path: ${root}/sundials
+          hooks:
+            user_defines:
+              sundials:
+                buildMode: local
+                localPath: ${root}/prebuilt
+          EOF
+          cd consumer
+          dart pub get
+          dart run bin/main.dart | tee output.txt
+          test -s output.txt
+
+  release:
+    name: Verify checksums and publish GitHub Release
+    runs-on: ubuntu-24.04
+    needs: [build-linux, build-macos, build-ios, build-android, build-windows, dart-smoke]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          # Only the per-target libraries: a re-run also sees the artifacts
+          # uploaded by earlier attempts of this run.
+          pattern: '{linux,macos,ios,android,windows}-*'
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify all 11 artifacts and generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: |
+          EXPECTED=(
+            libsundials-linux-x64.so
+            libsundials-linux-arm64.so
+            libsundials-macos-arm64.dylib
+            libsundials-macos-x64.dylib
+            sundials-windows-x64.dll
+            sundials-windows-arm64.dll
+            libsundials-android-arm64.so
+            libsundials-android-x64.so
+            libsundials-ios-arm64.dylib
+            libsundials-ios-arm64-sim.dylib
+            libsundials-ios-x64-sim.dylib
+          )
+          for artifact in "${EXPECTED[@]}"; do
+            test -s "${artifact}" || { echo "missing ${artifact}"; exit 1; }
+          done
+          actual="$(ls | LC_ALL=C sort)"
+          wanted="$(printf '%s\n' "${EXPECTED[@]}" | LC_ALL=C sort)"
+          if [[ "$actual" != "$wanted" ]]; then
+            echo "Unexpected release asset set:"; diff <(echo "$wanted") <(echo "$actual") || true
+            exit 1
+          fi
+          sha256sum "${EXPECTED[@]}" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Setup Dart SDK for manifest verification
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Determine the release tag
+        id: tag
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == tag ]]; then
+            tag="${GITHUB_REF_NAME}"
+            publish=true
+          elif [[ "${GITHUB_EVENT_NAME}" != pull_request && "${GITHUB_REF}" == refs/heads/main ]]; then
+            tag="binaries-${SUNDIALS_VERSION}-$(date -u +%Y%m%d)-${COMMIT::12}"
+            publish=true
+          else
+            # Only used to validate the generated hashes.dart.
+            tag="binaries-${SUNDIALS_VERSION}-ci"
+            publish=false
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "publish=${publish}" >> "$GITHUB_OUTPUT"
+          echo "Release tag: ${tag} (publish: ${publish})"
+
+      - name: Regenerate hashes.dart from the built artifacts
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          dart pub get
+          dart run tool/regenerate_hashes.dart --dir release-assets \
+            --version "${RELEASE_TAG}" --output hashes.generated.dart
+          cat hashes.generated.dart
+
+      - name: Upload generated hashes.dart
+        uses: actions/upload-artifact@v4
+        with:
+          name: hashes-dart
+          path: hashes.generated.dart
+
+      # lib/src/hook_helpers/hashes.dart pins the assets by hash, so a
+      # release's assets are never replaced. Delete a failed release to
+      # rebuild a commit.
+      - name: Create the GitHub Release
+        if: steps.tag.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          notes="Prebuilt SUNDIALS ${SUNDIALS_VERSION} unified shared libraries (CVODE, CVODES, IDA, IDAS, ARKODE, KINSOL) for the sundials Dart package, built from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${COMMIT} by ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (upstream tarball SHA-256 ${SUNDIALS_SHA256}). Verify downloads against SHA256SUMS.txt."
+          if ! gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            prerelease=()
+            if [[ "${GITHUB_REF_TYPE}" != tag ]]; then prerelease=(--prerelease); fi
+            gh release create "${RELEASE_TAG}" "${prerelease[@]}" --target "${COMMIT}" \
+              --title "${RELEASE_TAG}" --notes "${notes}"
+          fi
+          if [[ "$(gh release view "${RELEASE_TAG}" --json assets --jq '.assets | length')" -ne 0 ]]; then
+            echo "::error::Release ${RELEASE_TAG} already has assets. Delete the release to upload new ones."
+            exit 1
+          fi
+          gh release upload "${RELEASE_TAG}" release-assets/*
+          echo "Created ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${RELEASE_TAG}"
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      publish: ${{ steps.tag.outputs.publish }}
+
+  # The required status check for branch protection. The builds above are
+  # skipped on pull requests that do not touch the native build, which counts
+  # as success; failed or cancelled builds fail this check.
+  native-builds:
+    name: Native builds
+    if: always()
+    needs: [changes, build-linux, build-macos, build-ios, build-android, build-windows, dart-smoke, release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the results of the native builds
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if grep -qE '"(failure|cancelled)"' <<<"$RESULTS"; then
+            echo "::error::A native build failed or was cancelled."
+            exit 1
+          fi
+
+  # Pins the hashes of the new release in hashes.dart, like the `pin` job of
+  # package:boring's boring_binaries.yaml. Re-hashes the published assets
+  # (not the workflow artifacts), so the pin matches what `fetch` downloads.
+  # Pull requests opened with the default GITHUB_TOKEN don't trigger CI; set
+  # the PR_TOKEN secret (see upstream-update.yml) so that they do.
+  pin:
+    name: Open the pull request that pins the binaries
+    needs: release
+    if: needs.release.outputs.publish == 'true' && github.repository == 'mosuem/sundials'
+    runs-on: ubuntu-24.04
+    env:
+      HAS_PR_TOKEN: ${{ secrets.PR_TOKEN != '' }}
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Pin the hashes
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          dart pub get
+          dart run tool/regenerate_hashes.dart --version "${TAG}"
+          dart format lib/src/hook_helpers/hashes.dart
+
+      # hashes.dart is published with the package, so the pin needs a changelog
+      # entry and a -wip version, like the upstream update.
+      - name: Update changelog
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+        run: >-
+          dart run tool/update_changelog.dart
+          --replace-pattern '^Use the prebuilt libraries of '
+          --entry "Use the prebuilt libraries of \`${TAG}\`."
+
+      - name: Create pull request
+        id: create-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.PR_TOKEN || github.token }}
+          base: main
+          add-paths: |
+            lib/src/hook_helpers/hashes.dart
+            CHANGELOG.md
+            pubspec.yaml
+          commit-message: Pin the prebuilt binaries of ${{ needs.release.outputs.tag }}
+          branch: pin-binaries-${{ needs.release.outputs.tag }}
+          title: Pin the prebuilt binaries of ${{ needs.release.outputs.tag }}
+          body: >-
+            Pins the SHA-256 hashes of the prebuilt libraries of
+            [`${{ needs.release.outputs.tag }}`](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.release.outputs.tag }}),
+            built from ${{ github.sha }} by
+            [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            of `artifacts-build.yml`. The hashes were computed from the
+            published release assets.
+          labels: dependencies
+          delete-branch: true
+
+      # Merges the pull request once the required checks pass. Needs PR_TOKEN:
+      # merges with the default GITHUB_TOKEN do not trigger the workflows on
+      # main that publish and pin the binaries.
+      - name: Enable auto-merge
+        if: steps.create-pr.outputs.pull-request-number != '' && env.HAS_PR_TOKEN == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ steps.create-pr.outputs.pull-request-number }}
+        run: gh pr merge "$PR" --auto --squash --delete-branch
+
+      # Each run supersedes earlier pin pull requests, so close them instead of
+      # leaving them for someone to clean up.
+      - name: Close superseded pull requests
+        if: steps.create-pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEW_PR: ${{ steps.create-pr.outputs.pull-request-number }}
+          BRANCH_PREFIX: pin-binaries-
+        run: |
+          gh pr list --state open --limit 100 --json number,headRefName |
+            jq -r --arg prefix "$BRANCH_PREFIX" --argjson new "$NEW_PR" \
+              '.[] | select(.headRefName | startswith($prefix))
+                   | select(.number != $new) | .number' |
+            while read -r pr; do
+              gh pr close "$pr" --delete-branch --comment "Superseded by #$NEW_PR."
+            done

@@ -1,0 +1,30 @@
+# .pubignore replaces .gitignore for `dart pub publish`; keep these in sync.
+
+# Dart / Pub tooling & build outputs (trailing slash preserves hook/build.dart)
+.dart_tool/
+.packages
+build/
+pubspec.lock
+coverage/
+doc/api/
+
+# OS & editor scratch files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Native binaries
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Benchmarks: nested runner packages are development-only; only the results
+# document (linked from README.md) is published.
+benchmark/*
+!benchmark/RESULTS.md

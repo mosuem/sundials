@@ -1,0 +1,27 @@
+# Checks the health of pull requests with the reusable workflow of the Dart
+# ecosystem, as package:intl4x and package:boring do.
+#
+# The `breaking` check runs dart_apitool against the latest version of sundials
+# on pub.dev and fails if pubspec.yaml's version is too low for the API
+# changes; the `publish` check validates the package and its version. A `-wip`
+# version suffix marks unreleased work.
+name: Health
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  health:
+    uses: dart-lang/ecosystem/.github/workflows/health.yaml@089511113298a25fed9c0b9d05bda0e8a0bb18bf # main
+    with:
+      checks: "changelog,breaking,publish,do-not-submit,leaking,unused-dependencies"
+      fail_on: "changelog,breaking,publish,do-not-submit"
+      warn_on: "leaking,unused-dependencies"
+      ignore_changelog: "benchmark/**,test/**,tool/**,example/**,.github/**"
+      ignore_packages: "benchmark/**"
+    permissions:
+      pull-requests: write

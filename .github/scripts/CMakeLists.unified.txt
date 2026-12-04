@@ -1,0 +1,355 @@
+# Unified single-library CMake build for SUNDIALS (serial CPU, double precision,
+# 64-bit indices, no MPI).
+#
+# Compiles the 114 unique serial C source files across SUNDIALS core, CVODES,
+# ARKODE, IDAS, KINSOL, NVector (serial, manyvector), SUNMatrix (dense, band,
+# sparse), SUNLinearSolver (dense, band, pcg, spbcgs, spfgmr, spgmr, sptfqmr),
+# SUNNonlinearSolver (newton, fixedpoint, auto), SUNMemory (system),
+# SUNAdaptController (imexgus, mrihtol, soderlind), SUNAdjointCheckpointScheme
+# (fixed), and SUNDomEigEstimator (power) into a single shared library:
+#   - Linux / Android: libsundials.so (SONAME libsundials.so)
+#   - macOS / iOS:     libsundials.dylib (install_name @rpath/libsundials.dylib)
+#   - Windows:         sundials.dll (static MSVC runtime /MT)
+#
+# Usage:
+#   cmake -S <dir-containing-this-file> -B <build-dir> \
+#     -DSUNDIALS_SOURCE_DIR=/path/to/sundials-7.9.0
+
+cmake_minimum_required(VERSION 3.18)
+
+# Respect CMAKE_MSVC_RUNTIME_LIBRARY (requires CMP0091 NEW before project()).
+if(POLICY CMP0091)
+  cmake_policy(SET CMP0091 NEW)
+endif()
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+project(sundials_unified C)
+
+if(NOT DEFINED SUNDIALS_SOURCE_DIR OR NOT EXISTS "${SUNDIALS_SOURCE_DIR}/include/sundials/sundials_types.h")
+  message(FATAL_ERROR "SUNDIALS_SOURCE_DIR must point to an extracted SUNDIALS source tree.")
+endif()
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type" FORCE)
+endif()
+
+# ------------------------------------------------------------------------------
+# Extract SUNDIALS version numbers from upstream CMakeLists.txt
+# ------------------------------------------------------------------------------
+set(SUNDIALS_VERSION_MAJOR "7")
+set(SUNDIALS_VERSION_MINOR "9")
+set(SUNDIALS_VERSION_PATCH "0")
+set(SUNDIALS_VERSION_LABEL "")
+
+if(EXISTS "${SUNDIALS_SOURCE_DIR}/CMakeLists.txt")
+  file(READ "${SUNDIALS_SOURCE_DIR}/CMakeLists.txt" _upstream_cmake)
+  if(_upstream_cmake MATCHES "set\\(PACKAGE_VERSION_MAJOR \"([0-9]+)\"\\)")
+    set(SUNDIALS_VERSION_MAJOR "${CMAKE_MATCH_1}")
+  endif()
+  if(_upstream_cmake MATCHES "set\\(PACKAGE_VERSION_MINOR \"([0-9]+)\"\\)")
+    set(SUNDIALS_VERSION_MINOR "${CMAKE_MATCH_1}")
+  endif()
+  if(_upstream_cmake MATCHES "set\\(PACKAGE_VERSION_PATCH \"([0-9]+)\"\\)")
+    set(SUNDIALS_VERSION_PATCH "${CMAKE_MATCH_1}")
+  endif()
+  if(_upstream_cmake MATCHES "set\\(PACKAGE_VERSION_LABEL \"([^\"]*)\"\\)")
+    set(SUNDIALS_VERSION_LABEL "${CMAKE_MATCH_1}")
+  endif()
+endif()
+
+if(SUNDIALS_VERSION_LABEL)
+  set(SUNDIALS_VERSION "${SUNDIALS_VERSION_MAJOR}.${SUNDIALS_VERSION_MINOR}.${SUNDIALS_VERSION_PATCH}-${SUNDIALS_VERSION_LABEL}")
+else()
+  set(SUNDIALS_VERSION "${SUNDIALS_VERSION_MAJOR}.${SUNDIALS_VERSION_MINOR}.${SUNDIALS_VERSION_PATCH}")
+endif()
+message(STATUS "Building unified SUNDIALS ${SUNDIALS_VERSION} from ${SUNDIALS_SOURCE_DIR}")
+
+# ------------------------------------------------------------------------------
+# Generate sundials_export.h and sundials_config.h in the build directory
+# ------------------------------------------------------------------------------
+set(GEN_INCLUDE_DIR "${CMAKE_CURRENT_BINARY_DIR}/include")
+file(MAKE_DIRECTORY "${GEN_INCLUDE_DIR}/sundials")
+
+file(WRITE "${GEN_INCLUDE_DIR}/sundials/sundials_export.h" [=[
+#ifndef SUNDIALS_EXPORT_H
+#define SUNDIALS_EXPORT_H
+
+#ifdef SUNDIALS_STATIC_DEFINE
+#  define SUNDIALS_EXPORT
+#  define SUNDIALS_NO_EXPORT
+#else
+#  if defined(_WIN32) || defined(__CYGWIN__)
+#    if defined(sundials_EXPORTS) || defined(sundials_core_EXPORTS)
+#      define SUNDIALS_EXPORT __declspec(dllexport)
+#    else
+#      define SUNDIALS_EXPORT __declspec(dllimport)
+#    endif
+#    define SUNDIALS_NO_EXPORT
+#  elif defined(__GNUC__) && __GNUC__ >= 4
+#    define SUNDIALS_EXPORT __attribute__((visibility("default")))
+#    define SUNDIALS_NO_EXPORT __attribute__((visibility("hidden")))
+#  else
+#    define SUNDIALS_EXPORT
+#    define SUNDIALS_NO_EXPORT
+#  endif
+#endif
+
+#ifndef SUNDIALS_DEPRECATED_ATTRIBUTE
+#  if defined(_MSC_VER)
+#    define SUNDIALS_DEPRECATED_ATTRIBUTE __declspec(deprecated)
+#  elif defined(__GNUC__) || defined(__clang__)
+#    define SUNDIALS_DEPRECATED_ATTRIBUTE __attribute__((__deprecated__))
+#  else
+#    define SUNDIALS_DEPRECATED_ATTRIBUTE
+#  endif
+#endif
+
+#ifndef SUNDIALS_DEPRECATED_EXPORT
+#  define SUNDIALS_DEPRECATED_EXPORT SUNDIALS_EXPORT SUNDIALS_DEPRECATED_ATTRIBUTE
+#endif
+
+#ifndef SUNDIALS_DEPRECATED_NO_EXPORT
+#  define SUNDIALS_DEPRECATED_NO_EXPORT SUNDIALS_NO_EXPORT SUNDIALS_DEPRECATED_ATTRIBUTE
+#endif
+
+#endif /* SUNDIALS_EXPORT_H */
+]=])
+
+file(WRITE "${GEN_INCLUDE_DIR}/sundials/sundials_config.h" "
+#ifndef _SUNDIALS_CONFIG_H
+#define _SUNDIALS_CONFIG_H
+
+#include \"sundials/sundials_export.h\"
+
+#if defined(__cplusplus)
+#  define SUNDIALS_NOEXCEPT noexcept
+#else
+#  define SUNDIALS_NOEXCEPT
+#endif
+
+#ifndef SUNDIALS_DEPRECATED_MSG
+#  if defined(_MSC_VER)
+#    define SUNDIALS_DEPRECATED_MSG(msg) __declspec(deprecated(msg))
+#  elif defined(__GNUC__) || defined(__clang__)
+#    define SUNDIALS_DEPRECATED_MSG(msg) __attribute__((__deprecated__(msg)))
+#  else
+#    define SUNDIALS_DEPRECATED_MSG(msg)
+#  endif
+#endif
+
+#ifndef SUNDIALS_DEPRECATED_EXPORT_MSG
+#  define SUNDIALS_DEPRECATED_EXPORT_MSG(msg) SUNDIALS_EXPORT SUNDIALS_DEPRECATED_MSG(msg)
+#endif
+
+#ifndef SUNDIALS_DEPRECATED_NO_EXPORT_MSG
+#  define SUNDIALS_DEPRECATED_NO_EXPORT_MSG(msg) SUNDIALS_NO_EXPORT SUNDIALS_DEPRECATED_MSG(msg)
+#endif
+
+#define SUNDIALS_VERSION \"${SUNDIALS_VERSION}\"
+#define SUNDIALS_VERSION_MAJOR ${SUNDIALS_VERSION_MAJOR}
+#define SUNDIALS_VERSION_MINOR ${SUNDIALS_VERSION_MINOR}
+#define SUNDIALS_VERSION_PATCH ${SUNDIALS_VERSION_PATCH}
+#define SUNDIALS_VERSION_LABEL \"${SUNDIALS_VERSION_LABEL}\"
+#define SUNDIALS_GIT_VERSION \"\"
+
+#if defined(__GNUC__) || defined(__clang__)
+#  define SUNDIALS_C_COMPILER_HAS_BUILTIN_EXPECT
+#  define SUNDIALS_C_COMPILER_HAS_ATTRIBUTE_UNUSED
+#endif
+
+#define SUNDIALS_DOUBLE_PRECISION 1
+#define SUNDIALS_INT64_T 1
+#define SUNDIALS_INDEX_TYPE int64_t
+#define SUNDIALS_COUNTER_TYPE long int
+
+#if !defined(_WIN32) && !defined(WIN32)
+#  define SUNDIALS_HAVE_POSIX_TIMERS
+#endif
+
+#define SUNDIALS_ENABLE_ERROR_CHECKS
+#define SUNDIALS_LOGGING_LEVEL 0
+
+#define SUN_C_COMPILER \"${CMAKE_C_COMPILER_ID}\"
+#define SUN_C_COMPILER_VERSION \"${CMAKE_C_COMPILER_VERSION}\"
+#define SUN_C_COMPILER_FLAGS \"\"
+#define SUN_CXX_COMPILER \"\"
+#define SUN_CXX_COMPILER_VERSION \"\"
+#define SUN_CXX_COMPILER_FLAGS \"\"
+#define SUN_FORTRAN_COMPILER \"\"
+#define SUN_FORTRAN_COMPILER_VERSION \"\"
+#define SUN_FORTRAN_COMPILER_FLAGS \"\"
+#define SUN_BUILD_TYPE \"${CMAKE_BUILD_TYPE}\"
+#define SUN_JOB_ID \"\"
+#define SUN_JOB_START_TIME \"\"
+#define SUN_TPL_LIST \"\"
+#define SUN_TPL_LIST_SIZE \"0\"
+#define SUNDIALS_SPACK_VERSION \"\"
+
+#define SUNDIALS_MPI_ENABLED 0
+
+#define SUNDIALS_ARKODE 1
+#define SUNDIALS_CVODES 1
+#define SUNDIALS_IDAS 1
+#define SUNDIALS_KINSOL 1
+#define SUNDIALS_NVECTOR_SERIAL 1
+#define SUNDIALS_NVECTOR_MANYVECTOR 1
+#define SUNDIALS_SUNMATRIX_BAND 1
+#define SUNDIALS_SUNMATRIX_DENSE 1
+#define SUNDIALS_SUNMATRIX_SPARSE 1
+#define SUNDIALS_SUNLINSOL_BAND 1
+#define SUNDIALS_SUNLINSOL_DENSE 1
+#define SUNDIALS_SUNLINSOL_PCG 1
+#define SUNDIALS_SUNLINSOL_SPBCGS 1
+#define SUNDIALS_SUNLINSOL_SPFGMR 1
+#define SUNDIALS_SUNLINSOL_SPGMR 1
+#define SUNDIALS_SUNLINSOL_SPTFQMR 1
+#define SUNDIALS_SUNNONLINSOL_NEWTON 1
+#define SUNDIALS_SUNNONLINSOL_FIXEDPOINT 1
+#define SUNDIALS_SUNNONLINSOL_AUTO 1
+#define SUNDIALS_SUNADAPTCONTROLLER_IMEXGUS 1
+#define SUNDIALS_SUNADAPTCONTROLLER_MRIHTOL 1
+#define SUNDIALS_SUNADAPTCONTROLLER_SODERLIND 1
+#define SUNDIALS_SUNADJOINTCHECKPOINTSCHEME_FIXED 1
+#define SUNDIALS_SUNDOMEIGEST_POWER 1
+#define SUNDIALS_SUNMEMORY_SYSTEM 1
+
+#endif /* _SUNDIALS_CONFIG_H */
+")
+
+# ------------------------------------------------------------------------------
+# Collect all 114 unique serial C source files (excluding cvode/, ida/,
+# Fortran fmod_*, MPI, XBraid, and TPL backends).
+# ------------------------------------------------------------------------------
+set(_src "${SUNDIALS_SOURCE_DIR}/src")
+
+file(GLOB _sundials_core_srcs
+  "${_src}/sundials/*.c"
+  "${_src}/sundials/sundatanode/*.c"
+)
+list(REMOVE_ITEM _sundials_core_srcs
+  "${_src}/sundials/sundials_mpi_errors.c"
+  "${_src}/sundials/sundials_xbraid.c"
+)
+
+file(GLOB _cvodes_srcs "${_src}/cvodes/*.c")
+file(GLOB _arkode_srcs "${_src}/arkode/*.c")
+file(GLOB _idas_srcs   "${_src}/idas/*.c")
+file(GLOB _kinsol_srcs "${_src}/kinsol/*.c")
+
+file(GLOB _nvector_srcs
+  "${_src}/nvector/serial/*.c"
+  "${_src}/nvector/manyvector/*.c"
+)
+
+file(GLOB _sunmatrix_srcs
+  "${_src}/sunmatrix/dense/*.c"
+  "${_src}/sunmatrix/band/*.c"
+  "${_src}/sunmatrix/sparse/*.c"
+)
+
+file(GLOB _sunlinsol_srcs
+  "${_src}/sunlinsol/dense/*.c"
+  "${_src}/sunlinsol/band/*.c"
+  "${_src}/sunlinsol/pcg/*.c"
+  "${_src}/sunlinsol/spbcgs/*.c"
+  "${_src}/sunlinsol/spfgmr/*.c"
+  "${_src}/sunlinsol/spgmr/*.c"
+  "${_src}/sunlinsol/sptfqmr/*.c"
+)
+
+file(GLOB _sunnonlinsol_srcs
+  "${_src}/sunnonlinsol/newton/*.c"
+  "${_src}/sunnonlinsol/fixedpoint/*.c"
+  "${_src}/sunnonlinsol/auto/*.c"
+)
+
+file(GLOB _sunmemory_srcs
+  "${_src}/sunmemory/system/*.c"
+)
+
+file(GLOB _sunadaptcontroller_srcs
+  "${_src}/sunadaptcontroller/imexgus/*.c"
+  "${_src}/sunadaptcontroller/mrihtol/*.c"
+  "${_src}/sunadaptcontroller/soderlind/*.c"
+)
+
+file(GLOB _sunadjointcheckpointscheme_srcs
+  "${_src}/sunadjointcheckpointscheme/fixed/*.c"
+)
+
+file(GLOB _sundomeigest_srcs
+  "${_src}/sundomeigest/power/*.c"
+)
+
+set(SUNDIALS_SOURCES
+  ${_sundials_core_srcs}
+  ${_cvodes_srcs}
+  ${_arkode_srcs}
+  ${_idas_srcs}
+  ${_kinsol_srcs}
+  ${_nvector_srcs}
+  ${_sunmatrix_srcs}
+  ${_sunlinsol_srcs}
+  ${_sunnonlinsol_srcs}
+  ${_sunmemory_srcs}
+  ${_sunadaptcontroller_srcs}
+  ${_sunadjointcheckpointscheme_srcs}
+  ${_sundomeigest_srcs}
+)
+list(SORT SUNDIALS_SOURCES)
+list(LENGTH SUNDIALS_SOURCES _src_count)
+message(STATUS "Unified SUNDIALS sources: ${_src_count} C files")
+
+# ------------------------------------------------------------------------------
+# Unified shared library target
+# ------------------------------------------------------------------------------
+add_library(sundials SHARED ${SUNDIALS_SOURCES})
+
+set_target_properties(sundials PROPERTIES
+  C_STANDARD 99
+  C_STANDARD_REQUIRED ON
+  C_EXTENSIONS OFF
+  C_VISIBILITY_PRESET hidden
+  VISIBILITY_INLINES_HIDDEN ON
+  OUTPUT_NAME sundials
+)
+
+target_compile_definitions(sundials PRIVATE
+  sundials_core_EXPORTS
+)
+
+target_include_directories(sundials PRIVATE
+  "${GEN_INCLUDE_DIR}"
+  "${SUNDIALS_SOURCE_DIR}/include"
+  "${SUNDIALS_SOURCE_DIR}/src/sundials"
+)
+
+if(MSVC)
+  target_compile_definitions(sundials PRIVATE _CRT_SECURE_NO_WARNINGS)
+  target_compile_options(sundials PRIVATE /wd4996)
+  set_target_properties(sundials PROPERTIES
+    PREFIX ""
+    IMPORT_PREFIX ""
+  )
+elseif(APPLE)
+  target_compile_options(sundials PRIVATE -Wno-deprecated-declarations)
+  set_target_properties(sundials PROPERTIES
+    INSTALL_NAME_DIR "@rpath"
+    BUILD_WITH_INSTALL_RPATH ON
+    MACOSX_RPATH ON
+  )
+elseif(ANDROID)
+  target_compile_definitions(sundials PRIVATE _POSIX_C_SOURCE=200809L)
+  target_compile_options(sundials PRIVATE -Wno-deprecated-declarations)
+  target_link_options(sundials PRIVATE
+    -Wl,-soname,libsundials.so
+    -Wl,-z,max-page-size=16384
+    -Wl,-z,common-page-size=16384
+  )
+  target_link_libraries(sundials PRIVATE m)
+elseif(UNIX)
+  target_compile_definitions(sundials PRIVATE _POSIX_C_SOURCE=200809L)
+  target_compile_options(sundials PRIVATE -Wno-deprecated-declarations)
+  target_link_options(sundials PRIVATE -Wl,-soname,libsundials.so)
+  target_link_libraries(sundials PRIVATE m)
+endif()
