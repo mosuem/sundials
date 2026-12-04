@@ -1,4 +1,4 @@
-## 0.1.0-wip
+## 0.1.0
 
 - Initial release of `sundials` for Dart (targeting SUNDIALS 7.9.0).
 - Raw `@Native` FFI bindings (`package:sundials/ffi.dart`) covering SUNDIALS
