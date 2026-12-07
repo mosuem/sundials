@@ -25,6 +25,7 @@ jobs:
       - name: Re-run jobs that never got a runner
         env:
           GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ secrets.PR_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
@@ -59,4 +60,12 @@ jobs:
           fi
           echo "Jobs cancelled without a runner:"
           echo "$stuck"
+          # Re-run jobs get the permissions of whoever re-runs them, and with
+          # this workflow's read-only token, the release job of
+          # artifacts-build.yml fails to create the release (HTTP 403). So
+          # re-run with PR_TOKEN (see RELEASING.md) if it is set and allowed
+          # to.
+          if [ -n "$PR_TOKEN" ] && GH_TOKEN="$PR_TOKEN" gh run rerun "$RUN_ID" --failed; then
+            exit 0
+          fi
           gh run rerun "$RUN_ID" --failed
