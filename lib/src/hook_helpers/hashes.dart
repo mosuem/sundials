@@ -8,29 +8,51 @@
 //    dart run tool/regenerate_hashes.dart --version <tag>
 //
 
-const String version = 'binaries-7.9.0-20261204-ecea9eff2e90';
+const String version = 'binaries-7.9.0-20261207-32872f97af9f';
 
 const Map<String, String> fileHashes = <String, String>{
+  'libsundials-android-arm64.a':
+      '0380c2bec3e8ad36d609d5ba8f06347b705f73d51cf9fffc774b802ef2375edc',
   'libsundials-android-arm64.so':
-      'b1542a165b986a495a415df9ca10f74c6c879886963e10d62f4a8f0b9f3567d6',
+      '004f7b40b7b26c2a2be75ad745cf2ac7a7aec78acbf0b9c88797f4342b19b7d2',
+  'libsundials-android-x64.a':
+      '5d45bc3b3b41775524e1ef864bd1e600f9aaf3381443de82b992f7ada2ed79d0',
   'libsundials-android-x64.so':
-      '934db181e0e07d6b944d47f8022dece8b94b6e3e9abc05e1b24c2641a9a52c6b',
+      'c15fd67fec3c1f0048686d76d13cb611164c1867cee80fd41539f7d414350add',
+  'libsundials-ios-arm64-sim.a':
+      '0b92aaad12033df943943c5c1321b0eaf9ac69bd026dfc06f6679a31ce92e97d',
   'libsundials-ios-arm64-sim.dylib':
       '68b17aff0e0b6dea38c92ce00e5d6943de4a6ee7c4d50426c66e3f2ced98d067',
+  'libsundials-ios-arm64.a':
+      'cb6ab4eb726e695036b0e3641fe740218149d6cda9847f42b1fc86942d7fd0f5',
   'libsundials-ios-arm64.dylib':
       'be176e1e7cfd936697891c62182b9b78aac706f7d0692e659d98ba7819af48fc',
+  'libsundials-ios-x64-sim.a':
+      '8c67f0f9ed97c08c6613c7e4ba7b485bf5f2d800836ee726f3cd156f840bd45a',
   'libsundials-ios-x64-sim.dylib':
       '0b7822c1cf49684b39fb645f6bd901a020608262987b559ffaaa8050278d657d',
+  'libsundials-linux-arm64.a':
+      '822a6d51bf590d0fc1d7bd6468f26f0801e71f7734a3329691c87883372dc04c',
   'libsundials-linux-arm64.so':
       '7da687ce78b2e0e834b07a8257967dbefa97e9621c90462aadc3ea047670add7',
+  'libsundials-linux-x64.a':
+      '01e72749c08b1929e913e08cb309450812c6722277cd33691092e1b571106820',
   'libsundials-linux-x64.so':
       '96e324c54cc61088e4fcd443553c4be4e6cb7f4da78cf0c70ecb7257e8d58fca',
+  'libsundials-macos-arm64.a':
+      'a8eb0a1194f1b061d23b17129423818959cae58dd6d6bdd6a57347d2cd487476',
   'libsundials-macos-arm64.dylib':
       '52fa5883912c8255f545ea736bf0524b801e4b01aa28733f830bf171cc8123f8',
+  'libsundials-macos-x64.a':
+      'f2de043ef163d907fcc6c8ee89669f253265357d043dbd9420c3df4e5836b18f',
   'libsundials-macos-x64.dylib':
       '1a25e1cad6ba5c17b54bfe7de8255dd7d9800fa751b27a57c5e386413d1f2060',
   'sundials-windows-arm64.dll':
-      '592b84a2dc310f561ac2a00e5df271e15d7150e4d0c449b43baa0b18b0a0f007',
+      '7226371775e3401d2f1b10c47d63de4d11af4c8194c4ba2392eb438fc818d9ac',
+  'sundials-windows-arm64.lib':
+      '0b5ca76d30f04317ed4eed0eb9a95b97e7e1b6232fb8dffe6d732a4bb543e303',
   'sundials-windows-x64.dll':
-      '8297fa12501771e7b3d1aa6dc8d467744dbb1928b7cf604242b0d7dfa0d59f26',
+      '21d6e3d3ce650de36edbe853b2406484757896d4c549162d10e08dac7f5a6aeb',
+  'sundials-windows-x64.lib':
+      'dd3576e6df32388481c38d93217963cabf9f93b06ad8e83beb3ca483f9d8566b',
 };
