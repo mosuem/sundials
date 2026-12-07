@@ -52,9 +52,13 @@ dart test -t tier1          # a single tier
 
 ## Bindings
 
-`dart run ffigen --config ffigen.yaml` regenerates the raw bindings in
-`lib/src/bindings/sundials_bindings.g.dart` from the vendored headers in
-`third_party/headers/`.
+`dart run tool/ffigen.dart` regenerates the raw bindings in
+`lib/src/bindings/sundials_bindings.g.dart` from `ffigen.yaml` and the vendored
+headers in `third_party/headers/`. Do not run `dart run ffigen` directly, as
+the tool also adds the doc comments. The headers have next to no comments, so
+the tool takes the summaries and links from the SUNDIALS documentation of the
+vendored version (its `objects.inv` inventory and pages), which it caches in
+`.dart_tool/sundials_docs/`.
 
 ## Pull requests
 

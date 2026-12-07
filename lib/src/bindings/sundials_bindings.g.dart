@@ -12,12 +12,22 @@ library;
 
 import 'dart:ffi' as ffi;
 
+/// Returns the number of calls made to the user-supplied gloc function (of type
+/// `ARKLocalFn()`) due to the finite difference approximation of the Jacobian
+/// blocks used within the preconditioner setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecGetNumGfnEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKBBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> ngevalsBBDP,
 );
 
+/// Returns the processor-local ARKBBDPRE real and integer workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -32,6 +42,11 @@ external int ARKBBDPrecGetWorkSpace(
   ffi.Pointer<ffi.Long> leniwBBDP,
 );
 
+/// Initializes and allocates (internal) memory for the ARKBBDPRE
+/// preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -57,6 +72,10 @@ external int ARKBBDPrecInit(
   ARKCommFn cfn,
 );
 
+/// Re-initializes the ARKBBDPRE preconditioner module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -72,12 +91,22 @@ external int ARKBBDPrecReInit(
   double dqrely,
 );
 
+/// Returns the number of calls made to the user-supplied right-hand side
+/// function `f^I` for constructing the finite-difference banded Jacobian
+/// approximation used within the preconditioner setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBandPrecGetNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKBandPrecGetNumRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nfevalsBP,
 );
 
+/// Returns the sizes of the ARKBANDPRE real and integer workspaces.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBandPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -92,6 +121,11 @@ external int ARKBandPrecGetWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// Initializes the ARKBANDPRE preconditioner and allocates required (internal)
+/// memory for it.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBandPrecInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -107,10 +141,20 @@ external int ARKBandPrecInit(
   int ml,
 );
 
+/// Disables the stop time set with `ARKStepSetStopTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepClearStopTime).
 @Deprecated('use ARKodeClearStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Computes the current stage state vector using the stored prediction and the
+/// supplied correction from the nonlinear solver i.e., `z_i(t) = z_{pred} +
+/// z_{cor}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKStepComputeState).
 @Deprecated('use ARKodeComputeState instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int ARKStepComputeState(
@@ -119,6 +163,11 @@ external int ARKStepComputeState(
   N_Vector z,
 );
 
+/// This function creates an internal memory block for a problem to be solved
+/// using the ARKStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepCreate).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -136,6 +185,11 @@ external ffi.Pointer<ffi.Void> ARKStepCreate(
   SUNContext sunctx,
 );
 
+/// Creates a `SUNAdjointStepper` object compatible with the provided ARKStep
+/// instance for integrating the adjoint sensitivity system (2.73).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ASA.html#c.ARKStepCreateAdjointStepper).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -157,6 +211,11 @@ external int ARKStepCreateAdjointStepper(
   ffi.Pointer<SUNAdjointStepper> adj_stepper_ptr,
 );
 
+/// Wraps an ARKStep memory block as an `MRIStepInnerStepper` for use with
+/// MRIStep.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepCreateMRIStepInnerStepper).
 @Deprecated('use ARKodeCreateMRIStepInnerStepper instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<MRIStepInnerStepper>)
@@ -166,6 +225,10 @@ external int ARKStepCreateMRIStepInnerStepper(
   ffi.Pointer<MRIStepInnerStepper> stepper,
 );
 
+/// Integrates the ODE over an interval in `t`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
 @ffi.Native<
   ffi.Int Function(
@@ -184,10 +247,19 @@ external int ARKStepEvolve(
   int itask,
 );
 
+/// This function frees the problem memory arkode_mem created by
+/// `ARKStepCreate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepFree).
 @Deprecated('use ARKodeFree instead')
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void ARKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
+/// Returns the value of the integration step size used on the first step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetActualInitStep).
 @Deprecated('use ARKodeGetActualInitStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetActualInitStep(
@@ -195,6 +267,11 @@ external int ARKStepGetActualInitStep(
   ffi.Pointer<sunrealtype> hinused,
 );
 
+/// Returns the explicit and implicit Butcher tables currently in use by the
+/// solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentButcherTables).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -208,6 +285,11 @@ external int ARKStepGetCurrentButcherTables(
   ffi.Pointer<ARKodeButcherTable> Be,
 );
 
+/// Returns the current internal value of `\gamma` used in the implicit solver
+/// Newton matrix (see equation (2.52)).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentGamma).
 @Deprecated('use ARKodeGetCurrentGamma instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetCurrentGamma(
@@ -215,6 +297,11 @@ external int ARKStepGetCurrentGamma(
   ffi.Pointer<sunrealtype> gamma,
 );
 
+/// Returns the current mass matrix. For a time dependent mass matrix the
+/// corresponding time can be obtained from `ARKStepGetCurrentTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKStepGetCurrentMassMatrix).
 @Deprecated('use ARKodeGetCurrentMassMatrix instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKStepGetCurrentMassMatrix(
@@ -222,6 +309,10 @@ external int ARKStepGetCurrentMassMatrix(
   ffi.Pointer<SUNMatrix> M,
 );
 
+/// Returns the current internal solution reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentState).
 @Deprecated('use ARKodeGetCurrentState instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int ARKStepGetCurrentState(
@@ -229,6 +320,10 @@ external int ARKStepGetCurrentState(
   ffi.Pointer<N_Vector> state,
 );
 
+/// Returns the integration step size to be attempted on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentStep).
 @Deprecated('use ARKodeGetCurrentStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetCurrentStep(
@@ -236,6 +331,10 @@ external int ARKStepGetCurrentStep(
   ffi.Pointer<sunrealtype> hcur,
 );
 
+/// Returns the current internal time reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetCurrentTime(
@@ -243,6 +342,18 @@ external int ARKStepGetCurrentTime(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Computes the k-th derivative of the function `y` at the time t, i.e.
+/// `y^{(k)}(t)`, for values of the independent variable satisfying `t_n-h_n \le
+/// t \le t_n`, with `t_n` as current internal time reached, and `h_n` is the
+/// last internal step size successfully used by the solver. This routine uses
+/// an interpolating polynomial of degree min(degree, 5), where degree is the
+/// argument provided to `ARKStepSetInterpolantDegree()`. The user may request k
+/// in the range {0,…, min(degree, kmax)} where kmax depends on the choice of
+/// interpolation module. For Hermite interpolants kmax = 5 and for Lagrange
+/// interpolants kmax = 3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
@@ -254,6 +365,10 @@ external int ARKStepGetDky(
   N_Vector dky,
 );
 
+/// Returns the current error weight vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetErrWeights).
 @Deprecated('use ARKodeGetErrWeights instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepGetErrWeights(
@@ -261,6 +376,11 @@ external int ARKStepGetErrWeights(
   N_Vector eweight,
 );
 
+/// Returns the vector of estimated local truncation errors for the current
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetEstLocalErrors).
 @Deprecated('use ARKodeGetEstLocalErrors instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepGetEstLocalErrors(
@@ -268,6 +388,11 @@ external int ARKStepGetEstLocalErrors(
   N_Vector ele,
 );
 
+/// Returns the internally stored copy of the Jacobian matrix of the ODE
+/// implicit right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetJac).
 @Deprecated('use ARKodeGetJac instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKStepGetJac(
@@ -275,6 +400,12 @@ external int ARKStepGetJac(
   ffi.Pointer<SUNMatrix> J,
 );
 
+/// Returns the value of the internal step counter at which the internally
+/// stored copy of the Jacobian matrix of the ODE implicit right-hand side
+/// function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetJacNumSteps).
 @Deprecated('use ARKodeGetJacNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetJacNumSteps(
@@ -282,6 +413,11 @@ external int ARKStepGetJacNumSteps(
   ffi.Pointer<ffi.Long> nst_J,
 );
 
+/// Returns the time at which the internally stored copy of the Jacobian matrix
+/// of the ODE implicit right-hand side function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetJacTime).
 @Deprecated('use ARKodeGetJacTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetJacTime(
@@ -289,6 +425,10 @@ external int ARKStepGetJacTime(
   ffi.Pointer<sunrealtype> t_J,
 );
 
+/// Returns the last return value from an ARKLS routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLastLinFlag).
 @Deprecated('use ARKodeGetLastLinFlag instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetLastLinFlag(
@@ -296,6 +436,10 @@ external int ARKStepGetLastLinFlag(
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// Returns the last return value from an ARKLS mass matrix interface routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLastMassFlag).
 @Deprecated('use ARKodeGetLastMassFlag instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetLastMassFlag(
@@ -303,6 +447,11 @@ external int ARKStepGetLastMassFlag(
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// Returns the integration step size taken on the last successful internal
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetLastStep(
@@ -310,10 +459,19 @@ external int ARKStepGetLastStep(
   ffi.Pointer<sunrealtype> hlast,
 );
 
+/// Returns the name of the ARKLS constant corresponding to lsflag.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLinReturnFlagName).
 @Deprecated('use ARKodeGetLinReturnFlagName instead')
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKStepGetLinReturnFlagName(int flag);
 
+/// Returns the real and integer workspace used by the ARKLS linear solver
+/// interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -328,6 +486,11 @@ external int ARKStepGetLinWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// Returns the real and integer workspace used by the ARKLS mass matrix linear
+/// solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetMassWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -342,6 +505,10 @@ external int ARKStepGetMassWorkSpace(
   ffi.Pointer<ffi.Long> leniwMLS,
 );
 
+/// Returns all of the nonlinear solver statistics in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNonlinSolvStats).
 @Deprecated('use ARKodeGetNonlinSolvStats instead')
 @ffi.Native<
   ffi.Int Function(
@@ -356,6 +523,11 @@ external int ARKStepGetNonlinSolvStats(
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// Returns all internal data required to construct the current nonlinear
+/// implicit system (11.1) or (11.2):
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKStepGetNonlinearSystemData).
 @Deprecated('use ARKodeGetNonlinearSystemData instead')
 @ffi.Native<
   ffi.Int Function(
@@ -380,6 +552,11 @@ external int ARKStepGetNonlinearSystemData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the cumulative number of accuracy-limited steps taken by the solver
+/// (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumAccSteps).
 @Deprecated('use ARKodeGetNumAccSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumAccSteps(
@@ -387,6 +564,10 @@ external int ARKStepGetNumAccSteps(
   ffi.Pointer<ffi.Long> accsteps,
 );
 
+/// Returns the cumulative number of constraint test failures (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumConstrFails).
 @Deprecated('use ARKodeGetNumConstrFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumConstrFails(
@@ -394,6 +575,10 @@ external int ARKStepGetNumConstrFails(
   ffi.Pointer<ffi.Long> nconstrfails,
 );
 
+/// Returns the number of local error test failures that have occurred (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumErrTestFails).
 @Deprecated('use ARKodeGetNumErrTestFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumErrTestFails(
@@ -401,6 +586,11 @@ external int ARKStepGetNumErrTestFails(
   ffi.Pointer<ffi.Long> netfails,
 );
 
+/// Returns the cumulative number of stability-limited steps taken by the solver
+/// (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumExpSteps).
 @Deprecated('use ARKodeGetNumExpSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumExpSteps(
@@ -408,6 +598,10 @@ external int ARKStepGetNumExpSteps(
   ffi.Pointer<ffi.Long> expsteps,
 );
 
+/// Returns the cumulative number of calls made to the user’s root function `g`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumGEvals).
 @Deprecated('use ARKodeGetNumGEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumGEvals(
@@ -415,6 +609,11 @@ external int ARKStepGetNumGEvals(
   ffi.Pointer<ffi.Long> ngevals,
 );
 
+/// Returns the cumulative number of calls made to the user-supplied
+/// Jacobian-vector setup function, jtsetup.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumJTSetupEvals).
 @Deprecated('use ARKodeGetNumJTSetupEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumJTSetupEvals(
@@ -422,6 +621,10 @@ external int ARKStepGetNumJTSetupEvals(
   ffi.Pointer<ffi.Long> njtsetups,
 );
 
+/// Returns the number of Jacobian evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumJacEvals).
 @Deprecated('use ARKodeGetNumJacEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumJacEvals(
@@ -429,6 +632,11 @@ external int ARKStepGetNumJacEvals(
   ffi.Pointer<ffi.Long> njevals,
 );
 
+/// Returns the cumulative number of calls made to the Jacobian-vector product
+/// function, jtimes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumJtimesEvals).
 @Deprecated('use ARKodeGetNumJtimesEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumJtimesEvals(
@@ -436,6 +644,10 @@ external int ARKStepGetNumJtimesEvals(
   ffi.Pointer<ffi.Long> njvevals,
 );
 
+/// Returns the cumulative number of linear convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinConvFails).
 @Deprecated('use ARKodeGetNumLinConvFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinConvFails(
@@ -443,6 +655,10 @@ external int ARKStepGetNumLinConvFails(
   ffi.Pointer<ffi.Long> nlcfails,
 );
 
+/// Returns the cumulative number of linear iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinIters).
 @Deprecated('use ARKodeGetNumLinIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinIters(
@@ -450,6 +666,12 @@ external int ARKStepGetNumLinIters(
   ffi.Pointer<ffi.Long> nliters,
 );
 
+/// Returns the number of calls to the user-supplied implicit right-hand side
+/// function `f^I` for finite difference Jacobian or Jacobian-vector product
+/// approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinRhsEvals).
 @Deprecated('use ARKodeGetNumLinRhsEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinRhsEvals(
@@ -457,6 +679,11 @@ external int ARKStepGetNumLinRhsEvals(
   ffi.Pointer<ffi.Long> nfevalsLS,
 );
 
+/// Returns the number of calls made to the linear solver’s setup routine (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinSolvSetups).
 @Deprecated('use ARKodeGetNumLinSolvSetups instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinSolvSetups(
@@ -464,6 +691,11 @@ external int ARKStepGetNumLinSolvSetups(
   ffi.Pointer<ffi.Long> nlinsetups,
 );
 
+/// Returns the cumulative number of calls made to the user-supplied
+/// mass-matrix-vector product setup function, mtsetup.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMTSetups).
 @Deprecated('use ARKodeGetNumMTSetups instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMTSetups(
@@ -471,6 +703,10 @@ external int ARKStepGetNumMTSetups(
   ffi.Pointer<ffi.Long> nmtsetups,
 );
 
+/// Returns the cumulative number of mass matrix solver convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassConvFails).
 @Deprecated('use ARKodeGetNumMassConvFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassConvFails(
@@ -478,6 +714,10 @@ external int ARKStepGetNumMassConvFails(
   ffi.Pointer<ffi.Long> nmcfails,
 );
 
+/// Returns the cumulative number of mass matrix solver iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassIters).
 @Deprecated('use ARKodeGetNumMassIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassIters(
@@ -485,6 +725,12 @@ external int ARKStepGetNumMassIters(
   ffi.Pointer<ffi.Long> nmiters,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix ‘matvec’ routine
+/// (matrix-based solvers) or the user-supplied mtimes routine (matris-free
+/// solvers).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassMult).
 @Deprecated('use ARKodeGetNumMassMult instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassMult(
@@ -492,6 +738,11 @@ external int ARKStepGetNumMassMult(
   ffi.Pointer<ffi.Long> nmvevals,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix ‘matvec setup’
+/// (matrix-based solvers) routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassMultSetups).
 @Deprecated('use ARKodeGetNumMassMultSetups instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassMultSetups(
@@ -499,6 +750,11 @@ external int ARKStepGetNumMassMultSetups(
   ffi.Pointer<ffi.Long> nmvsetups,
 );
 
+/// Returns the total number of mass matrix preconditioner evaluations, i.e. the
+/// number of calls made to psetup.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassPrecEvals).
 @Deprecated('use ARKodeGetNumMassPrecEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassPrecEvals(
@@ -506,6 +762,11 @@ external int ARKStepGetNumMassPrecEvals(
   ffi.Pointer<ffi.Long> nmpevals,
 );
 
+/// Returns the number of calls made to the mass matrix preconditioner solve
+/// function, psolve.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassPrecSolves).
 @Deprecated('use ARKodeGetNumMassPrecSolves instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassPrecSolves(
@@ -513,6 +774,12 @@ external int ARKStepGetNumMassPrecSolves(
   ffi.Pointer<ffi.Long> nmpsolves,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix solver ‘setup’
+/// routine; these include all calls to the user-supplied mass-matrix
+/// constructor function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassSetups).
 @Deprecated('use ARKodeGetNumMassSetups instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassSetups(
@@ -520,6 +787,11 @@ external int ARKStepGetNumMassSetups(
   ffi.Pointer<ffi.Long> nmsetups,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix solver ‘solve’
+/// routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassSolves).
 @Deprecated('use ARKodeGetNumMassSolves instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassSolves(
@@ -527,6 +799,11 @@ external int ARKStepGetNumMassSolves(
   ffi.Pointer<ffi.Long> nmsolves,
 );
 
+/// Returns the number of nonlinear solver convergence failures that have
+/// occurred (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumNonlinSolvConvFails).
 @Deprecated('use ARKodeGetNumNonlinSolvConvFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumNonlinSolvConvFails(
@@ -534,6 +811,10 @@ external int ARKStepGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// Returns the number of nonlinear solver iterations performed (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumNonlinSolvIters).
 @Deprecated('use ARKodeGetNumNonlinSolvIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumNonlinSolvIters(
@@ -541,6 +822,12 @@ external int ARKStepGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Long> nniters,
 );
 
+/// Returns the total number of preconditioner evaluations, i.e. the number of
+/// calls made to psetup with `jok` = `SUNFALSE` and that returned `*jcurPtr` =
+/// `SUNTRUE`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumPrecEvals).
 @Deprecated('use ARKodeGetNumPrecEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumPrecEvals(
@@ -548,6 +835,11 @@ external int ARKStepGetNumPrecEvals(
   ffi.Pointer<ffi.Long> npevals,
 );
 
+/// Returns the number of calls made to the preconditioner solve function,
+/// psolve.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumPrecSolves).
 @Deprecated('use ARKodeGetNumPrecSolves instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumPrecSolves(
@@ -555,6 +847,10 @@ external int ARKStepGetNumPrecSolves(
   ffi.Pointer<ffi.Long> npsolves,
 );
 
+/// Get the number of times the relaxation parameter was deemed unacceptable.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxBoundFails).
 @Deprecated('use ARKodeGetNumRelaxBoundFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxBoundFails(
@@ -562,6 +858,10 @@ external int ARKStepGetNumRelaxBoundFails(
   ffi.Pointer<ffi.Long> fails,
 );
 
+/// Get the total number of times applying relaxation failed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxFails).
 @Deprecated('use ARKodeGetNumRelaxFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxFails(
@@ -569,6 +869,10 @@ external int ARKStepGetNumRelaxFails(
   ffi.Pointer<ffi.Long> relax_fails,
 );
 
+/// Get the number of times the user’s relaxation function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxFnEvals).
 @Deprecated('use ARKodeGetNumRelaxFnEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxFnEvals(
@@ -576,6 +880,10 @@ external int ARKStepGetNumRelaxFnEvals(
   ffi.Pointer<ffi.Long> r_evals,
 );
 
+/// Get the number of times the user’s relaxation Jacobian was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxJacEvals).
 @Deprecated('use ARKodeGetNumRelaxJacEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxJacEvals(
@@ -583,6 +891,10 @@ external int ARKStepGetNumRelaxJacEvals(
   ffi.Pointer<ffi.Long> J_evals,
 );
 
+/// Get the number of times the relaxation parameter nonlinear solver failed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxSolveFails).
 @Deprecated('use ARKodeGetNumRelaxSolveFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxSolveFails(
@@ -590,6 +902,10 @@ external int ARKStepGetNumRelaxSolveFails(
   ffi.Pointer<ffi.Long> fails,
 );
 
+/// Get the number of relaxation parameter nonlinear solver iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxSolveIters).
 @Deprecated('use ARKodeGetNumRelaxSolveIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxSolveIters(
@@ -597,6 +913,11 @@ external int ARKStepGetNumRelaxSolveIters(
   ffi.Pointer<ffi.Long> iters,
 );
 
+/// Returns the number of calls to the user’s right-hand side functions, `f^E`
+/// and `f^I` (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
 @ffi.Native<
   ffi.Int Function(
@@ -611,6 +932,10 @@ external int ARKStepGetNumRhsEvals(
   ffi.Pointer<ffi.Long> nfi_evals,
 );
 
+/// Returns the cumulative number of steps attempted by the solver (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumStepAttempts).
 @Deprecated('use ARKodeGetNumStepAttempts instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumStepAttempts(
@@ -618,6 +943,11 @@ external int ARKStepGetNumStepAttempts(
   ffi.Pointer<ffi.Long> step_attempts,
 );
 
+/// Returns the number of failed steps due to a nonlinear solver failure (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumStepSolveFails).
 @Deprecated('use ARKodeGetNumStepSolveFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumStepSolveFails(
@@ -625,6 +955,11 @@ external int ARKStepGetNumStepSolveFails(
   ffi.Pointer<ffi.Long> nncfails,
 );
 
+/// Returns the cumulative number of internal steps taken by the solver (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumSteps(
@@ -632,6 +967,10 @@ external int ARKStepGetNumSteps(
   ffi.Pointer<ffi.Long> nsteps,
 );
 
+/// Returns the current residual weight vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetResWeights).
 @Deprecated('use ARKodeGetResWeights instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepGetResWeights(
@@ -639,10 +978,19 @@ external int ARKStepGetResWeights(
   N_Vector rweight,
 );
 
+/// Returns the name of the ARKStep constant corresponding to flag. See ARKODE
+/// Constants.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKStepGetReturnFlagName(int flag);
 
+/// Returns an array showing which functions were found to have a root.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKStepGetRootInfo(
@@ -650,6 +998,10 @@ external int ARKStepGetRootInfo(
   ffi.Pointer<ffi.Int> rootsfound,
 );
 
+/// Returns many of the most useful optional outputs in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetStepStats).
 @Deprecated('use ARKodeGetStepStats instead')
 @ffi.Native<
   ffi.Int Function(
@@ -670,6 +1022,10 @@ external int ARKStepGetStepStats(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Returns many of the most useful time-stepper statistics in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetTimestepperStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -693,6 +1049,11 @@ external int ARKStepGetTimestepperStats(
   ffi.Pointer<ffi.Long> netfails,
 );
 
+/// Returns a suggested factor by which the user’s tolerances should be scaled
+/// when too much accuracy has been requested for some internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetTolScaleFactor).
 @Deprecated('use ARKodeGetTolScaleFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetTolScaleFactor(
@@ -700,6 +1061,10 @@ external int ARKStepGetTolScaleFactor(
   ffi.Pointer<sunrealtype> tolsfac,
 );
 
+/// Returns the user data pointer previously set with `ARKStepSetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
@@ -709,6 +1074,10 @@ external int ARKStepGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the ARKStep real and integer workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -723,6 +1092,11 @@ external int ARKStepGetWorkSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// Provides required problem specifications and re-initializes the ARKStep
+/// time-stepper module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -740,6 +1114,11 @@ external int ARKStepReInit(
   N_Vector y0,
 );
 
+/// This function specifies a user-supplied function rfun to compute the
+/// residual weight vector `rwt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResFtolerance).
 @Deprecated('use ARKodeResFtolerance instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRwtFn)>()
 external int ARKStepResFtolerance(
@@ -747,6 +1126,10 @@ external int ARKStepResFtolerance(
   ARKRwtFn rfun,
 );
 
+/// This function specifies a scalar absolute residual tolerance.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResStolerance).
 @Deprecated('use ARKodeResStolerance instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepResStolerance(
@@ -754,6 +1137,10 @@ external int ARKStepResStolerance(
   double rabstol,
 );
 
+/// This function specifies a vector of absolute residual tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResVtolerance).
 @Deprecated('use ARKodeResVtolerance instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepResVtolerance(
@@ -761,6 +1148,11 @@ external int ARKStepResVtolerance(
   N_Vector rabstol,
 );
 
+/// Resets the current ARKStep time-stepper module state to the provided
+/// independent variable value and dependent variable vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepReset).
 @Deprecated('use ARKodeReset instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKStepReset(
@@ -769,6 +1161,11 @@ external int ARKStepReset(
   N_Vector yR,
 );
 
+/// Re-sizes ARKStep with a different state vector but with comparable dynamical
+/// time scale.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResize).
 @Deprecated('use ARKodeResize instead')
 @ffi.Native<
   ffi.Int Function(
@@ -789,6 +1186,12 @@ external int ARKStepResize(
   ffi.Pointer<ffi.Void> resize_data,
 );
 
+/// Initializes a rootfinding problem to be solved during the integration of the
+/// ODE system. It must be called after `ARKStepCreate()`, and before
+/// `ARKStepEvolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int ARKStepRootInit(
@@ -797,6 +1200,10 @@ external int ARKStepRootInit(
   ARKRootFn g,
 );
 
+/// This function specifies scalar relative and absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSStolerances).
 @Deprecated('use ARKodeSStolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKStepSStolerances(
@@ -805,6 +1212,12 @@ external int ARKStepSStolerances(
   double abstol,
 );
 
+/// This function specifies a scalar relative tolerance and a vector absolute
+/// tolerance (a potentially different absolute tolerance for each vector
+/// component).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSVtolerances).
 @Deprecated('use ARKodeSVtolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKStepSVtolerances(
@@ -813,6 +1226,10 @@ external int ARKStepSVtolerances(
   N_Vector abstol,
 );
 
+/// Sets a user-supplied time-step controller object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptController).
 @Deprecated('use ARKodeSetAdaptController instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdaptController)>()
 external int ARKStepSetAdaptController(
@@ -820,6 +1237,13 @@ external int ARKStepSetAdaptController(
   SUNAdaptController C,
 );
 
+/// Called by a user to adjust the method order supplied to the temporal
+/// adaptivity controller. For example, if the user expects order reduction due
+/// to problem stiffness, they may request that the controller assume a reduced
+/// order of accuracy for the method by specifying a value `adjust < 0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptivityAdjustment).
 @Deprecated('use ARKodeSetAdaptivityAdjustment instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetAdaptivityAdjustment(
@@ -827,6 +1251,10 @@ external int ARKStepSetAdaptivityAdjustment(
   int adjust,
 );
 
+/// Sets a user-supplied time-step adaptivity function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptivityFn).
 @Deprecated('use SUNAdaptController instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKAdaptFn, ffi.Pointer<ffi.Void>)
@@ -837,6 +1265,11 @@ external int ARKStepSetAdaptivityFn(
   ffi.Pointer<ffi.Void> h_data,
 );
 
+/// Specifies the method (and associated parameters) used for time step
+/// adaptivity.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptivityMethod).
 @Deprecated('use SUNAdaptController instead')
 @ffi.Native<
   ffi.Int Function(
@@ -855,6 +1288,10 @@ external int ARKStepSetAdaptivityMethod(
   ffi.Pointer<sunrealtype> adapt_params,
 );
 
+/// Specifies the fraction of the estimated explicitly stable step to use.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetCFLFraction).
 @Deprecated('use ARKodeSetCFLFraction instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetCFLFraction(
@@ -862,6 +1299,11 @@ external int ARKStepSetCFLFraction(
   double cfl_frac,
 );
 
+/// Specifies a vector defining inequality constraints for each component of the
+/// solution vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetConstraints).
 @Deprecated('use ARKodeSetConstraints instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepSetConstraints(
@@ -869,6 +1311,11 @@ external int ARKStepSetConstraints(
   N_Vector constraints,
 );
 
+/// Specifies if implicit stage derivatives are deduced without evaluating
+/// `f^I`. See §2.2.15.1 for more details.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDeduceImplicitRhs).
 @Deprecated('use ARKodeSetDeduceImplicitRhs instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetDeduceImplicitRhs(
@@ -876,10 +1323,19 @@ external int ARKStepSetDeduceImplicitRhs(
   int deduce,
 );
 
+/// Resets all optional input parameters to ARKStep’s original default values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies a scaled step size ratio tolerance, `\Delta\gamma_{max}` from
+/// §2.2.15.2.3, beyond which the linear solver setup routine will be signaled.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDeltaGammaMax).
 @Deprecated('use ARKodeSetDeltaGammaMax instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetDeltaGammaMax(
@@ -887,21 +1343,46 @@ external int ARKStepSetDeltaGammaMax(
   double dgmax,
 );
 
+/// Deprecated since version 6.2.0 (ARKODE 5.2.0): Use
+/// `ARKodeSetInterpolantDegree()` instead.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDenseOrder).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 
+/// Specifies the factor `\epsilon_L` by which the tolerance on the nonlinear
+/// iteration is multiplied to get a tolerance on the linear iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetEpsLin).
 @Deprecated('use ARKodeSetEpsLin instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 
+/// Specifies the bias to be applied to the error estimates within
+/// accuracy-based adaptivity strategies.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetErrorBias).
 @Deprecated('use SUNAdaptController instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 
+/// Specifies that the implicit portion of problem is disabled, and to use an
+/// explicit RK method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetExplicit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetExplicit(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Disables time step adaptivity within ARKStep, and specifies the fixed time
+/// step size to use for the following internal step(s).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetFixedStep(
@@ -909,6 +1390,11 @@ external int ARKStepSetFixedStep(
   double hfixed,
 );
 
+/// Specifies the step growth interval in which the step size will remain
+/// unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetFixedStepBounds).
 @Deprecated('use ARKodeSetFixedStepBounds instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKStepSetFixedStepBounds(
@@ -917,16 +1403,37 @@ external int ARKStepSetFixedStepBounds(
   double ub,
 );
 
+/// Specifies that both the implicit and explicit portions of problem are
+/// enabled, and to use an additive Runge–Kutta method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetImEx).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetImEx(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies that the explicit portion of problem is disabled, and to use a
+/// diagonally implicit RK method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetImplicit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetImplicit(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies the initial time step size ARKStep should use after
+/// initialization, re-initialization, or resetting.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInitStep).
 @Deprecated('use ARKodeSetInitStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 
+/// Specifies the degree of the polynomial interpolant used for dense output
+/// (i.e. interpolation of solution output values and implicit method
+/// predictors).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetInterpolantDegree(
@@ -934,6 +1441,12 @@ external int ARKStepSetInterpolantDegree(
   int degree,
 );
 
+/// Deprecated since version 7.1.0 (ARKODE 6.1.0): This function is now a
+/// wrapper to `ARKodeSetInterpolantType()`, see the documentation for that
+/// function instead.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetInterpolantType(
@@ -941,6 +1454,12 @@ external int ARKStepSetInterpolantType(
   int itype,
 );
 
+/// Specifies that the output solution should be interpolated when the current
+/// `t` equals the specified `tstop` (instead of merely copying the internal
+/// solution `y_n`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInterpolateStopTime).
 @Deprecated('use ARKodeSetInterpolateStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetInterpolateStopTime(
@@ -948,6 +1467,11 @@ external int ARKStepSetInterpolateStopTime(
   int interp,
 );
 
+/// Specifies the number of steps after which the Jacobian information is
+/// considered out-of-date, `msbj` from §2.2.15.2.3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacEvalFrequency).
 @Deprecated('use ARKodeSetJacEvalFrequency instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKStepSetJacEvalFrequency(
@@ -955,10 +1479,19 @@ external int ARKStepSetJacEvalFrequency(
   int msbj,
 );
 
+/// Specifies the Jacobian approximation routine to be used for the matrix-based
+/// solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacFn).
 @Deprecated('use ARKodeSetJacFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsJacFn)>()
 external int ARKStepSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 
+/// Specifies the Jacobian-times-vector setup and product functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacTimes).
 @Deprecated('use ARKodeSetJacTimes instead')
 @ffi.Native<
   ffi.Int Function(
@@ -973,6 +1506,11 @@ external int ARKStepSetJacTimes(
   ARKLsJacTimesVecFn jtimes,
 );
 
+/// Specifies an alternative implicit right-hand side function for use in the
+/// internal Jacobian-vector product difference quotient approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacTimesRhsFn).
 @Deprecated('use ARKodeSetJacTimesRhsFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKStepSetJacTimesRhsFn(
@@ -980,6 +1518,13 @@ external int ARKStepSetJacTimesRhsFn(
   ARKRhsFn jtimesRhsFn,
 );
 
+/// Specifies the factor to use when converting from the integrator tolerance
+/// (WRMS norm) to the linear solver tolerance (L2 norm) for Newton linear
+/// system solves. See §10.2.2 for how this tolerance is used in the linear
+/// solver convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLSNormFactor).
 @Deprecated('use ARKodeSetLSNormFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetLSNormFactor(
@@ -987,6 +1532,11 @@ external int ARKStepSetLSNormFactor(
   double nrmfac,
 );
 
+/// Specifies the frequency of calls to the linear solver setup routine, `msbp`
+/// from §2.2.15.2.3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLSetupFrequency).
 @Deprecated('use ARKodeSetLSetupFrequency instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetLSetupFrequency(
@@ -994,6 +1544,11 @@ external int ARKStepSetLSetupFrequency(
   int msbp,
 );
 
+/// Specifies the linear system approximation routine to be used for the
+/// matrix-based solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinSysFn).
 @Deprecated('use ARKodeSetLinSysFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsLinSysFn)>()
 external int ARKStepSetLinSysFn(
@@ -1001,10 +1556,19 @@ external int ARKStepSetLinSysFn(
   ARKLsLinSysFn linsys,
 );
 
+/// Specifies that the implicit portion of the problem is linear.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinear).
 @Deprecated('use ARKodeSetLinear instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 
+/// Enables or disables scaling the linear system solution to account for a
+/// change in `\gamma` in the linear system. For more details see §10.2.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinearSolutionScaling).
 @Deprecated('use ARKodeSetLinearSolutionScaling instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetLinearSolutionScaling(
@@ -1012,6 +1576,11 @@ external int ARKStepSetLinearSolutionScaling(
   int onoff,
 );
 
+/// This function specifies the `SUNLinearSolver` object that ARKStep should
+/// use, as well as a template Jacobian `SUNMatrix` object (if applicable).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinearSolver).
 @Deprecated('use ARKodeSetLinearSolver instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
@@ -1022,6 +1591,11 @@ external int ARKStepSetLinearSolver(
   SUNMatrix A,
 );
 
+/// Specifies the factor by which the tolerance on the nonlinear iteration is
+/// multiplied to get a tolerance on the mass matrix linear iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassEpsLin).
 @Deprecated('use ARKodeSetMassEpsLin instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMassEpsLin(
@@ -1029,6 +1603,11 @@ external int ARKStepSetMassEpsLin(
   double eplifac,
 );
 
+/// Specifies the mass matrix approximation routine to be used for the
+/// matrix-based solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassFn).
 @Deprecated('use ARKodeSetMassFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsMassFn)>()
 external int ARKStepSetMassFn(
@@ -1036,6 +1615,13 @@ external int ARKStepSetMassFn(
   ARKLsMassFn mass,
 );
 
+/// Specifies the factor to use when converting from the integrator tolerance
+/// (WRMS norm) to the linear solver tolerance (L2 norm) for mass matrix linear
+/// system solves. See §10.2.2 for how this tolerance is used in the linear
+/// solver convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassLSNormFactor).
 @Deprecated('use ARKodeSetMassLSNormFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMassLSNormFactor(
@@ -1043,6 +1629,11 @@ external int ARKStepSetMassLSNormFactor(
   double nrmfac,
 );
 
+/// This function specifies the `SUNLinearSolver` object that ARKStep should use
+/// for mass matrix systems, as well as a template `SUNMatrix` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassLinearSolver).
 @Deprecated('use ARKodeSetMassLinearSolver instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix, ffi.Int)
@@ -1054,6 +1645,10 @@ external int ARKStepSetMassLinearSolver(
   int time_dep,
 );
 
+/// Specifies the mass matrix preconditioner setup and solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassPreconditioner).
 @Deprecated('use ARKodeSetMassPreconditioner instead')
 @ffi.Native<
   ffi.Int Function(
@@ -1068,6 +1663,10 @@ external int ARKStepSetMassPreconditioner(
   ARKLsMassPrecSolveFn psolve,
 );
 
+/// Specifies the mass matrix-times-vector setup and product functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassTimes).
 @Deprecated('use ARKodeSetMassTimes instead')
 @ffi.Native<
   ffi.Int Function(
@@ -1084,6 +1683,12 @@ external int ARKStepSetMassTimes(
   ffi.Pointer<ffi.Void> mtimes_data,
 );
 
+/// Specifies the maximum step size growth factor upon an algebraic solver
+/// convergence failure on a stage solve within a step, `\eta_{cf}` from
+/// §2.2.15.3.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxCFailGrowth).
 @Deprecated('use ARKodeSetMaxCFailGrowth instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxCFailGrowth(
@@ -1091,6 +1696,12 @@ external int ARKStepSetMaxCFailGrowth(
   double etacf,
 );
 
+/// Specifies the maximum number of nonlinear solver convergence failures
+/// permitted during one step, `max_{ncf}` from §2.2.15.3.1, before ARKStep will
+/// return with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxConvFails).
 @Deprecated('use ARKodeSetMaxConvFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxConvFails(
@@ -1098,6 +1709,11 @@ external int ARKStepSetMaxConvFails(
   int maxncf,
 );
 
+/// Specifies the maximum step size growth factor upon multiple successive
+/// accuracy-based error failures in the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxEFailGrowth).
 @Deprecated('use ARKodeSetMaxEFailGrowth instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxEFailGrowth(
@@ -1105,6 +1721,11 @@ external int ARKStepSetMaxEFailGrowth(
   double etamxf,
 );
 
+/// Specifies the maximum number of error test failures permitted in attempting
+/// one step, before returning with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxErrTestFails).
 @Deprecated('use ARKodeSetMaxErrTestFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxErrTestFails(
@@ -1112,6 +1733,11 @@ external int ARKStepSetMaxErrTestFails(
   int maxnef,
 );
 
+/// Specifies the maximum allowed growth factor in step size following the very
+/// first integration step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxFirstGrowth).
 @Deprecated('use ARKodeSetMaxFirstGrowth instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxFirstGrowth(
@@ -1119,6 +1745,11 @@ external int ARKStepSetMaxFirstGrowth(
   double etamx1,
 );
 
+/// Specifies the maximum allowed growth factor in step size between consecutive
+/// steps in the integration process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxGrowth).
 @Deprecated('use ARKodeSetMaxGrowth instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxGrowth(
@@ -1126,6 +1757,12 @@ external int ARKStepSetMaxGrowth(
   double mx_growth,
 );
 
+/// Specifies the maximum number of messages issued by the solver to warn that
+/// `t+h=t` on the next internal step, before ARKStep will instead return with
+/// an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxHnilWarns).
 @Deprecated('use ARKodeSetMaxHnilWarns instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxHnilWarns(
@@ -1133,6 +1770,11 @@ external int ARKStepSetMaxHnilWarns(
   int mxhnil,
 );
 
+/// Specifies the maximum number of nonlinear solver iterations permitted per
+/// implicit stage solve within each time step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxNonlinIters).
 @Deprecated('use ARKodeSetMaxNonlinIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxNonlinIters(
@@ -1140,6 +1782,11 @@ external int ARKStepSetMaxNonlinIters(
   int maxcor,
 );
 
+/// Specifies the maximum number of constraint failures in a step before ARKStep
+/// will return with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxNumConstrFails).
 @Deprecated('use ARKodeSetMaxNumConstrFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxNumConstrFails(
@@ -1147,6 +1794,12 @@ external int ARKStepSetMaxNumConstrFails(
   int maxfails,
 );
 
+/// Specifies the maximum number of steps to be taken by the solver in its
+/// attempt to reach the next output time, before ARKStep will return with an
+/// error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKStepSetMaxNumSteps(
@@ -1154,10 +1807,20 @@ external int ARKStepSetMaxNumSteps(
   int mxsteps,
 );
 
+/// Specifies the upper bound on the magnitude of the time step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxStep).
 @Deprecated('use ARKodeSetMaxStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 
+/// Specifies the minimum allowed reduction factor in step size between step
+/// attempts, resulting from a temporal error failure in the integration
+/// process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMinReduction).
 @Deprecated('use ARKodeSetMinReduction instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMinReduction(
@@ -1165,10 +1828,19 @@ external int ARKStepSetMinReduction(
   double eta_min,
 );
 
+/// Specifies the lower bound on the magnitude of the time step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMinStep).
 @Deprecated('use ARKodeSetMinStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 
+/// Specifies an alternative implicit right-hand side function for evaluating
+/// `f^I(t,y)` within nonlinear system function evaluations (2.44) - (2.46).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNlsRhsFn).
 @Deprecated('use ARKodeSetNlsRhsFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKStepSetNlsRhsFn(
@@ -1176,10 +1848,20 @@ external int ARKStepSetNlsRhsFn(
   ARKRhsFn nls_fi,
 );
 
+/// Disables issuing a warning if some root function appears to be identically
+/// zero at the beginning of the integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies the constant `c_r` used in estimating the nonlinear solver
+/// convergence rate (2.58).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinCRDown).
 @Deprecated('use ARKodeSetNonlinCRDown instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetNonlinCRDown(
@@ -1187,6 +1869,11 @@ external int ARKStepSetNonlinCRDown(
   double crdown,
 );
 
+/// Specifies the safety factor `\epsilon` used within the nonlinear solver
+/// convergence test (2.59).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinConvCoef).
 @Deprecated('use ARKodeSetNonlinConvCoef instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetNonlinConvCoef(
@@ -1194,6 +1881,11 @@ external int ARKStepSetNonlinConvCoef(
   double nlscoef,
 );
 
+/// Specifies the nonlinear correction threshold `r_{div}` from (2.60), beyond
+/// which the iteration will be declared divergent.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinRDiv).
 @Deprecated('use ARKodeSetNonlinRDiv instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetNonlinRDiv(
@@ -1201,10 +1893,19 @@ external int ARKStepSetNonlinRDiv(
   double rdiv,
 );
 
+/// Specifies that the implicit portion of the problem is nonlinear.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinear).
 @Deprecated('use ARKodeSetNonlinear instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// This function specifies the `SUNNonlinearSolver` object that ARKStep should
+/// use for implicit stage solves.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinearSolver).
 @Deprecated('use ARKodeSetNonlinearSolver instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int ARKStepSetNonlinearSolver(
@@ -1212,10 +1913,19 @@ external int ARKStepSetNonlinearSolver(
   SUNNonlinearSolver NLS,
 );
 
+/// Sets all adaptivity and solver parameters to our “best guess” values for a
+/// given integration method type (ERK, DIRK, ARK) and a given method order.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetOptimalParams).
 @Deprecated('adjust parameters individually instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetOptimalParams(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies the order of accuracy for the ARK/DIRK/ERK integration method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
@@ -1234,6 +1944,10 @@ external int ARKStepSetPostprocessStepFn(
   ARKPostProcessFn ProcessStep,
 );
 
+/// Specifies the user-supplied preconditioner setup and solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetPreconditioner).
 @Deprecated('use ARKodeSetPreconditioner instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsPrecSetupFn, ARKLsPrecSolveFn)
@@ -1244,6 +1958,11 @@ external int ARKStepSetPreconditioner(
   ARKLsPrecSolveFn psolve,
 );
 
+/// Specifies the method from §2.2.15.5 to use for predicting implicit
+/// solutions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetPredictorMethod).
 @Deprecated('use ARKodeSetPredictorMethod instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetPredictorMethod(
@@ -1251,6 +1970,11 @@ external int ARKStepSetPredictorMethod(
   int method,
 );
 
+/// Sets the step size reduction factor applied after a failed relaxation
+/// application.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxEtaFail).
 @Deprecated('use ARKodeSetRelaxEtaFail instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxEtaFail(
@@ -1258,6 +1982,11 @@ external int ARKStepSetRelaxEtaFail(
   double eta_rf,
 );
 
+/// Attaches the user supplied functions for evaluating the relaxation function
+/// (`rfn`) and its Jacobian (`rjac`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxFn).
 @Deprecated('use ARKodeSetRelaxFn instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRelaxFn, ARKRelaxJacFn)
@@ -1268,6 +1997,10 @@ external int ARKStepSetRelaxFn(
   ARKRelaxJacFn rjac,
 );
 
+/// Sets the smallest acceptable value for the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxLowerBound).
 @Deprecated('use ARKodeSetRelaxLowerBound instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxLowerBound(
@@ -1275,6 +2008,11 @@ external int ARKStepSetRelaxLowerBound(
   double lower,
 );
 
+/// Sets the maximum number of times applying relaxation can fail within a step
+/// attempt before the integration is halted with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxMaxFails).
 @Deprecated('use ARKodeSetRelaxMaxFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetRelaxMaxFails(
@@ -1282,6 +2020,11 @@ external int ARKStepSetRelaxMaxFails(
   int max_fails,
 );
 
+/// Sets the maximum number of nonlinear iterations allowed when solving for the
+/// relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxMaxIters).
 @Deprecated('use ARKodeSetRelaxMaxIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetRelaxMaxIters(
@@ -1289,6 +2032,10 @@ external int ARKStepSetRelaxMaxIters(
   int max_iters,
 );
 
+/// Sets the nonlinear solver residual tolerance to use when solving (2.68).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxResTol).
 @Deprecated('use ARKodeSetRelaxResTol instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxResTol(
@@ -1296,6 +2043,10 @@ external int ARKStepSetRelaxResTol(
   double res_tol,
 );
 
+/// Sets the nonlinear solver method used to compute the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxSolver).
 @Deprecated('use ARKodeSetRelaxSolver instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ARKStepSetRelaxSolver(
@@ -1303,6 +2054,11 @@ external int ARKStepSetRelaxSolver(
   int solver,
 );
 
+/// Sets the nonlinear solver relative and absolute tolerance on changes in `r`
+/// iterates when solving (2.68).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxTol).
 @Deprecated('use ARKodeSetRelaxTol instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKStepSetRelaxTol(
@@ -1311,6 +2067,10 @@ external int ARKStepSetRelaxTol(
   double abs_tol,
 );
 
+/// Sets the largest acceptable value for the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxUpperBound).
 @Deprecated('use ARKodeSetRelaxUpperBound instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxUpperBound(
@@ -1318,6 +2078,10 @@ external int ARKStepSetRelaxUpperBound(
   double upper,
 );
 
+/// Specifies the direction of zero-crossings to be located and returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKStepSetRootDirection(
@@ -1325,6 +2089,11 @@ external int ARKStepSetRootDirection(
   ffi.Pointer<ffi.Int> rootdir,
 );
 
+/// Specifies the safety factor to be applied to the accuracy-based estimated
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetSafetyFactor).
 @Deprecated('use ARKodeSetSafetyFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetSafetyFactor(
@@ -1332,6 +2101,11 @@ external int ARKStepSetSafetyFactor(
   double safety,
 );
 
+/// Specifies the threshold for “multiple” successive error failures before the
+/// etamxf parameter from `ARKStepSetMaxEFailGrowth()` is applied.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetSmallNumEFails).
 @Deprecated('use ARKodeSetSmallNumEFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetSmallNumEFails(
@@ -1339,6 +2113,11 @@ external int ARKStepSetSmallNumEFails(
   int small_nef,
 );
 
+/// Sets the problem-dependent function to estimate a stable time step size for
+/// the explicit portion of the ODE system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetStabilityFn).
 @Deprecated('use ARKodeSetStabilityFn instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKExpStabFn, ffi.Pointer<ffi.Void>)
@@ -1349,6 +2128,12 @@ external int ARKStepSetStabilityFn(
   ffi.Pointer<ffi.Void> estab_data,
 );
 
+/// Sets the user-supplied function to update the implicit stage predictor prior
+/// to execution of the nonlinear or linear solver algorithms that compute the
+/// implicit stage solution.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetStagePredictFn).
 @Deprecated('use ARKodeSetStagePredictFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKStagePredictFn)>()
 external int ARKStepSetStagePredictFn(
@@ -1356,10 +2141,20 @@ external int ARKStepSetStagePredictFn(
   ARKStagePredictFn PredictStage,
 );
 
+/// Specifies the value of the independent variable `t` past which the solution
+/// is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
+/// Indicates to use specific built-in Butcher tables for the ERK, DIRK or ARK
+/// method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetTableName).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1373,6 +2168,11 @@ external int ARKStepSetTableName(
   ffi.Pointer<ffi.Char> etable,
 );
 
+/// Indicates to use specific built-in Butcher tables for the ERK, DIRK or ARK
+/// method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetTableNum).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int ARKStepSetTableNum(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1380,6 +2180,11 @@ external int ARKStepSetTableNum(
   int etable,
 );
 
+/// Specifies a customized Butcher table (or pair) for the ERK, DIRK, or ARK
+/// method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetTables).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1397,6 +2202,11 @@ external int ARKStepSetTables(
   ARKodeButcherTable Be,
 );
 
+/// Specifies the user data block user_data and attaches it to the main ARKStep
+/// memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetUserData(
@@ -1404,6 +2214,11 @@ external int ARKStepSetUserData(
   ffi.Pointer<ffi.Void> user_data,
 );
 
+/// This function specifies a user-supplied function efun to compute the error
+/// weight vector `ewt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepWFtolerances).
 @Deprecated('use ARKodeWFtolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int ARKStepWFtolerances(
@@ -1411,12 +2226,24 @@ external int ARKStepWFtolerances(
   ARKEwtFn efun,
 );
 
+/// Allocates an empty Butcher table.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Alloc).
 @ffi.Native<ARKodeButcherTable Function(ffi.Int, ffi.Int)>()
 external ARKodeButcherTable ARKodeButcherTable_Alloc(int stages, int embedded);
 
+/// Creates copy of the given Butcher table.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Copy).
 @ffi.Native<ARKodeButcherTable Function(ARKodeButcherTable)>()
 external ARKodeButcherTable ARKodeButcherTable_Copy(ARKodeButcherTable B);
 
+/// Allocates a Butcher table and fills it with the given values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Create).
 @ffi.Native<
   ARKodeButcherTable Function(
     ffi.Int,
@@ -1438,34 +2265,90 @@ external ARKodeButcherTable ARKodeButcherTable_Create(
   ffi.Pointer<sunrealtype> d_1d,
 );
 
+/// Converts a specified diagonally-implicit Butcher table ID to a string of the
+/// same name. The prototype for this function, as well as the integer names for
+/// each provided method, are defined in the header file
+/// `arkode/arkode_butcher_dirk.h`. For further information on these tables and
+/// their corresponding identifiers, see §2.8.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_DIRKIDToName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Char> ARKodeButcherTable_DIRKIDToName(int imethod);
 
+/// Converts a specified explicit Butcher table ID to a string of the same name.
+/// The prototype for this function, as well as the integer names for each
+/// provided method, are defined in the header file
+/// `arkode/arkode_butcher_erk.h`. For further information on these tables and
+/// their corresponding identifiers, see §2.8.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_ERKIDToName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Char> ARKodeButcherTable_ERKIDToName(int emethod);
 
+/// Deallocate the Butcher table memory.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Free).
 @ffi.Native<ffi.Void Function(ARKodeButcherTable)>()
 external void ARKodeButcherTable_Free(ARKodeButcherTable B);
 
+/// Determine if the table satisfies `A[stages - 1][i] == b[i]`
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_IsStifflyAccurate).
 @ffi.Native<ffi.Int Function(ARKodeButcherTable)>()
 external int ARKodeButcherTable_IsStifflyAccurate(ARKodeButcherTable B);
 
+/// Retrieves a specified diagonally-implicit Butcher table. The prototype for
+/// this function, as well as the integer names for each provided method, are
+/// defined in the header file `arkode/arkode_butcher_dirk.h`. For further
+/// information on these tables and their corresponding identifiers, see §2.8.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadDIRK).
 @ffi.Native<ARKodeButcherTable Function(ffi.Int)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadDIRK(int imethod);
 
+/// Retrieves a specified diagonally-implicit Butcher table. The prototype for
+/// this function, as well as the names for each provided method, are defined in
+/// the header file `arkode/arkode_butcher_dirk.h`. For further information on
+/// these tables and their corresponding names, see §2.8.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadDIRKByName).
 @ffi.Native<ARKodeButcherTable Function(ffi.Pointer<ffi.Char>)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadDIRKByName(
   ffi.Pointer<ffi.Char> imethod,
 );
 
+/// Retrieves a specified explicit Butcher table. The prototype for this
+/// function, as well as the integer names for each provided method, are defined
+/// in the header file `arkode/arkode_butcher_erk.h`. For further information on
+/// these tables and their corresponding identifiers, see §2.8.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadERK).
 @ffi.Native<ARKodeButcherTable Function(ffi.Int)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadERK(int emethod);
 
+/// Retrieves a specified explicit Butcher table. The prototype for this
+/// function, as well as the names for each provided method, are defined in the
+/// header file `arkode/arkode_butcher_erk.h`. For further information on these
+/// tables and their corresponding names, see §2.8.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadERKByName).
 @ffi.Native<ARKodeButcherTable Function(ffi.Pointer<ffi.Char>)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadERKByName(
   ffi.Pointer<ffi.Char> emethod,
 );
 
+/// Get the real and integer workspace size for a Butcher table.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Void Function(
@@ -1480,9 +2363,19 @@ external void ARKodeButcherTable_Space(
   ffi.Pointer<sunindextype> lrw,
 );
 
+/// Disables the stop time set with `ARKodeSetStopTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeClearStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Computes the current stage state vector using the stored prediction and the
+/// supplied correction from the nonlinear solver i.e., `z_i(t) = z_{pred} +
+/// z_{cor}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKodeComputeState).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int ARKodeComputeState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1490,6 +2383,10 @@ external int ARKodeComputeState(
   N_Vector z,
 );
 
+/// Wraps an ARKODE integrator as an `MRIStepInnerStepper` for use with MRIStep.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeCreateMRIStepInnerStepper).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<MRIStepInnerStepper>)
 >()
@@ -1498,12 +2395,20 @@ external int ARKodeCreateMRIStepInnerStepper(
   ffi.Pointer<MRIStepInnerStepper> stepper,
 );
 
+/// Wraps an ARKODE integrator as a `SUNStepper`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeCreateSUNStepper).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNStepper>)>()
 external int ARKodeCreateSUNStepper(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<SUNStepper> stepper,
 );
 
+/// Integrates the ODE over an interval in `t`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeEvolve).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1521,51 +2426,97 @@ external int ARKodeEvolve(
   int itask,
 );
 
+/// This function frees the problem memory created a stepper constructor.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void ARKodeFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
+/// Returns the accumulated temporal error estimate.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetAccumulatedError).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetAccumulatedError(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> accum_error,
 );
 
+/// Returns the value of the integration step size used on the first step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetActualInitStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetActualInitStep(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> hinused,
 );
 
+/// Returns the current internal value of `\gamma` used in the implicit solver
+/// Newton matrix (see equation (2.52)).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentGamma).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetCurrentGamma(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> gamma,
 );
 
+/// Returns the current mass matrix. For a time dependent mass matrix the
+/// corresponding time can be obtained from `ARKodeGetCurrentTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKodeGetCurrentMassMatrix).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKodeGetCurrentMassMatrix(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<SUNMatrix> M,
 );
 
+/// Returns the current internal solution reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentState).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int ARKodeGetCurrentState(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<N_Vector> state,
 );
 
+/// Returns the integration step size to be attempted on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetCurrentStep(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> hcur,
 );
 
+/// Returns the current internal time reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetCurrentTime(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Computes the k-th derivative of the function `y` at the time t, i.e.
+/// `y^{(k)}(t)`, for values of the independent variable satisfying `t_n-h_n \le
+/// t \le t_n`, with `t_n` as current internal time reached, and `h_n` is the
+/// last internal step size successfully used by the solver. This routine uses
+/// an interpolating polynomial of degree min(degree, 5), where degree is the
+/// argument provided to `ARKodeSetInterpolantDegree()`. The user may request k
+/// in the range {0,…, min(degree, kmax)} where kmax depends on the choice of
+/// interpolation module. For Hermite interpolants kmax = 5 and for Lagrange
+/// interpolants kmax = 3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetDky).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -1576,69 +2527,124 @@ external int ARKodeGetDky(
   N_Vector dky,
 );
 
+/// Returns the current error weight vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeGetErrWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
   N_Vector eweight,
 );
 
+/// Returns the vector of estimated local truncation errors for the current
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetEstLocalErrors).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeGetEstLocalErrors(
   ffi.Pointer<ffi.Void> arkode_mem,
   N_Vector ele,
 );
 
+/// Returns the internally stored copy of the Jacobian matrix of the ODE
+/// implicit right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetJac).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKodeGetJac(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<SUNMatrix> J,
 );
 
+/// Returns the value of the internal step counter at which the internally
+/// stored copy of the Jacobian matrix of the ODE implicit right-hand side
+/// function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetJacNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetJacNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nst_J,
 );
 
+/// Returns the time at which the internally stored copy of the Jacobian matrix
+/// of the ODE implicit right-hand side function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetJacTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetJacTime(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> t_J,
 );
 
+/// Returns the last return value from an ARKLS routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastLinFlag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetLastLinFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// Returns the last return value from an ARKLS mass matrix interface routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastMassFlag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetLastMassFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// Returns the last saved solution reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastState).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int ARKodeGetLastState(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<N_Vector> state,
 );
 
+/// Returns the integration step size taken on the last successful internal
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetLastStep(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> hlast,
 );
 
+/// Returns the last saved time reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetLastTime(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> tn,
 );
 
+/// Returns the name of the ARKLS constant corresponding to lsflag.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLinReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKodeGetLinReturnFlagName(int flag);
 
+/// Returns the real and integer workspace used by the ARKLS linear solver
+/// interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -1653,6 +2659,11 @@ external int ARKodeGetLinWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// Returns the real and integer workspace used by the ARKLS mass matrix linear
+/// solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetMassWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -1667,6 +2678,10 @@ external int ARKodeGetMassWorkSpace(
   ffi.Pointer<ffi.Long> leniwMLS,
 );
 
+/// Returns all of the nonlinear solver statistics in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNonlinSolvStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1680,6 +2695,11 @@ external int ARKodeGetNonlinSolvStats(
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// Returns all internal data required to construct the current nonlinear
+/// implicit system (11.1) or (11.2):
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKodeGetNonlinearSystemData).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1703,192 +2723,344 @@ external int ARKodeGetNonlinearSystemData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the cumulative number of accuracy-limited steps taken by the solver
+/// (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumAccSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumAccSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> accsteps,
 );
 
+/// Returns the cumulative number of constraint test failures (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumConstrFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nconstrfails,
 );
 
+/// Returns the number of local error test failures that have occurred (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> netfails,
 );
 
+/// Returns the cumulative number of stability-limited steps taken by the solver
+/// (so far). If the combination of the maximum number of stages and the current
+/// time step size in the LSRKStep module will not allow for a stable step, the
+/// counter also accounts for such returns.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumExpSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumExpSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> expsteps,
 );
 
+/// Returns the cumulative number of calls made to the user’s root function `g`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumGEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumGEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> ngevals,
 );
 
+/// Returns the cumulative number of calls made to the user-supplied
+/// Jacobian-vector setup function, jtsetup.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumJTSetupEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> njtsetups,
 );
 
+/// Returns the number of Jacobian evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumJacEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> njevals,
 );
 
+/// Returns the cumulative number of calls made to the Jacobian-vector product
+/// function, jtimes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumJtimesEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> njvevals,
 );
 
+/// Returns the cumulative number of linear convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nlcfails,
 );
 
+/// Returns the cumulative number of linear iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nliters,
 );
 
+/// Returns the number of calls to the user-supplied implicit right-hand side
+/// function `f^I` for finite difference Jacobian or Jacobian-vector product
+/// approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nfevalsLS,
 );
 
+/// Returns the number of calls made to the linear solver’s setup routine (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinSolvSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nlinsetups,
 );
 
+/// Returns the cumulative number of calls made to the user-supplied
+/// mass-matrix-vector product setup function, mtsetup.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMTSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMTSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmtsetups,
 );
 
+/// Returns the cumulative number of mass matrix solver convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmcfails,
 );
 
+/// Returns the cumulative number of mass matrix solver iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmiters,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix ‘matvec’ routine
+/// (matrix-based solvers) or the user-supplied mtimes routine (matris-free
+/// solvers).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassMult).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassMult(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmvevals,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix ‘matvec setup’
+/// (matrix-based solvers) routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassMultSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassMultSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmvsetups,
 );
 
+/// Returns the total number of mass matrix preconditioner evaluations, i.e. the
+/// number of calls made to psetup.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassPrecEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassPrecEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmpevals,
 );
 
+/// Returns the number of calls made to the mass matrix preconditioner solve
+/// function, psolve.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassPrecSolves).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassPrecSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmpsolves,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix solver ‘setup’
+/// routine; these include all calls to the user-supplied mass-matrix
+/// constructor function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmsetups,
 );
 
+/// Returns the number of calls made to the ARKLS mass matrix solver ‘solve’
+/// routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassSolves).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nmsolves,
 );
 
+/// Returns the number of nonlinear solver convergence failures that have
+/// occurred (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumNonlinSolvConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// Returns the number of nonlinear solver iterations performed (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumNonlinSolvIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nniters,
 );
 
+/// Returns the total number of preconditioner evaluations, i.e. the number of
+/// calls made to psetup with `jok` = `SUNFALSE` and that returned `*jcurPtr` =
+/// `SUNTRUE`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumPrecEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumPrecEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> npevals,
 );
 
+/// Returns the number of calls made to the preconditioner solve function,
+/// psolve.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumPrecSolves).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumPrecSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> npsolves,
 );
 
+/// Get the number of times the relaxation parameter was deemed unacceptable.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxBoundFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxBoundFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> fails,
 );
 
+/// Get the total number of times applying relaxation failed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> relax_fails,
 );
 
+/// Get the number of times the user’s relaxation function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxFnEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxFnEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> r_evals,
 );
 
+/// Get the number of times the user’s relaxation Jacobian was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxJacEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> J_evals,
 );
 
+/// Get the number of times the relaxation parameter nonlinear solver failed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxSolveFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> fails,
 );
 
+/// Get the number of relaxation parameter nonlinear solver iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxSolveIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxSolveIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> iters,
 );
 
+/// Returns the number of calls to the user’s right-hand side function (so far).
+/// For implicit methods or methods with an implicit partition, the count does
+/// not include calls made by a linear solver or preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumRhsEvals).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Long>)
 >()
@@ -1898,39 +3070,72 @@ external int ARKodeGetNumRhsEvals(
   ffi.Pointer<ffi.Long> num_rhs_evals,
 );
 
+/// Returns the cumulative number of steps attempted by the solver (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumStepAttempts).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumStepAttempts(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> step_attempts,
 );
 
+/// Returns the number of failed steps due to a nonlinear solver failure (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumStepSolveFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nncfails,
 );
 
+/// Returns the cumulative number of internal steps taken by the solver (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nsteps,
 );
 
+/// Returns the current residual weight vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetResWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeGetResWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
   N_Vector rweight,
 );
 
+/// Returns the name of the ARKODE constant corresponding to flag. See ARKODE
+/// Constants.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKodeGetReturnFlagName(int flag);
 
+/// Returns an array showing which functions were found to have a root.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetRootInfo).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKodeGetRootInfo(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Int> rootsfound_1d,
 );
 
+/// Returns the index of the current stage (0-based) and the total number of
+/// stages in the method i.e., for an `s`-stage method stage `\in 0,\dots,s-1`
+/// and max_stages `= s`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetStageIndex).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1944,12 +3149,21 @@ external int ARKodeGetStageIndex(
   ffi.Pointer<ffi.Int> max_stages,
 );
 
+/// Returns the direction of integration that will be used on the next internal
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetStepDirection).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetStepDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> stepdir,
 );
 
+/// Returns many of the most useful optional outputs in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetStepStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1969,12 +3183,21 @@ external int ARKodeGetStepStats(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Returns a suggested factor by which the user’s tolerances should be scaled
+/// when too much accuracy has been requested for some internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetTolScaleFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetTolScaleFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<sunrealtype> tolsfac,
 );
 
+/// Returns the user data pointer previously set with `ARKodeSetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetUserData).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -1983,6 +3206,10 @@ external int ARKodeGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the ARKODE real and integer workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -1997,27 +3224,50 @@ external int ARKodeGetWorkSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// Optionally allocates internal data for the current ARKODE time-stepper
+/// module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeInit(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// This function specifies a user-supplied function rfun to compute the
+/// residual weight vector `rwt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResFtolerance).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRwtFn)>()
 external int ARKodeResFtolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKRwtFn rfun,
 );
 
+/// This function specifies a scalar absolute residual tolerance.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResStolerance).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeResStolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
   double rabstol,
 );
 
+/// This function specifies a vector of absolute residual tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResVtolerance).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeResVtolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
   N_Vector rabstol,
 );
 
+/// Resets the current ARKODE time-stepper module state to the provided
+/// independent variable value and dependent variable vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeReset).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKodeReset(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2025,9 +3275,19 @@ external int ARKodeReset(
   N_Vector yR,
 );
 
+/// Resets the accumulated temporal error estimate, that was triggered by a
+/// previous call to `ARKodeSetAccumulatedErrorType()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResetAccumulatedError).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeResetAccumulatedError(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Re-sizes ARKODE with a different state vector but with comparable dynamical
+/// time scale.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResize).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2047,6 +3307,12 @@ external int ARKodeResize(
   ffi.Pointer<ffi.Void> resize_data,
 );
 
+/// Initializes a rootfinding problem to be solved during the integration of the
+/// ODE system. It must be called after `*StepCreate`, and before
+/// `ARKodeEvolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeRootInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int ARKodeRootInit(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2054,14 +3320,28 @@ external int ARKodeRootInit(
   ARKRootFn g,
 );
 
+/// Allocate memory for an `ARKodeSPRKTable` with the specified number of
+/// stages.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Alloc).
 @ffi.Native<ARKodeSPRKTable Function(ffi.Int)>()
 external ARKodeSPRKTable ARKodeSPRKTable_Alloc(int stages);
 
+/// Create a copy of the `ARKodeSPRKTable`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Copy).
 @ffi.Native<ARKodeSPRKTable Function(ARKodeSPRKTable)>()
 external ARKodeSPRKTable ARKodeSPRKTable_Copy(
   ARKodeSPRKTable that_sprk_storage,
 );
 
+/// Creates and allocates an `ARKodeSPRKTable` with the specified number of
+/// stages and the coefficients provided.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Create).
 @ffi.Native<
   ARKodeSPRKTable Function(
     ffi.Int,
@@ -2077,17 +3357,33 @@ external ARKodeSPRKTable ARKodeSPRKTable_Create(
   ffi.Pointer<sunrealtype> ahat_1d,
 );
 
+/// Free the memory allocated for the `ARKodeSPRKTable`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Free).
 @ffi.Native<ffi.Void Function(ARKodeSPRKTable)>()
 external void ARKodeSPRKTable_Free(ARKodeSPRKTable sprk_storage);
 
+/// Load the `ARKodeSPRKTable` for the specified method ID.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Load).
 @ffi.Native<ARKodeSPRKTable Function(ffi.Int)>()
 external ARKodeSPRKTable ARKodeSPRKTable_Load(int id);
 
+/// Load the `ARKodeSPRKTable` for the specified method name.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_LoadByName).
 @ffi.Native<ARKodeSPRKTable Function(ffi.Pointer<ffi.Char>)>()
 external ARKodeSPRKTable ARKodeSPRKTable_LoadByName(
   ffi.Pointer<ffi.Char> method,
 );
 
+/// Get the workspace sizes required for the `ARKodeSPRKTable`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Void Function(
@@ -2102,6 +3398,10 @@ external void ARKodeSPRKTable_Space(
   ffi.Pointer<sunindextype> lrw,
 );
 
+/// Convert the `ARKodeSPRKTable` to the Butcher table representation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_ToButcher).
 @ffi.Native<
   ffi.Int Function(
     ARKodeSPRKTable,
@@ -2115,6 +3415,10 @@ external int ARKodeSPRKTable_ToButcher(
   ffi.Pointer<ARKodeButcherTable> b_ptr,
 );
 
+/// This function specifies scalar relative and absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSStolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKodeSStolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2122,6 +3426,12 @@ external int ARKodeSStolerances(
   double abstol,
 );
 
+/// This function specifies a scalar relative tolerance and a vector absolute
+/// tolerance (a potentially different absolute tolerance for each vector
+/// component).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSVtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKodeSVtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2129,36 +3439,68 @@ external int ARKodeSVtolerances(
   N_Vector abstol,
 );
 
+/// Sets the strategy to use for accumulating a temporal error estimate over
+/// multiple time steps. By default, ARKODE will not accumulate any local error
+/// estimates (i.e., the default accum_type is `ARK_ACCUMERROR_NONE`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAccumulatedErrorType).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ARKodeSetAccumulatedErrorType(
   ffi.Pointer<ffi.Void> arkode_mem,
   int accum_type,
 );
 
+/// Sets a user-supplied time-step controller object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdaptController).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdaptController)>()
 external int ARKodeSetAdaptController(
   ffi.Pointer<ffi.Void> arkode_mem,
   SUNAdaptController C,
 );
 
+/// Sets a user-supplied time step controller object by name.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdaptControllerByName).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int ARKodeSetAdaptControllerByName(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Char> cname,
 );
 
+/// Called by a user to adjust the method order supplied to the temporal
+/// adaptivity controller. For example, if the user expects order reduction due
+/// to problem stiffness, they may request that the controller assume a reduced
+/// order of accuracy for the method by specifying a value `adjust < 0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdaptivityAdjustment).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetAdaptivityAdjustment(
   ffi.Pointer<ffi.Void> arkode_mem,
   int adjust,
 );
 
+/// Specifies the step index (that is step number) to insert the next checkpoint
+/// at.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdjointCheckpointIndex).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, suncountertype)>()
 external int ARKodeSetAdjointCheckpointIndex(
   ffi.Pointer<ffi.Void> arkode_mem,
   int step_index,
 );
 
+/// Specifies the `SUNAdjointCheckpointScheme` to use for saving states during
+/// the forward integration, and loading states during backward integration of
+/// an adjoint system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdjointCheckpointScheme).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdjointCheckpointScheme)
 >()
@@ -2167,51 +3509,99 @@ external int ARKodeSetAdjointCheckpointScheme(
   SUNAdjointCheckpointScheme checkpoint_scheme,
 );
 
+/// Specifies that the implicit portion of the problem is autonomous i.e., does
+/// not explicitly depend on time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAutonomous).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetAutonomous(
   ffi.Pointer<ffi.Void> arkode_mem,
   int autonomous,
 );
 
+/// Specifies the fraction of the estimated explicitly stable step to use.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetCFLFraction).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetCFLFraction(
   ffi.Pointer<ffi.Void> arkode_mem,
   double cfl_frac,
 );
 
+/// Specifies a vector defining inequality constraints for each component of the
+/// solution vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetConstraints).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeSetConstraints(
   ffi.Pointer<ffi.Void> arkode_mem,
   N_Vector constraints,
 );
 
+/// Specifies if implicit stage derivatives are deduced without evaluating
+/// `f^I`. See §2.2.15.1 for more details.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetDeduceImplicitRhs).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetDeduceImplicitRhs(
   ffi.Pointer<ffi.Void> arkode_mem,
   int deduce,
 );
 
+/// Resets all optional input parameters to ARKODE’s original default values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetDefaults).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies a scaled step size ratio tolerance, `\Delta\gamma_{max}` from
+/// §2.2.15.2.3, beyond which the linear solver setup routine will be signaled.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetDeltaGammaMax).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetDeltaGammaMax(
   ffi.Pointer<ffi.Void> arkode_mem,
   double dgmax,
 );
 
+/// Specifies the factor `\epsilon_L` by which the tolerance on the nonlinear
+/// iteration is multiplied to get a tolerance on the linear iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetEpsLin).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 
+/// Specifies the bias to be applied to the error estimates within
+/// accuracy-based adaptivity strategies.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetErrorBias).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 
+/// Disables time step adaptivity within ARKODE, and specifies the fixed time
+/// step size to use for the following internal step(s).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetFixedStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetFixedStep(
   ffi.Pointer<ffi.Void> arkode_mem,
   double hfixed,
 );
 
+/// Specifies the step growth interval in which the step size will remain
+/// unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetFixedStepBounds).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKodeSetFixedStepBounds(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2219,36 +3609,74 @@ external int ARKodeSetFixedStepBounds(
   double ub,
 );
 
+/// Specifies the initial time step size ARKODE should use after initialization,
+/// re-initialization, or resetting.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInitStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 
+/// Specifies the degree of the polynomial interpolant used for dense output
+/// (i.e. interpolation of solution output values and implicit method
+/// predictors).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInterpolantDegree).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetInterpolantDegree(
   ffi.Pointer<ffi.Void> arkode_mem,
   int degree,
 );
 
+/// Specifies the interpolation type used for dense output (interpolation of
+/// solution output values) and implicit method predictors. By default, Hermite
+/// interpolation is used except with SPRK methods where Lagrange interpolation
+/// is the default.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInterpolantType).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetInterpolantType(
   ffi.Pointer<ffi.Void> arkode_mem,
   int itype,
 );
 
+/// Specifies that the output solution should be interpolated when the current
+/// `t` equals the specified `tstop` (instead of merely copying the internal
+/// solution `y_n`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInterpolateStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetInterpolateStopTime(
   ffi.Pointer<ffi.Void> arkode_mem,
   int interp,
 );
 
+/// Specifies the number of steps after which the Jacobian information is
+/// considered out-of-date, `msbj` from §2.2.15.2.3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacEvalFrequency).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKodeSetJacEvalFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
   int msbj,
 );
 
+/// Specifies the Jacobian approximation routine to be used for the matrix-based
+/// solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsJacFn)>()
 external int ARKodeSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 
+/// Specifies the Jacobian-times-vector setup and product functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacTimes).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2262,39 +3690,75 @@ external int ARKodeSetJacTimes(
   ARKLsJacTimesVecFn jtimes,
 );
 
+/// Specifies an alternative implicit right-hand side function for use in the
+/// internal Jacobian-vector product difference quotient approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacTimesRhsFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKodeSetJacTimesRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKRhsFn jtimesRhsFn,
 );
 
+/// Specifies the factor to use when converting from the integrator tolerance
+/// (WRMS norm) to the linear solver tolerance (L2 norm) for Newton linear
+/// system solves. See §10.2.2 for how this tolerance is used in the linear
+/// solver convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLSNormFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
   double nrmfac,
 );
 
+/// Specifies the frequency of calls to the linear solver setup routine, `msbp`
+/// from §2.2.15.2.3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLSetupFrequency).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetLSetupFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
   int msbp,
 );
 
+/// Specifies the linear system approximation routine to be used for the
+/// matrix-based solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinSysFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsLinSysFn)>()
 external int ARKodeSetLinSysFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKLsLinSysFn linsys,
 );
 
+/// Specifies that the implicit portion of the problem is linear.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinear).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 
+/// Enables or disables scaling the linear system solution to account for a
+/// change in `\gamma` in the linear system. For more details see §10.2.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinearSolutionScaling).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> arkode_mem,
   int onoff,
 );
 
+/// This function specifies the `SUNLinearSolver` object that ARKODE should use,
+/// as well as a template Jacobian `SUNMatrix` object (if applicable).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinearSolver).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -2304,24 +3768,46 @@ external int ARKodeSetLinearSolver(
   SUNMatrix A,
 );
 
+/// Specifies the factor by which the tolerance on the nonlinear iteration is
+/// multiplied to get a tolerance on the mass matrix linear iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassEpsLin).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMassEpsLin(
   ffi.Pointer<ffi.Void> arkode_mem,
   double eplifac,
 );
 
+/// Specifies the mass matrix approximation routine to be used for the
+/// matrix-based solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsMassFn)>()
 external int ARKodeSetMassFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKLsMassFn mass,
 );
 
+/// Specifies the factor to use when converting from the integrator tolerance
+/// (WRMS norm) to the linear solver tolerance (L2 norm) for mass matrix linear
+/// system solves. See §10.2.2 for how this tolerance is used in the linear
+/// solver convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassLSNormFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMassLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
   double nrmfac,
 );
 
+/// This function specifies the `SUNLinearSolver` object that ARKODE should use
+/// for mass matrix systems, as well as a template `SUNMatrix` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassLinearSolver).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix, ffi.Int)
 >()
@@ -2332,6 +3818,10 @@ external int ARKodeSetMassLinearSolver(
   int time_dep,
 );
 
+/// Specifies the mass matrix preconditioner setup and solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassPreconditioner).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2345,6 +3835,10 @@ external int ARKodeSetMassPreconditioner(
   ARKLsMassPrecSolveFn psolve,
 );
 
+/// Specifies the mass matrix-times-vector setup and product functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassTimes).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2360,111 +3854,217 @@ external int ARKodeSetMassTimes(
   ffi.Pointer<ffi.Void> mtimes_data,
 );
 
+/// Specifies the maximum step size growth factor upon an algebraic solver
+/// convergence failure on a stage solve within a step, `\eta_{cf}` from
+/// §2.2.15.3.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxCFailGrowth).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxCFailGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
   double etacf,
 );
 
+/// Specifies the maximum number of nonlinear solver convergence failures
+/// permitted during one step, `max_{ncf}` from §2.2.15.3.1, before ARKODE will
+/// return with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   int maxncf,
 );
 
+/// Specifies the maximum step size growth factor upon multiple successive
+/// accuracy-based error failures in the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxEFailGrowth).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxEFailGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
   double etamxf,
 );
 
+/// Specifies the maximum number of error test failures permitted in attempting
+/// one step, before returning with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   int maxnef,
 );
 
+/// Specifies the maximum allowed growth factor in step size following the very
+/// first integration step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxFirstGrowth).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxFirstGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
   double etamx1,
 );
 
+/// Specifies the maximum allowed growth factor in step size between consecutive
+/// steps in the integration process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxGrowth).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
   double mx_growth,
 );
 
+/// Specifies the maximum number of messages issued by the solver to warn that
+/// `t+h=t` on the next internal step, before ARKODE will instead return with an
+/// error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxHnilWarns).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxHnilWarns(
   ffi.Pointer<ffi.Void> arkode_mem,
   int mxhnil,
 );
 
+/// Specifies the maximum number of nonlinear solver iterations permitted per
+/// implicit stage solve within each time step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxNonlinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxNonlinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   int maxcor,
 );
 
+/// Specifies the maximum number of constraint failures in a step before ARKODE
+/// will return with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxNumConstrFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   int maxfails,
 );
 
+/// Specifies the maximum number of steps to be taken by the solver in its
+/// attempt to reach the next output time, before ARKODE will return with an
+/// error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKodeSetMaxNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
   int mxsteps,
 );
 
+/// Specifies the upper bound on the magnitude of the time step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 
+/// Specifies the minimum allowed reduction factor in step size between step
+/// attempts, resulting from a temporal error failure in the integration
+/// process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMinReduction).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMinReduction(
   ffi.Pointer<ffi.Void> arkode_mem,
   double eta_min,
 );
 
+/// Specifies the lower bound on the magnitude of the time step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMinStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 
+/// Specifies an alternative implicit right-hand side function for evaluating
+/// `f^I(t,y)` within nonlinear system function evaluations (2.44) - (2.46).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNlsRhsFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKodeSetNlsRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKRhsFn nls_fi,
 );
 
+/// Disables issuing a warning if some root function appears to be identically
+/// zero at the beginning of the integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNoInactiveRootWarn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies the constant `c_r` used in estimating the nonlinear solver
+/// convergence rate (2.58).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinCRDown).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetNonlinCRDown(
   ffi.Pointer<ffi.Void> arkode_mem,
   double crdown,
 );
 
+/// Specifies the safety factor `\epsilon_N` used within the nonlinear solver
+/// convergence test (2.59).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinConvCoef).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetNonlinConvCoef(
   ffi.Pointer<ffi.Void> arkode_mem,
   double nlscoef,
 );
 
+/// Specifies the nonlinear correction threshold `r_{div}` from (2.60), beyond
+/// which the iteration will be declared divergent.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinRDiv).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetNonlinRDiv(ffi.Pointer<ffi.Void> arkode_mem, double rdiv);
 
+/// Specifies that the implicit portion of the problem is nonlinear.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinear).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// This function specifies the `SUNNonlinearSolver` object that ARKODE should
+/// use for implicit stage solves.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinearSolver).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int ARKodeSetNonlinearSolver(
   ffi.Pointer<ffi.Void> arkode_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// Sets ARKODE options from an array of strings or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetOptions).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2482,39 +4082,74 @@ external int ARKodeSetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// Specifies the order of accuracy for the IVP integration method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetOrder).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
 
+/// \[ADVANCED\] Provide a function to be called following each successful time
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPostStepFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostStepFn)>()
 external int ARKodeSetPostStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKPostStepFn poststep_fn,
 );
 
+/// \[ADVANCED\] Provides a function to be called immediately after each stage
+/// is completed within ARKODE’s multi-stage methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPostprocessStageFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ARKodeSetPostprocessStageFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKPostProcessFn ProcessStage,
 );
 
+/// \[ADVANCED\] Provides a function to be called immediately after computing a
+/// new step but before the step is accepted/rejected.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPostprocessStepFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ARKodeSetPostprocessStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKPostProcessFn ProcessStep,
 );
 
+/// \[ADVANCED\] Provides a function to be called prior to evaluating
+/// user-provided right-hand side (RHS) functions. For partitioned methods with
+/// multiple RHS functions (e.g., ARKStep or MRIStep), when multiple RHS
+/// functions will be called in succession with identical inputs, this function
+/// is called only once prior to the RHS function evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPreRhsFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPreRhsFn)>()
 external int ARKodeSetPreRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKPreRhsFn prerhs_fn,
 );
 
+/// \[ADVANCED\] Provide a function to be called before each step attempt.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPreStepFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPreStepFn)>()
 external int ARKodeSetPreStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKPreStepFn prestep_fn,
 );
 
+/// Specifies the user-supplied preconditioner setup and solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPreconditioner).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsPrecSetupFn, ARKLsPrecSolveFn)
 >()
@@ -2524,18 +4159,33 @@ external int ARKodeSetPreconditioner(
   ARKLsPrecSolveFn psolve,
 );
 
+/// Specifies the method from §2.2.15.5 to use for predicting implicit
+/// solutions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPredictorMethod).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetPredictorMethod(
   ffi.Pointer<ffi.Void> arkode_mem,
   int method,
 );
 
+/// Sets the step size reduction factor applied after a failed relaxation
+/// application.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxEtaFail).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxEtaFail(
   ffi.Pointer<ffi.Void> arkode_mem,
   double eta_rf,
 );
 
+/// Attaches the user supplied functions for evaluating the relaxation function
+/// (`rfn`) and its Jacobian (`rjac`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxFn).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRelaxFn, ARKRelaxJacFn)
 >()
@@ -2545,33 +4195,60 @@ external int ARKodeSetRelaxFn(
   ARKRelaxJacFn rjac,
 );
 
+/// Sets the smallest acceptable value for the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxLowerBound).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxLowerBound(
   ffi.Pointer<ffi.Void> arkode_mem,
   double lower,
 );
 
+/// Sets the maximum number of times applying relaxation can fail within a step
+/// attempt before the integration is halted with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxMaxFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetRelaxMaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   int max_fails,
 );
 
+/// Sets the maximum number of nonlinear iterations allowed when solving for the
+/// relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxMaxIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetRelaxMaxIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   int max_iters,
 );
 
+/// Sets the nonlinear solver residual tolerance to use when solving (2.68).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxResTol).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxResTol(
   ffi.Pointer<ffi.Void> arkode_mem,
   double res_tol,
 );
 
+/// Sets the nonlinear solver method used to compute the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxSolver).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ARKodeSetRelaxSolver(ffi.Pointer<ffi.Void> arkode_mem, int solver);
 
+/// Sets the nonlinear solver relative and absolute tolerance on changes in `r`
+/// iterates when solving (2.68).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxTol).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKodeSetRelaxTol(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2579,30 +4256,53 @@ external int ARKodeSetRelaxTol(
   double abs_tol,
 );
 
+/// Sets the largest acceptable value for the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxUpperBound).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxUpperBound(
   ffi.Pointer<ffi.Void> arkode_mem,
   double upper,
 );
 
+/// Specifies the direction of zero-crossings to be located and returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetRootDirection).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKodeSetRootDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Int> rootdir_1d,
 );
 
+/// Specifies the safety factor to be applied to the accuracy-based estimated
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetSafetyFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetSafetyFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
   double safety,
 );
 
+/// Specifies the threshold for “multiple” successive error failures before the
+/// etamxf parameter from `ARKodeSetMaxEFailGrowth()` is applied.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetSmallNumEFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetSmallNumEFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   int small_nef,
 );
 
+/// Sets the problem-dependent function to estimate a stable time step size for
+/// the explicit portion of the ODE system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStabilityFn).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKExpStabFn, ffi.Pointer<ffi.Void>)
 >()
@@ -2612,45 +4312,87 @@ external int ARKodeSetStabilityFn(
   ffi.Pointer<ffi.Void> estab_data,
 );
 
+/// Sets the user-supplied function to update the implicit stage predictor prior
+/// to execution of the nonlinear or linear solver algorithms that compute the
+/// implicit stage solution.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStagePredictFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKStagePredictFn)>()
 external int ARKodeSetStagePredictFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKStagePredictFn PredictStage,
 );
 
+/// Specifies the direction of integration (forward or backward).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStepDirection).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetStepDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
   double stepdir,
 );
 
+/// Specifies the value of the independent variable `t` past which the solution
+/// is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
+/// Specifies if compensated summations should be used within ARKODE where
+/// supported. Currently, all ARKODE modules support compensated summation for
+/// accumulating time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetUseCompensatedSums).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetUseCompensatedSums(
   ffi.Pointer<ffi.Void> arkode_mem,
   int onoff,
 );
 
+/// Specifies the user data block user_data and attaches it to the main ARKODE
+/// memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetUserData).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetUserData(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Void> user_data,
 );
 
+/// This function specifies a user-supplied function efun to compute the error
+/// weight vector `ewt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeWFtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int ARKodeWFtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKEwtFn efun,
 );
 
+/// The function `CVBBDPrecGetNumGfnEvals` returns the number of calls made to
+/// the user-supplied `gloc` function due to the finite difference approximation
+/// of the Jacobian blocks used within the preconditioner setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecGetNumGfnEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVBBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> ngevalsBBDP,
 );
 
+/// The function `CVBBDPrecGetWorkSpace` returns the local CVBBDPRE real and
+/// integer workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -2665,6 +4407,11 @@ external int CVBBDPrecGetWorkSpace(
   ffi.Pointer<ffi.Long> leniwBBDP,
 );
 
+/// The function `CVBBDPrecInit` initializes and allocates (internal) memory for
+/// the CVBBDPRE preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2690,6 +4437,13 @@ external int CVBBDPrecInit(
   CVCommFn cfn,
 );
 
+/// The function `CVBBDPrecInitB()` initializes and allocates memory for the
+/// CVBBDPRE preconditioner for the backward problem. It creates, allocates, and
+/// stores (internally in the CVODES solver block) a pointer to the newly
+/// created CVBBDPRE memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVBBDPrecInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2761,6 +4515,10 @@ external int CVBBDPrecInitB(
   cfnB,
 );
 
+/// The function `CVBBDPrecReInit` re-initializes the CVBBDPRE preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2776,6 +4534,11 @@ external int CVBBDPrecReInit(
   double dqrely,
 );
 
+/// The function `CVBBDPrecReInitB()` reinitializes the CVBBDPRE preconditioner
+/// for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVBBDPrecReInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2793,12 +4556,23 @@ external int CVBBDPrecReInitB(
   double dqrelyB,
 );
 
+/// The function `CVBandPrecGetNumRhsEvals` returns the number of calls made to
+/// the user-supplied right-hand side function for the finite difference banded
+/// Jacobian approximation used within the preconditioner setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBandPrecGetNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVBandPrecGetNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfevalsBP,
 );
 
+/// The function `CVBandPrecGetWorkSpace` returns the sizes of the CVBANDPRE
+/// real and integer workspaces.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBandPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -2813,6 +4587,11 @@ external int CVBandPrecGetWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The function `CVBandPrecInit` initializes the CVBANDPRE preconditioner and
+/// allocates required (internal) memory for it.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBandPrecInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2828,6 +4607,13 @@ external int CVBandPrecInit(
   int ml,
 );
 
+/// The function `CVBandPrecInitB()` initializes and allocates memory for the
+/// CVBANDPRE preconditioner for the backward problem. It creates, allocates,
+/// and stores (internally in the CVODES solver block) a pointer to the newly
+/// created CVBANDPRE memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVBandPrecInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2845,27 +4631,59 @@ external int CVBandPrecInitB(
   int mlB,
 );
 
+/// The function `CVDiag` selects the CVDIAG linear solver. The user’s main
+/// program must include the `cvode_diag.h` header file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVDiag(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVDiagB` selects the CVDIAG linear solver for the solution of
+/// the backward problem. The user’s main program must include the
+/// `cvodes_diag.h` header file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVDiagB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVDiagB(ffi.Pointer<ffi.Void> cvode_mem, int which);
 
+/// The function `CVDiagGetLastFlag` returns the last return value from a CVDIAG
+/// routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetLastFlag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVDiagGetLastFlag(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// The function `CVDiagGetNumRhsEvals` returns the number of calls made to the
+/// user-supplied right-hand side function due to the finite difference Jacobian
+/// approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVDiagGetNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfevalsLS,
 );
 
+/// The function `CVDiagGetReturnFlagName` returns the name of the CVDIAG
+/// constant corresponding to `lsflag`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> CVDiagGetReturnFlagName(int flag);
 
+/// The function `CVDiagGetWorkSpace` returns the CVDIAG real and integer
+/// workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -2880,6 +4698,10 @@ external int CVDiagGetWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The function `CVode` integrates the ODE over an interval in t.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVode).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2897,9 +4719,21 @@ external int CVode(
   int itask,
 );
 
+/// The function `CVodeAdjFree()` frees the memory related to backward
+/// integration allocated by a previous call to `CVodeAdjInit()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeAdjFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeAdjFree(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeAdjInit()` updates CVODES memory block by allocating the
+/// internal memory needed for backward integration. Space is allocated for the
+/// `Nd = N_d` interpolation data points, and a linked list of checkpoints is
+/// initialized.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeAdjInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long, ffi.Int)>()
 external int CVodeAdjInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -2907,15 +4741,35 @@ external int CVodeAdjInit(
   int interp,
 );
 
+/// The function `CVodeAdjReInit()` reinitializes the CVODES memory block for
+/// ASA, assuming that the number of steps between check points and the type of
+/// interpolation remain unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeAdjReInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeAdjReInit(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeB()` integrates the backward ODE problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int)>()
 external int CVodeB(ffi.Pointer<ffi.Void> cvode_mem, double tBout, int itaskB);
 
+/// Disables the stop time set with `CVodeSetStopTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeClearStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeClearStopTime(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function computes the current `y(t)` vector based on stored prediction
+/// and the given correction vector from the nonlinear solver i.e., `y^n =
+/// y_{pred} + y_{cor}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeComputeState).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int CVodeComputeState(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -2923,6 +4777,12 @@ external int CVodeComputeState(
   N_Vector y,
 );
 
+/// The function computes the current sensitivity vector `yS(t)` for all
+/// sensitivities based on stored prediction and the given correction vector
+/// from the nonlinear solver i.e., `yS^n = yS_{pred} + yS_{cor}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeComputeStateSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2936,6 +4796,13 @@ external int CVodeComputeStateSens(
   ffi.Pointer<N_Vector> yS_1d,
 );
 
+/// The function computes the current sensitivity vector `yS_i(t)` for the
+/// sensitivity at the given index based on stored prediction and the given
+/// correction vector from the nonlinear solver i.e., `yS_i^n = yS_{i,pred} +
+/// yS_{i,cor}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeComputeStateSens1).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector, N_Vector)
 >()
@@ -2946,9 +4813,19 @@ external int CVodeComputeStateSens1(
   N_Vector yS1,
 );
 
+/// The function `CVodeCreate()` instantiates a CVODE solver object and
+/// specifies the solution method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeCreate).
 @ffi.Native<ffi.Pointer<ffi.Void> Function(ffi.Int, SUNContext)>()
 external ffi.Pointer<ffi.Void> CVodeCreate(int lmm, SUNContext sunctx);
 
+/// The function `CVodeCreateB()` instantiates a CVODES solver object and
+/// specifies the solution method for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeCreateB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Int>)
 >()
@@ -2958,6 +4835,11 @@ external int CVodeCreateB(
   ffi.Pointer<ffi.Int> which,
 );
 
+/// The function `CVodeF()` integrates the forward problem over an interval in
+/// `t` and saves checkpointing data.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeF).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2977,21 +4859,42 @@ external int CVodeF(
   ffi.Pointer<ffi.Int> ncheckPtr,
 );
 
+/// The function `CVodeFree` frees the memory allocated by a previous call to
+/// `CVodeCreate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void CVodeFree(ffi.Pointer<ffi.Pointer<ffi.Void>> cvode_mem);
 
+/// The function `CVodeGetActualInitStep` returns the value of the integration
+/// step size used on the first step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetActualInitStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetActualInitStep(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<sunrealtype> hinused,
 );
 
+/// The function `CVodeGetAdjCVodeBmem()` returns a pointer to the CVODES memory
+/// block for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetAdjCVodeBmem).
 @ffi.Native<ffi.Pointer<ffi.Void> Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external ffi.Pointer<ffi.Void> CVodeGetAdjCVodeBmem(
   ffi.Pointer<ffi.Void> cvode_mem,
   int which,
 );
 
+/// The function `CVodeGetAdjCheckPointsInfo()` loads an array of `ncheck + 1`
+/// records of type `CVadjCheckPointRec`. The user must allocate space for the
+/// array `ckpnt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetAdjCheckPointsInfo).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<CVadjCheckPointRec>)
 >()
@@ -3042,6 +4945,11 @@ external int CVodeGetAdjDataPointPolynomial(
   N_Vector y,
 );
 
+/// The function `CVodeGetAdjY()` returns the interpolated value of the forward
+/// solution `y` during a backward integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetAdjY).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeGetAdjY(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -3049,6 +4957,11 @@ external int CVodeGetAdjY(
   N_Vector y,
 );
 
+/// The function `CVodeGetB()` provides the solution `yB` of the backward ODE
+/// problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3064,30 +4977,58 @@ external int CVodeGetB(
   N_Vector yB,
 );
 
+/// The function `CVodeGetCurrentGamma` returns the current value of the scalar
+/// `gamma`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentGamma).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetCurrentGamma(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<sunrealtype> gamma,
 );
 
+/// The function `CVodeGetCurrentOrder` returns the integration method order to
+/// be used on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetCurrentOrder).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetCurrentOrder(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Int> qcur,
 );
 
+/// The function `CVodeGetCurrentSensSolveIndex()` returns the index of the
+/// current sensitivity solve when using the `CV_STAGGERED1` solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentSensSolveIndex).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetCurrentSensSolveIndex(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Int> index,
 );
 
+/// The function `CVodeGetCurrentState` returns the current state vector. When
+/// called within the computation of a step (i.e., during a nonlinear solve)
+/// this is `y^n = y_{pred} + y_{cor}`. Otherwise this is the current internal
+/// solution vector `y(t)`. In either case the corresponding solution time can
+/// be obtained from `CVodeGetCurrentTime`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentState).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeGetCurrentState(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<N_Vector> y,
 );
 
+/// The function `CVodeGetCurrentStateSens()` returns the current sensitivity
+/// state vector array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentStateSens).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<N_Vector>>)
 >()
@@ -3096,18 +5037,37 @@ external int CVodeGetCurrentStateSens(
   ffi.Pointer<ffi.Pointer<N_Vector>> yS_1d_out,
 );
 
+/// The function `CVodeGetCurrentStep` returns the integration step size to be
+/// attempted on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetCurrentStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetCurrentStep(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<sunrealtype> hcur,
 );
 
+/// The function `CVodeGetCurrentTime` returns the current internal time reached
+/// by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetCurrentTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetCurrentTime(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// The function `CVodeGetDky` computes the `k`-th derivative of the function
+/// `y` at time `t`, i.e. `\dfrac{\mathrm d^{k}y}{\mathrm dt^{k}}(t)`, where
+/// `t_n - h_u \leq t \leq t_n`, `t_n` denotes the current internal time
+/// reached, and `h_u` is the last internal step size successfully used by the
+/// solver. The user may request `k` = `0, 1, \ldots, q_u`, where `q_u` is the
+/// current order (optional output `qlast`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetDky).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -3118,18 +5078,33 @@ external int CVodeGetDky(
   N_Vector dky,
 );
 
+/// The function `CVodeGetErrWeights` returns the solution error weights at the
+/// current time. These are the reciprocals of the `W_i` given by (3.6).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeGetErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
   N_Vector eweight,
 );
 
+/// The function `CVodeGetEstLocalErrors` returns the vector of estimated local
+/// errors.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetEstLocalErrors).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeGetEstLocalErrors(
   ffi.Pointer<ffi.Void> cvode_mem,
   N_Vector ele,
 );
 
+/// The function `CVodeGetIntegratorStats` returns the CVODE integrator
+/// statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetIntegratorStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3159,45 +5134,85 @@ external int CVodeGetIntegratorStats(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Returns the internally stored copy of the Jacobian matrix of the ODE
+/// right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetJac).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int CVodeGetJac(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<SUNMatrix> J,
 );
 
+/// Returns the value of the internal step counter at which the internally
+/// stored copy of the Jacobian matrix of the ODE right-hand side function was
+/// evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetJacNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetJacNumSteps(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nst_J,
 );
 
+/// Returns the time at which the internally stored copy of the Jacobian matrix
+/// of the ODE right-hand side function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetJacTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetJacTime(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<sunrealtype> t_J,
 );
 
+/// The function `CVodeGetLastLinFlag` returns the last return value from a CVLS
+/// routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLastLinFlag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetLastLinFlag(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// The function `CVodeGetLastOrder` returns the integration method order used
+/// during the last internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLastOrder).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetLastOrder(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Int> qlast,
 );
 
+/// The function `CVodeGetLastStep` returns the integration step size taken on
+/// the last internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLastStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetLastStep(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<sunrealtype> hlast,
 );
 
+/// The function `CVodeGetLinReturnFlagName` returns the name of the CVLS
+/// constant corresponding to `lsflag`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLinReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> CVodeGetLinReturnFlagName(int flag);
 
+/// The function `CVodeGetLinSolveStats` returns CVODE linear solver statistics.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLinSolveStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3223,6 +5238,11 @@ external int CVodeGetLinSolveStats(
   ffi.Pointer<ffi.Long> njtimes,
 );
 
+/// The function `CVodeGetLinWorkSpace` returns the sizes of the real and
+/// integer workspaces used by the CVLS linear solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -3237,6 +5257,11 @@ external int CVodeGetLinWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The function `CVodeGetNonlinSolvStats` returns the CVODE nonlinear solver
+/// statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNonlinSolvStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3250,6 +5275,11 @@ external int CVodeGetNonlinSolvStats(
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// The function `CVodeGetNonlinearSystemData` returns all internal data
+/// required to construct the current nonlinear system (11.3) or (11.4).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetNonlinearSystemData).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3275,6 +5305,12 @@ external int CVodeGetNonlinearSystemData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// The function `CVodeGetNonlinearSystemDataSens()` returns all internal
+/// sensitivity data required to construct the current nonlinear system (11.5)
+/// or (11.6).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetNonlinearSystemDataSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3298,150 +5334,279 @@ external int CVodeGetNonlinearSystemDataSens(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the number of steps where the corrector was modified to satisfy an
+/// inequality constraint without failing the step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumConstraintCorrections).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumConstraintCorrections(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> num_corrections_out,
 );
 
+/// Returns the number of failed steps due to an inequality constraint failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumConstraintFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumConstraintFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> num_fails_out,
 );
 
+/// The function `CVodeGetNumErrTestFails` returns the number of local error
+/// test failures that have occurred.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> netfails,
 );
 
+/// The function `CVodeGetNumGEvals` returns the cumulative number of calls made
+/// to the user-supplied root function `g`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumGEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumGEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> ngevals,
 );
 
+/// The function `CVodeGetNumJTSetupEvals` returns the cumulative number of
+/// calls made to the Jacobian-vector setup function `jtsetup`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumJTSetupEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> njtsetups,
 );
 
+/// The function `CVodeGetNumJacEvals` returns the number of calls made to the
+/// CVLS Jacobian approximation function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumJacEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumJacEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> njevals,
 );
 
+/// The function `CVodeGetNumJtimesEvals` returns the cumulative number of calls
+/// made to the Jacobian-vector function `jtimes`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumJtimesEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> njvevals,
 );
 
+/// The function `CVodeGetNumLinConvFails` returns the cumulative number of
+/// linear convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nlcfails,
 );
 
+/// The function `CVodeGetNumLinIters` returns the cumulative number of linear
+/// iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinIters(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nliters,
 );
 
+/// The function `CVodeGetNumLinRhsEvals` returns the number of calls made to
+/// the user-supplied right-hand side function due to the finite difference
+/// Jacobian approximation or finite difference Jacobian-vector product
+/// approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfevalsLS,
 );
 
+/// The function `CVodeGetNumLinSolvSetups` returns the number of calls made to
+/// the linear solver’s setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinSolvSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nlinsetups,
 );
 
+/// The function `CVodeGetNumNonlinSolvConvFails` returns the number of
+/// nonlinear convergence failures that have occurred.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumNonlinSolvConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// The function `CVodeGetNumNonlinSolvIters` returns the number of nonlinear
+/// iterations performed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumNonlinSolvIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nniters,
 );
 
+/// The function `CVodeGetNumPrecEvals` returns the number of preconditioner
+/// evaluations, i.e., the number of calls made to `psetup` with `jok =
+/// SUNFALSE`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumPrecEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumPrecEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> npevals,
 );
 
+/// The function `CVodeGetNumPrecSolves` returns the cumulative number of calls
+/// made to the preconditioner solve function, `psolve`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumPrecSolves).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumPrecSolves(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> npsolves,
 );
 
+/// The function `CVodeGetNumProjEvals` returns the current total number of
+/// projection evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumProjEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumProjEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nproj,
 );
 
+/// The function `CVodeGetNumProjFails` returns the current total number of
+/// projection evaluation failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumProjFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumProjFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nprf,
 );
 
+/// The function `CVodeGetNumRhsEvals` returns the number of calls to the user’s
+/// right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfevals,
 );
 
+/// The function `CVodeGetNumRhsEvalsSens()` returns the number of calls to the
+/// user’s right-hand side function due to the internal finite difference
+/// approximation of the sensitivity right-hand sides.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetNumRhsEvalsSens).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumRhsEvalsSens(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfevalsS,
 );
 
+/// The function `CVodeGetNumStabLimOrderReds` returns the number of order
+/// reductions dictated by the BDF stability limit sdetection algorithm (see
+/// §3.2.4).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumStabLimOrderReds).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStabLimOrderReds(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nslred,
 );
 
+/// Returns the number of failed steps due to a sensitivity nonlinear solver
+/// failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetNumStepSensSolveFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStepSensSolveFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nSncfails,
 );
 
+/// Returns the number of failed steps due to a nonlinear solver failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumStepSolveFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nncfails,
 );
 
+/// Returns the number of failed steps due to staggered sensitivity nonlinear
+/// solver failures for each sensitivity equation separately, in the
+/// `CV_STAGGERED1` case.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetNumStepStgrSensSolveFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStepStgrSensSolveFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nSTGR1ncfails_1d,
 );
 
+/// The function `CVodeGetNumSteps` returns the cumulative number of internal
+/// steps taken by the solver (total so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumSteps(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nsteps,
 );
 
+/// The function `CVodeGetQuad` returns the quadrature solution vector after a
+/// successful return from `CVode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuad).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>, N_Vector)
 >()
@@ -3451,6 +5616,11 @@ external int CVodeGetQuad(
   N_Vector yQout,
 );
 
+/// The function `CVodeGetQuadB()` returns the quadrature solution vector after
+/// a successful return from `CVodeB()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetQuadB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3466,6 +5636,11 @@ external int CVodeGetQuadB(
   N_Vector qB,
 );
 
+/// The function `CVodeGetQuadDky` returns derivatives of the quadrature
+/// solution vector after a successful return from `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadDky).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -3476,24 +5651,44 @@ external int CVodeGetQuadDky(
   N_Vector dky,
 );
 
+/// The function `CVodeGetQuadErrWeights` returns the quadrature error weights
+/// at the current time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeGetQuadErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
   N_Vector eQweight,
 );
 
+/// The function `CVodeGetQuadNumErrTestFails` returns the number of local error
+/// test failures due to quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nQetfails,
 );
 
+/// The function `CVodeGetQuadNumRhsEvals` returns the number of calls made to
+/// the user’s quadrature right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfQevals,
 );
 
+/// The function `CVodeGetQuadSens()` returns the quadrature sensitivities
+/// solution vectors after a successful return from `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3507,6 +5702,11 @@ external int CVodeGetQuadSens(
   ffi.Pointer<N_Vector> yQSout_1d,
 );
 
+/// The function `CVodeGetQuadSens1()` returns the `is`-th sensitivity of
+/// quadratures after a successful return from `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSens1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3522,6 +5722,11 @@ external int CVodeGetQuadSens1(
   N_Vector yQSout,
 );
 
+/// The function `CVodeGetQuadSensDky()` returns derivatives of the quadrature
+/// sensitivities solution vectors after a successful return from `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensDky).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3537,6 +5742,12 @@ external int CVodeGetQuadSensDky(
   ffi.Pointer<N_Vector> dkyQS_all_1d,
 );
 
+/// The function `CVodeGetQuadSensDky1()` returns the `k`-th derivative of the
+/// `is`-th sensitivity solution vector after a successful return from
+/// `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensDky1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3554,24 +5765,44 @@ external int CVodeGetQuadSensDky1(
   N_Vector dkyQS,
 );
 
+/// The function `CVodeGetQuadSensErrWeights()` returns the quadrature error
+/// weights at the current time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeGetQuadSensErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<N_Vector> eQSweight_1d,
 );
 
+/// The function `CVodeGetQuadSensNumErrTestFails()` returns the number of local
+/// error test failures due to quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadSensNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nQSetfails,
 );
 
+/// The function `CVodeGetQuadSensNumRhsEvals()` returns the number of calls
+/// made to the user’s quadrature right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadSensNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfQSevals,
 );
 
+/// The function `CVodeGetQuadSensStats()` returns the CVODES integrator
+/// statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3585,6 +5816,11 @@ external int CVodeGetQuadSensStats(
   ffi.Pointer<ffi.Long> nQSetfails,
 );
 
+/// The function `CVodeGetQuadStats` returns the CVODES integrator statistics as
+/// a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3598,15 +5834,30 @@ external int CVodeGetQuadStats(
   ffi.Pointer<ffi.Long> nQetfails,
 );
 
+/// The function `CVodeGetReturnFlagName` returns the name of the CVODE constant
+/// corresponding to `flag`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> CVodeGetReturnFlagName(int flag);
 
+/// The function `CVodeGetRootInfo` returns an array showing which functions
+/// were found to have a root.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetRootInfo).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetRootInfo(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Int> rootsfound_1d,
 );
 
+/// The function `CVodeGetSens()` returns the sensitivity solution vectors after
+/// a successful return from `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3620,6 +5871,11 @@ external int CVodeGetSens(
   ffi.Pointer<N_Vector> ySout_1d,
 );
 
+/// The function `CVodeGetSens1()` returns the `is`-th sensitivity solution
+/// vector after a successful return from `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSens1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3635,6 +5891,11 @@ external int CVodeGetSens1(
   N_Vector ySout,
 );
 
+/// The function `CVodeGetSensDky()` returns derivatives of the sensitivity
+/// solution vectors after a successful return from `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensDky).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3650,6 +5911,12 @@ external int CVodeGetSensDky(
   ffi.Pointer<N_Vector> dkyA_1d,
 );
 
+/// The function `CVodeGetSensDky1()` returns the `k`-th derivative of the
+/// `is`-th sensitivity solution vector after a successful return from
+/// `CVode()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensDky1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3667,12 +5934,23 @@ external int CVodeGetSensDky1(
   N_Vector dky,
 );
 
+/// The function `CVodeGetSensErrWeights()` returns the sensitivity error weight
+/// vectors at the current time. These are the reciprocals of the `W_i` of (4.7)
+/// for the sensitivity variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeGetSensErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<N_Vector> eSweight_1d,
 );
 
+/// The function `CVodeGetSensNonlinSolvStats()` returns the sensitivity-related
+/// nonlinear solver statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNonlinSolvStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3686,36 +5964,67 @@ external int CVodeGetSensNonlinSolvStats(
   ffi.Pointer<ffi.Long> nSnfails,
 );
 
+/// The function `CVodeGetSensNumErrTestFails()` returns the number of local
+/// error test failures for the sensitivity variables that have occurred.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nSetfails,
 );
 
+/// The function `CVodeGetSensNumLinSolvSetups()` returns the number of calls to
+/// the linear solver setup function due to forward sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumLinSolvSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumLinSolvSetups(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nlinsetupsS,
 );
 
+/// The function `CVodeGetSensNumNonlinSolvConvFails()` returns the number of
+/// nonlinear convergence failures that have occurred for sensitivity
+/// calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumNonlinSolvConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nSnfails,
 );
 
+/// The function `CVodeGetSensNumNonlinSolvIters()` returns the number of
+/// nonlinear iterations performed for sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumNonlinSolvIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nSniters,
 );
 
+/// The function `CVodeGetSensNumRhsEvals()` returns the number of calls to the
+/// sensitivity right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nfSevals,
 );
 
+/// The function `CVodeGetSensStats()` returns all of the above
+/// sensitivity-related solver statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3733,6 +6042,12 @@ external int CVodeGetSensStats(
   ffi.Pointer<ffi.Long> nlinsetupsS,
 );
 
+/// The function `CVodeGetStgrSensNonlinSolvStats()` returns the number of
+/// nonlinear iterations and convergence failures that have occurred for each
+/// sensitivity equation separately, in the `CV_STAGGERED1` case.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetStgrSensNonlinSolvStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3746,24 +6061,47 @@ external int CVodeGetStgrSensNonlinSolvStats(
   ffi.Pointer<ffi.Long> nSTGR1nfails_1d,
 );
 
+/// The function `CVodeGetStgrSensNumNonlinSolvConvFails()` returns the number
+/// of nonlinear convergence failures that have occurred for each sensitivity
+/// equation separately, in the `CV_STAGGERED1` case.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetStgrSensNumNonlinSolvConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetStgrSensNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nSTGR1nfails_1d,
 );
 
+/// The function `CVodeGetStgrSensNumNonlinSolvIters()` returns the number of
+/// nonlinear iterations performed for each sensitivity equation separately, in
+/// the `CV_STAGGERED1` case.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetStgrSensNumNonlinSolvIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetStgrSensNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Long> nSTGR1niters_1d,
 );
 
+/// The function `CVodeGetTolScaleFactor` returns a suggested factor by which
+/// the user’s tolerances should be scaled when too much accuracy has been
+/// requested for some internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetTolScaleFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetTolScaleFactor(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<sunrealtype> tolsfac,
 );
 
+/// The function `CVodeGetUserData` returns the user data pointer provided to
+/// `CVodeSetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetUserData).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -3785,6 +6123,11 @@ external int CVodeGetUserDataB(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_dataB,
 );
 
+/// The function `CVodeGetWorkSpace` returns the CVODE real and integer
+/// workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -3799,6 +6142,11 @@ external int CVodeGetWorkSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The function `CVodeInit` provides required problem and solution
+/// specifications, allocates internal memory, and initializes CVODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeInit).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, CVRhsFn, sunrealtype, N_Vector)
 >()
@@ -3809,6 +6157,11 @@ external int CVodeInit(
   N_Vector y0,
 );
 
+/// The function `CVodeInitB()` provides problem specification, allocates
+/// internal memory, and initializes the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3847,6 +6200,11 @@ external int CVodeInitB(
   N_Vector yB0,
 );
 
+/// The function `CVodeInitBS()` provides problem specification, allocates
+/// internal memory, and initializes the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeInitBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3887,9 +6245,19 @@ external int CVodeInitBS(
   N_Vector yB0,
 );
 
+/// The function `CVodeQuadFree` frees the memory allocated for quadrature
+/// integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeQuadFree(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeQuadInit` provides required problem specifications,
+/// allocates internal memory, and initializes quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVQuadRhsFn, N_Vector)>()
 external int CVodeQuadInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -3897,6 +6265,11 @@ external int CVodeQuadInit(
   N_Vector yQ0,
 );
 
+/// The function `CVodeQuadInitB()` provides required problem specifications,
+/// allocates internal memory, and initializes backward quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeQuadInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3933,6 +6306,11 @@ external int CVodeQuadInitB(
   N_Vector yQB0,
 );
 
+/// The function `CVodeQuadInitBS()` provides required problem specifications,
+/// allocates internal memory, and initializes backward quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeQuadInitBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3971,9 +6349,19 @@ external int CVodeQuadInitBS(
   N_Vector yQB0,
 );
 
+/// The function `CVodeQuadReInit` provides required problem specifications and
+/// reinitializes the quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadReInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeQuadReInit(ffi.Pointer<ffi.Void> cvode_mem, N_Vector yQ0);
 
+/// The function `CVodeQuadReInitB()` re-initializes the backward quadrature
+/// integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeQuadReInitB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int CVodeQuadReInitB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -3981,6 +6369,11 @@ external int CVodeQuadReInitB(
   N_Vector yQB0,
 );
 
+/// The function `CVodeQuadSStolerances` specifies scalar relative and absolute
+/// tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadSStolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int CVodeQuadSStolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -3998,6 +6391,11 @@ external int CVodeQuadSStolerancesB(
   double abstolQB,
 );
 
+/// The function `CVodeQuadSVtolerances` specifies scalar relative and vector
+/// absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadSVtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeQuadSVtolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4015,12 +6413,28 @@ external int CVodeQuadSVtolerancesB(
   N_Vector abstolQB,
 );
 
+/// A call to the function `CVodeQuadSensEEtolerances()` specifies that the
+/// tolerances for the sensitivity-dependent quadratures should be estimated
+/// from those provided for the pure quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensEEtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeQuadSensEEtolerances(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeQuadSensFree()` frees the memory allocated for
+/// sensitivity quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeQuadSensFree(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeQuadSensInit()` provides required problem specifications,
+/// allocates internal memory, and initializes quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4034,12 +6448,23 @@ external int CVodeQuadSensInit(
   ffi.Pointer<N_Vector> yQS0_1d,
 );
 
+/// The function `CVodeQuadSensReInit()` provides required problem
+/// specifications and reinitializes the sensitivity-dependent quadrature
+/// integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensReInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeQuadSensReInit(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<N_Vector> yQS0_1d,
 );
 
+/// The function `CVodeQuadSensSStolerances()` specifies scalar relative and
+/// absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensSStolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -4049,6 +6474,11 @@ external int CVodeQuadSensSStolerances(
   ffi.Pointer<sunrealtype> abstolQS_1d,
 );
 
+/// The function `CVodeQuadSensSVtolerances()` specifies scalar relative and
+/// vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensSVtolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -4058,6 +6488,11 @@ external int CVodeQuadSensSVtolerances(
   ffi.Pointer<N_Vector> abstolQS_1d,
 );
 
+/// The function `CVodeReInit` provides required problem specifications and
+/// reinitializes CVODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeReInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeReInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4065,6 +6500,10 @@ external int CVodeReInit(
   N_Vector y0,
 );
 
+/// The function `CVodeReInitB()` reinitializes a CVODES backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeReInitB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -4075,6 +6514,11 @@ external int CVodeReInitB(
   N_Vector yB0,
 );
 
+/// The function `CVodeResizeHistory()` resizes CVODE using the provided history
+/// data at the new problem size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeResizeHistory).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4094,6 +6538,11 @@ external int CVodeResizeHistory(
   int num_f_hist,
 );
 
+/// The function `CVodeRootInit` specifies that the roots of a set of functions
+/// `g_i(t,y)` are to be found while the IVP is being solved.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeRootInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, CVRootFn)>()
 external int CVodeRootInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4101,6 +6550,11 @@ external int CVodeRootInit(
   CVRootFn g,
 );
 
+/// The function `CVodeSStolerances` specifies scalar relative and absolute
+/// tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSStolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int CVodeSStolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4108,6 +6562,11 @@ external int CVodeSStolerances(
   double abstol,
 );
 
+/// The function `CVodeSStolerancesB()` specifies scalar relative and absolute
+/// tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSStolerancesB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, sunrealtype)
 >()
@@ -4118,6 +6577,11 @@ external int CVodeSStolerancesB(
   double abstolB,
 );
 
+/// The function `CVodeSVtolerances` specifies scalar relative tolerance and
+/// vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSVtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeSVtolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4125,6 +6589,11 @@ external int CVodeSVtolerances(
   N_Vector abstol,
 );
 
+/// The function `CVodeSVtolerancesB()` specifies scalar relative tolerance and
+/// vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSVtolerancesB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -4135,12 +6604,29 @@ external int CVodeSVtolerancesB(
   N_Vector abstolB,
 );
 
+/// When `CVodeSensEEtolerances()` is called, CVODES will estimate tolerances
+/// for sensitivity variables based on the tolerances supplied for states
+/// variables and the scaling factors `\bar p`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensEEtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSensEEtolerances(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeSensFree()` frees the memory allocated for forward
+/// sensitivity computations by a previous call to `CVodeSensInit()` or
+/// `CVodeSensInit1()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeSensFree(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The routine `CVodeSensInit()` activates forward sensitivity computations and
+/// allocates internal memory related to sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4158,6 +6644,11 @@ external int CVodeSensInit(
   ffi.Pointer<N_Vector> yS0_1d,
 );
 
+/// The routine `CVodeSensInit1()` activates forward sensitivity computations
+/// and allocates internal memory related to sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensInit1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4175,6 +6666,11 @@ external int CVodeSensInit1(
   ffi.Pointer<N_Vector> yS0_1d,
 );
 
+/// The routine `CVodeSensReInit()` reinitializes forward sensitivity
+/// computations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensReInit).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<N_Vector>)
 >()
@@ -4184,6 +6680,11 @@ external int CVodeSensReInit(
   ffi.Pointer<N_Vector> yS0_1d,
 );
 
+/// The function `CVodeSensSStolerances()` specifies scalar relative and
+/// absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensSStolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -4193,6 +6694,11 @@ external int CVodeSensSStolerances(
   ffi.Pointer<sunrealtype> abstolS_1d,
 );
 
+/// The function `CVodeSensSVtolerances()` specifies scalar relative tolerance
+/// and vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensSVtolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -4202,12 +6708,27 @@ external int CVodeSensSVtolerances(
   ffi.Pointer<N_Vector> abstolS_1d,
 );
 
+/// The function `CVodeSensToggleOff()` deactivates forward sensitivity
+/// calculations. It does not deallocate sensitivity-related memory.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensToggleOff).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSensToggleOff(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeSetAdjNoSensi()` instructs `CVodeF()` not to save
+/// checkpointing data for forward sensitivities anymore.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetAdjNoSensi).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSetAdjNoSensi(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeSetConstraints` specifies a vector defining inequality
+/// constraints for each component of the solution vector y.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetConstraints).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeSetConstraints(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4221,21 +6742,49 @@ external int CVodeSetConstraintsB(
   N_Vector constraintsB,
 );
 
+/// The function `CVodeSetDeltaGammaMaxBadJac` specifies the maximum allowed
+/// `\gamma` change after a NLS failure that requires updating the Jacobian /
+/// preconditioner. If `gamma_current < dgmax_jbad`, the Jacobian evaluation
+/// and/or preconditioner setup functions will be called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetDeltaGammaMaxBadJac).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetDeltaGammaMaxBadJac(
   ffi.Pointer<ffi.Void> cvode_mem,
   double dgmax_jbad,
 );
 
+/// The function `CVodeSetDeltaGammaMaxLSetup` specifies the maximum allowed
+/// `\gamma` change that does not require a linear solver setup call. If
+/// `|gamma_current / gamma_previous - 1| > dgmax_lsetup`, the linear solver
+/// setup function is called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetDeltaGammaMaxLSetup).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetDeltaGammaMaxLSetup(
   ffi.Pointer<ffi.Void> cvode_mem,
   double dgmax_lsetup,
 );
 
+/// The function `CVodeSetEpsLin` specifies the factor `\epsilon_L` by which the
+/// Krylov linear solver’s convergence test constant is reduced from the
+/// nonlinear solver test constant.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEpsLin).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEpsLin(ffi.Pointer<ffi.Void> cvode_mem, double eplifac);
 
+/// The function `CVodeSetEpsLinB()` specifies the factor `\epsilon_L` by which
+/// the Krylov linear solver’s convergence test constant is reduced from the
+/// nonlinear iteration test constant. This routine can be used in both the
+/// cases where the backward problem does and does not depend on the forward
+/// sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetEpsLinB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetEpsLinB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4243,15 +6792,32 @@ external int CVodeSetEpsLinB(
   double eplifacB,
 );
 
+/// The function `CVodeSetEpsProj` specifies the tolerance for the nonlinear
+/// constrained least squares problem solved by the projection function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEpsProj).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEpsProj(ffi.Pointer<ffi.Void> cvode_mem, double eps);
 
+/// The function `CVodeSetEtaConvFail` specifies the step size factor after a
+/// nonlinear solver failure `\eta_{\mathrm{cf}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaConvFail).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaConvFail(
   ffi.Pointer<ffi.Void> cvode_mem,
   double eta_cf,
 );
 
+/// The function `CVodeSetEtaFixedStepBounds` specifies the interval lower
+/// (`\eta_{\mathrm{min\_fx}}`) and upper (`\eta_{\mathrm{max\_fx}}`) bounds in
+/// which the step size will remain unchanged i.e., if `\eta_{\mathrm{min\_fx}}
+/// < \eta < \eta_{\mathrm{max\_fx}}`, then `\eta = 1`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaFixedStepBounds).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int CVodeSetEtaFixedStepBounds(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4259,36 +6825,70 @@ external int CVodeSetEtaFixedStepBounds(
   double eta_max_fx,
 );
 
+/// The function `CVodeSetEtaMax` specifies the maximum step size factor,
+/// `\eta_{\mathrm{max\_gs}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMax).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMax(ffi.Pointer<ffi.Void> cvode_mem, double eta_max_gs);
 
+/// The function `CVodeSetEtaMaxEarlyStepEtaMax` specifies the maximum step size
+/// factor for steps early in the integration, `\eta_{\mathrm{max\_es}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMaxEarlyStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMaxEarlyStep(
   ffi.Pointer<ffi.Void> cvode_mem,
   double eta_max_es,
 );
 
+/// The function `CVodeSetEtaMaxErrFail` specifies the maximum step size factor
+/// after multiple error test failures, `\eta_{\mathrm{max\_ef}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMaxErrFail).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMaxErrFail(
   ffi.Pointer<ffi.Void> cvode_mem,
   double eta_max_ef,
 );
 
+/// The function `CVodeSetEtaMaxFirstStep` specifies the maximum step size
+/// factor after the first time step, `\eta_{\mathrm{max\_fs}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMaxFirstStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMaxFirstStep(
   ffi.Pointer<ffi.Void> cvode_mem,
   double eta_max_fs,
 );
 
+/// The function `CVodeSetEtaMin` specifies the minimum step size factor,
+/// `\eta_{\mathrm{min}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMin).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMin(ffi.Pointer<ffi.Void> cvode_mem, double eta_min);
 
+/// The function `CVodeSetEtaMinErrFail` specifies the minimum step size factor
+/// after an error test failure, `\eta_{\mathrm{min\_ef}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMinErrFail).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMinErrFail(
   ffi.Pointer<ffi.Void> cvode_mem,
   double eta_min_ef,
 );
 
+/// The function `CVodeSetInitStep` specifies the initial step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetInitStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetInitStep(ffi.Pointer<ffi.Void> cvode_mem, double hin);
 
@@ -4299,21 +6899,43 @@ external int CVodeSetInitStepB(
   double hinB,
 );
 
+/// The function `CVodeSetInterpolateStopTime` specifies that the output
+/// solution should be interpolated when the current `t` equals the specified
+/// `tstop` (instead of merely copying the internal solution `y_n`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetInterpolateStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetInterpolateStopTime(
   ffi.Pointer<ffi.Void> cvode_mem,
   int interp,
 );
 
+/// The function `CVodeSetJacEvalFrequency` Specifies the number of steps after
+/// which the Jacobian information is considered out-of-date, `msbj` from
+/// §3.2.1.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacEvalFrequency).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetJacEvalFrequency(
   ffi.Pointer<ffi.Void> cvode_mem,
   int msbj,
 );
 
+/// The function `CVodeSetJacFn` specifies the Jacobian approximation function
+/// to be used for a matrix-based solver within the CVLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVLsJacFn)>()
 external int CVodeSetJacFn(ffi.Pointer<ffi.Void> cvode_mem, CVLsJacFn jac);
 
+/// The function `CVodeSetJacFnB()` specifies the Jacobian approximation
+/// function to be used for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacFnB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4356,6 +6978,12 @@ external int CVodeSetJacFnB(
   jacB,
 );
 
+/// The function `CVodeSetJacFnBS()` specifies the Jacobian approximation
+/// function to be used for the backward problem, in the case where the backward
+/// problem depends on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacFnBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4400,6 +7028,11 @@ external int CVodeSetJacFnBS(
   jacBS,
 );
 
+/// The function `CVodeSetJacTimes` specifies the Jacobian-vector setup and
+/// product functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacTimes).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4413,6 +7046,11 @@ external int CVodeSetJacTimes(
   CVLsJacTimesVecFn jtimes,
 );
 
+/// The function `CVodeSetJacTimesB()` specifies the Jacobian-vector setup and
+/// product functions to be used.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacTimesB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4476,6 +7114,12 @@ external int CVodeSetJacTimesB(
   jtimesB,
 );
 
+/// The function `CVodeSetJacTimesBS()` specifies the Jacobian-vector setup and
+/// product functions to be used, in the case where the backward problem depends
+/// on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacTimesBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4543,12 +7187,24 @@ external int CVodeSetJacTimesBS(
   jtimesBS,
 );
 
+/// The function `CVodeSetJacTimesRhsFn` specifies an alternative ODE right-hand
+/// side function for use in the internal Jacobian-vector product difference
+/// quotient approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacTimesRhsFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVRhsFn)>()
 external int CVodeSetJacTimesRhsFn(
   ffi.Pointer<ffi.Void> cvode_mem,
   CVRhsFn jtimesRhsFn,
 );
 
+/// The function `CVodeSetJacTimesRhsFnB()` specifies an alternative ODE
+/// right-hand side function for use in the internal Jacobian-vector product
+/// difference quotient approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacTimesRhsFnB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, CVRhsFn)>()
 external int CVodeSetJacTimesRhsFnB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4556,12 +7212,29 @@ external int CVodeSetJacTimesRhsFnB(
   CVRhsFn jtimesRhsFn,
 );
 
+/// The function `CVodeSetLSNormFactor` specifies the factor to use when
+/// converting from the integrator tolerance (WRMS norm) to the linear solver
+/// tolerance (L2 norm) for Newton linear system solves e.g., `tol_L2 = fac *
+/// tol_WRMS`. See §10.3.2 for how this tolerance is used in the linear solver
+/// convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLSNormFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
   double nrmfac,
 );
 
+/// The function `CVodeSetLSNormFactorB()` specifies the factor to use when
+/// converting from the integrator tolerance (WRMS norm) to the linear solver
+/// tolerance (L2 norm) for Newton linear system solves e.g., `tol_L2 = fac *
+/// tol_WRMS`. See §10.4.2 for how this tolerance is used in the linear solver
+/// convergence test. This routine can be used in both the cases where the
+/// backward problem does and does not depend on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLSNormFactorB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetLSNormFactorB(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4569,15 +7242,30 @@ external int CVodeSetLSNormFactorB(
   double nrmfacB,
 );
 
+/// The function `CVodeSetLSetupFrequency` specifies the frequency of calls to
+/// the linear solver setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLSetupFrequency).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetLSetupFrequency(ffi.Pointer<ffi.Void> cvode_mem, int msbp);
 
+/// The function `CVodeSetLinSysFn` specifies the linear system approximation
+/// function to be used for a matrix-based solver within the CVLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLinSysFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVLsLinSysFn)>()
 external int CVodeSetLinSysFn(
   ffi.Pointer<ffi.Void> cvode_mem,
   CVLsLinSysFn linsys,
 );
 
+/// The function `CVodeSetLinSysFnB()` specifies the linear system approximation
+/// function to be used for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinSysFnB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4626,6 +7314,12 @@ external int CVodeSetLinSysFnB(
   linsys,
 );
 
+/// The function `CVodeSetLinSysFnBS()` specifies the linear system
+/// approximation function to be used for the backward problem, in the case
+/// where the backward problem depends on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinSysFnBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4676,12 +7370,24 @@ external int CVodeSetLinSysFnBS(
   linsys,
 );
 
+/// The function `CVodeSetLinearSolutionScaling()` enables or disables scaling
+/// the linear system solution to account for a change in `\gamma` in the linear
+/// system. For more details see §10.3.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLinearSolutionScaling).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> cvode_mem,
   int onoff,
 );
 
+/// The function `CVodeSetLinearSolutionScalingB()` enables or disables scaling
+/// the linear system solution to account for a change in `\gamma` in the linear
+/// system in the backward problem. For more details see §10.4.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinearSolutionScalingB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int CVodeSetLinearSolutionScalingB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4689,6 +7395,12 @@ external int CVodeSetLinearSolutionScalingB(
   int onoffB,
 );
 
+/// The function `CVodeSetLinearSolver` attaches a generic `SUNLinearSolver`
+/// object `LS` and corresponding template Jacobian `SUNMatrix` object `J` (if
+/// applicable) to CVODE, initializing the CVLS linear solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLinearSolver).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -4698,6 +7410,13 @@ external int CVodeSetLinearSolver(
   SUNMatrix A,
 );
 
+/// The function `CVodeSetLinearSolverB()` attaches a generic `SUNLinearSolver`
+/// object `LS` and corresponding template Jacobian `SUNMatrix` object `A` to
+/// CVODES, initializing the CVLS linear solver interface for solution of the
+/// backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinearSolverB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNLinearSolver, SUNMatrix)
 >()
@@ -4708,36 +7427,72 @@ external int CVodeSetLinearSolverB(
   SUNMatrix A,
 );
 
+/// The function `CVodeSetMaxConvFails` specifies the maximum number of
+/// nonlinear solver convergence failures permitted during one step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxConvFails(ffi.Pointer<ffi.Void> cvode_mem, int maxncf);
 
+/// The function `CVodeSetMaxErrTestFails` specifies the maximum number of error
+/// test failures permitted in attempting one step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   int maxnef,
 );
 
+/// The function `CVodeSetMaxHnilWarns` specifies the maximum number of messages
+/// issued by the solver warning that `t+h=t` on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxHnilWarns).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxHnilWarns(ffi.Pointer<ffi.Void> cvode_mem, int mxhnil);
 
+/// The function `CVodeSetMaxNonlinIters` specifies the maximum number of
+/// nonlinear solver iterations permitted per step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNonlinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxNonlinIters(
   ffi.Pointer<ffi.Void> cvode_mem,
   int maxcor,
 );
 
+/// Sets the maximum number of inequality constraint failures allowed in a step
+/// attempt (default 10).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNumConstraintFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxNumConstraintFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   int max_fails,
 );
 
+/// The function `CVodeSetMaxNumProjFails` specifies the maximum number of
+/// projection failures in a step attempt before an unrecoverable error is
+/// returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNumProjFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxNumProjFails(
   ffi.Pointer<ffi.Void> cvode_mem,
   int max_fails,
 );
 
+/// The function `CVodeSetMaxNumSteps` specifies the maximum number of steps to
+/// be taken by the solver in its attempt to reach the next output time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetMaxNumSteps(ffi.Pointer<ffi.Void> cvode_mem, int mxsteps);
 
@@ -4748,6 +7503,11 @@ external int CVodeSetMaxNumStepsB(
   int mxstepsB,
 );
 
+/// The function `CVodeSetMaxOrd` specifies the maximum order of the linear
+/// multistep method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxOrd).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxOrd(ffi.Pointer<ffi.Void> cvode_mem, int maxord);
 
@@ -4758,6 +7518,11 @@ external int CVodeSetMaxOrdB(
   int maxordB,
 );
 
+/// The function `CVodeSetMaxStep` specifies an upper bound on the magnitude of
+/// the step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetMaxStep(ffi.Pointer<ffi.Void> cvode_mem, double hmax);
 
@@ -4768,6 +7533,11 @@ external int CVodeSetMaxStepB(
   double hmaxB,
 );
 
+/// The function `CVodeSetMinStep` specifies a lower bound on the magnitude of
+/// the step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMinStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetMinStep(ffi.Pointer<ffi.Void> cvode_mem, double hmin);
 
@@ -4778,32 +7548,69 @@ external int CVodeSetMinStepB(
   double hminB,
 );
 
+/// The function `CVodeSetMonitorFn` specifies a user function, `monitorfn`, to
+/// be called at some interval of successfully completed CVODE time steps.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMonitorFn).
 @Deprecated('Monitoring functions will be removed in version 8.0.0')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVMonitorFn)>()
 external int CVodeSetMonitorFn(ffi.Pointer<ffi.Void> cvode_mem, CVMonitorFn fn);
 
+/// The function `CVodeSetMonitorFrequency` specifies the interval, measured in
+/// successfully completed CVODE time-steps, at which the monitor function
+/// should be called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMonitorFrequency).
 @Deprecated('Monitoring functions will be removed in version 8.0.0')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetMonitorFrequency(ffi.Pointer<ffi.Void> cvode_mem, int nst);
 
+/// The function `CVodeSetNlsRhsFn` specifies an alternative right-hand side
+/// function for use in nonlinear system function evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNlsRhsFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVRhsFn)>()
 external int CVodeSetNlsRhsFn(ffi.Pointer<ffi.Void> cvode_mem, CVRhsFn f);
 
+/// The function `CVodeSetNoInactiveRootWarn` disables issuing a warning if some
+/// root function appears to be identically zero at the beginning of the
+/// integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNoInactiveRootWarn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> cvode_mem);
 
+/// The function `CVodeSetNonlinConvCoef` specifies the safety factor
+/// `\epsilon_N` used in the nonlinear convergence test (see §3.2.1).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNonlinConvCoef).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetNonlinConvCoef(
   ffi.Pointer<ffi.Void> cvode_mem,
   double nlscoef,
 );
 
+/// The function `CVodeSetNonlinearSolver` attaches a `SUNNonlinearSolver`
+/// object (`NLS`) to CVODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNonlinearSolver).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolver(
   ffi.Pointer<ffi.Void> cvode_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// The function `CVodeSetNonlinearSolverB()` attaches a `SUNNONLINEARSOLVER`
+/// object (`NLS`) to CVODES for the solution of the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetNonlinearSolverB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNNonlinearSolver)
 >()
@@ -4813,36 +7620,73 @@ external int CVodeSetNonlinearSolverB(
   SUNNonlinearSolver NLS,
 );
 
+/// The function `CVodeSetNonlinearSolverSensSim()` attaches a
+/// `SUNNonlinearSolver` object (`NLS`) to CVODES when using the
+/// `CV_SIMULTANEOUS` approach to correct the state and sensitivity variables at
+/// the same time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetNonlinearSolverSensSim).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolverSensSim(
   ffi.Pointer<ffi.Void> cvode_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// The function `CVodeSetNonlinearSolverSensStg()` attaches a
+/// `SUNNonlinearSolver` object (`NLS`) to CVODES when using the `CV_STAGGERED`
+/// approach to correct all the sensitivity variables after the correction of
+/// the state variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetNonlinearSolverSensStg).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolverSensStg(
   ffi.Pointer<ffi.Void> cvode_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// The function `CVodeSetNonlinearSolverSensStg1()` attaches a
+/// `SUNNonlinearSolver` object (`NLS`) to CVODES when using the `CV_STAGGERED1`
+/// approach to correct the sensitivity variables one at a time after the
+/// correction of the state variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetNonlinearSolverSensStg1).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolverSensStg1(
   ffi.Pointer<ffi.Void> cvode_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// The function `CVodeSetNumFailsEtaMaxErrFail` specifies the number of error
+/// test failures necessary to enforce the maximum step size factor
+/// `\eta_{\mathrm{max\_ef}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNumFailsEtaMaxErrFail).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetNumFailsEtaMaxErrFail(
   ffi.Pointer<ffi.Void> cvode_mem,
   int small_nef,
 );
 
+/// The function `CVodeSetNumStepsEtaMaxEarlyStep` specifies the number of steps
+/// to use the early integration maximum step size factor,
+/// `\eta_{\mathrm{max\_es}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNumStepsEtaMaxEarlyStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetNumStepsEtaMaxEarlyStep(
   ffi.Pointer<ffi.Void> cvode_mem,
   int small_nst,
 );
 
+/// Sets CVODE options from an array of strings or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetOptions).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4860,6 +7704,11 @@ external int CVodeSetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// The function `CVodeSetPreconditioner` specifies the preconditioner setup and
+/// solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetPreconditioner).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, CVLsPrecSetupFn, CVLsPrecSolveFn)
 >()
@@ -4869,6 +7718,11 @@ external int CVodeSetPreconditioner(
   CVLsPrecSolveFn psolve,
 );
 
+/// The function `CVodeSetPreconditionerB()` specifies the preconditioner setup
+/// and solve functions for the backward integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetPreconditionerB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4942,6 +7796,12 @@ external int CVodeSetPreconditionerB(
   psolveB,
 );
 
+/// The function `CVodeSetPreconditionerBS()` specifies the preconditioner setup
+/// and solve functions for the backward integration, in the case where the
+/// backward problem depends on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetPreconditionerBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5019,21 +7879,49 @@ external int CVodeSetPreconditionerBS(
   psolveBS,
 );
 
+/// The function `CVodeSetProjErrEst` enables or disables projection of the
+/// error estimate by the projection function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjErrEst).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetProjErrEst(ffi.Pointer<ffi.Void> cvode_mem, int onoff);
 
+/// The function `CVodeSetProjFailEta` specifies the time step reduction factor
+/// to apply on a projection function failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjFailEta).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetProjFailEta(ffi.Pointer<ffi.Void> cvode_mem, double eta);
 
+/// The function `CVodeSetProjFn` enables or disables projection with a
+/// user-defined projection function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVProjFn)>()
 external int CVodeSetProjFn(ffi.Pointer<ffi.Void> cvode_mem, CVProjFn pfun);
 
+/// The function `CVodeSetProjFrequency` specifies the frequency with which the
+/// projection is performed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjFrequency).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetProjFrequency(
   ffi.Pointer<ffi.Void> cvode_mem,
   int proj_freq,
 );
 
+/// The function `CVodeSetQuadErrCon` specifies whether or not the quadrature
+/// variables are to be used in the step size control mechanism within CVODES.
+/// If they are, the user must call `CVodeQuadSStolerances()` or
+/// `CVodeQuadSVtolerances()` to specify the integration tolerances for the
+/// quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeSetQuadErrCon).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetQuadErrCon(ffi.Pointer<ffi.Void> cvode_mem, int errconQ);
 
@@ -5044,18 +7932,38 @@ external int CVodeSetQuadErrConB(
   int errconQB,
 );
 
+/// The function `CVodeSetQuadSensErrCon()` specifies whether or not the
+/// quadrature variables are to be used in the step size control mechanism. If
+/// they are, the user must call one of the functions
+/// `CVodeQuadSensSStolerances()`, `CVodeQuadSensSVtolerances()`, or
+/// `CVodeQuadSensEEtolerances()` to specify the integration tolerances for the
+/// quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetQuadSensErrCon).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetQuadSensErrCon(
   ffi.Pointer<ffi.Void> cvode_mem,
   int errconQS,
 );
 
+/// The function `CVodeSetRootDirection` specifies the direction of
+/// zero-crossings to be located and returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetRootDirection).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeSetRootDirection(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Int> rootdir_1d,
 );
 
+/// The function `CVodeSetSensDQMethod()` specifies the difference quotient
+/// strategy in the case in which the right-hand side of the sensitivity
+/// equations are to be computed by CVODES.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensDQMethod).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetSensDQMethod(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5063,15 +7971,30 @@ external int CVodeSetSensDQMethod(
   double DQrhomax,
 );
 
+/// The function `CVodeSetSensErrCon()` specifies the error control strategy for
+/// sensitivity variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensErrCon).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetSensErrCon(ffi.Pointer<ffi.Void> cvode_mem, int errconS);
 
+/// The function `CVodeSetSensMaxNonlinIters()` specifies the maximum number of
+/// nonlinear solver iterations for sensitivity variables per step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensMaxNonlinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetSensMaxNonlinIters(
   ffi.Pointer<ffi.Void> cvode_mem,
   int maxcorS,
 );
 
+/// The function `CVodeSetSensParams()` specifies problem parameter information
+/// for sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensParams).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5087,6 +8010,11 @@ external int CVodeSetSensParams(
   ffi.Pointer<ffi.Int> plist_1d,
 );
 
+/// The function `CVodeSetStabLimDet` indicates if the BDF stability limit
+/// detection algorithm should be used. See §3.2.4 for further details.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetStabLimDet).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetStabLimDet(ffi.Pointer<ffi.Void> cvode_mem, int stldet);
 
@@ -5097,9 +8025,19 @@ external int CVodeSetStabLimDetB(
   int stldetB,
 );
 
+/// The function `CVodeSetStopTime` specifies the value of the independent
+/// variable `t` past which the solution is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetStopTime(ffi.Pointer<ffi.Void> cvode_mem, double tstop);
 
+/// The function `CVodeSetUserData` specifies the user data block `user_data`
+/// and attaches it to the main CVODE memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetUserData).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int CVodeSetUserData(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5115,13 +8053,28 @@ external int CVodeSetUserDataB(
   ffi.Pointer<ffi.Void> user_dataB,
 );
 
+/// The function `CVodeWFtolerances` specifies a user-supplied function `efun`
+/// that sets the multiplicative error weights W_i for use in the weighted RMS
+/// norm, which are normally defined by (3.6).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeWFtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVEwtFn)>()
 external int CVodeWFtolerances(ffi.Pointer<ffi.Void> cvode_mem, CVEwtFn efun);
 
+/// Disables the stop time set with `ERKStepSetStopTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepClearStopTime).
 @Deprecated('use ARKodeClearStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ERKStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using the ERKStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepCreate).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(ARKRhsFn, sunrealtype, N_Vector, SUNContext)
 >()
@@ -5132,6 +8085,11 @@ external ffi.Pointer<ffi.Void> ERKStepCreate(
   SUNContext sunctx,
 );
 
+/// Creates a `SUNAdjointStepper` object compatible with the provided ERKStep
+/// instance for integrating the adjoint sensitivity system (2.73).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ASA.html#c.ERKStepCreateAdjointStepper).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5151,6 +8109,10 @@ external int ERKStepCreateAdjointStepper(
   ffi.Pointer<SUNAdjointStepper> adj_stepper_ptr,
 );
 
+/// Integrates the ODE over an interval in `t`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
 @ffi.Native<
   ffi.Int Function(
@@ -5169,10 +8131,19 @@ external int ERKStepEvolve(
   int itask,
 );
 
+/// This function frees the problem memory arkode_mem created by
+/// `ERKStepCreate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepFree).
 @Deprecated('use ARKodeFree instead')
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void ERKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
+/// Returns the value of the integration step size used on the first step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetActualInitStep).
 @Deprecated('use ARKodeGetActualInitStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetActualInitStep(
@@ -5180,6 +8151,10 @@ external int ERKStepGetActualInitStep(
   ffi.Pointer<sunrealtype> hinused,
 );
 
+/// Returns the Butcher table currently in use by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetCurrentButcherTable).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ARKodeButcherTable>)
 >()
@@ -5188,6 +8163,10 @@ external int ERKStepGetCurrentButcherTable(
   ffi.Pointer<ARKodeButcherTable> B,
 );
 
+/// Returns the integration step size to be attempted on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetCurrentStep).
 @Deprecated('use ARKodeGetCurrentStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetCurrentStep(
@@ -5195,6 +8174,10 @@ external int ERKStepGetCurrentStep(
   ffi.Pointer<sunrealtype> hcur,
 );
 
+/// Returns the current internal time reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetCurrentTime(
@@ -5202,6 +8185,18 @@ external int ERKStepGetCurrentTime(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Computes the k-th derivative of the function `y` at the time t, i.e.,
+/// `y^{(k)}(t)`, for values of the independent variable satisfying `t_n-h_n \le
+/// t \le t_n`, with `t_n` as current internal time reached, and `h_n` is the
+/// last internal step size successfully used by the solver. This routine uses
+/// an interpolating polynomial of degree min(degree, 5), where degree is the
+/// argument provided to `ERKStepSetInterpolantDegree()`. The user may request k
+/// in the range {0,…, min(degree, kmax)} where kmax depends on the choice of
+/// interpolation module. For Hermite interpolants kmax = 5 and for Lagrange
+/// interpolants kmax = 3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
@@ -5213,6 +8208,10 @@ external int ERKStepGetDky(
   N_Vector dky,
 );
 
+/// Returns the current error weight vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetErrWeights).
 @Deprecated('use ARKodeGetErrWeights instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ERKStepGetErrWeights(
@@ -5220,6 +8219,11 @@ external int ERKStepGetErrWeights(
   N_Vector eweight,
 );
 
+/// Returns the vector of estimated local truncation errors for the current
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetEstLocalErrors).
 @Deprecated('use ARKodeGetEstLocalErrors instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ERKStepGetEstLocalErrors(
@@ -5227,6 +8231,11 @@ external int ERKStepGetEstLocalErrors(
   N_Vector ele,
 );
 
+/// Returns the integration step size taken on the last successful internal
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetLastStep(
@@ -5234,6 +8243,11 @@ external int ERKStepGetLastStep(
   ffi.Pointer<sunrealtype> hlast,
 );
 
+/// Returns the cumulative number of accuracy-limited steps taken by the solver
+/// (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumAccSteps).
 @Deprecated('use ARKodeGetNumAccSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumAccSteps(
@@ -5241,6 +8255,10 @@ external int ERKStepGetNumAccSteps(
   ffi.Pointer<ffi.Long> accsteps,
 );
 
+/// Returns the cumulative number of constraint test failures (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumConstrFails).
 @Deprecated('use ARKodeGetNumConstrFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumConstrFails(
@@ -5248,6 +8266,10 @@ external int ERKStepGetNumConstrFails(
   ffi.Pointer<ffi.Long> nconstrfails,
 );
 
+/// Returns the number of local error test failures that have occurred (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumErrTestFails).
 @Deprecated('use ARKodeGetNumErrTestFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumErrTestFails(
@@ -5255,6 +8277,11 @@ external int ERKStepGetNumErrTestFails(
   ffi.Pointer<ffi.Long> netfails,
 );
 
+/// Returns the cumulative number of stability-limited steps taken by the solver
+/// (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumExpSteps).
 @Deprecated('use ARKodeGetNumExpSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumExpSteps(
@@ -5262,6 +8289,10 @@ external int ERKStepGetNumExpSteps(
   ffi.Pointer<ffi.Long> expsteps,
 );
 
+/// Returns the cumulative number of calls made to the user’s root function `g`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumGEvals).
 @Deprecated('use ARKodeGetNumGEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumGEvals(
@@ -5269,6 +8300,10 @@ external int ERKStepGetNumGEvals(
   ffi.Pointer<ffi.Long> ngevals,
 );
 
+/// Get the number of times the relaxation parameter was deemed unacceptable.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxBoundFails).
 @Deprecated('use ARKodeGetNumRelaxBoundFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxBoundFails(
@@ -5276,6 +8311,10 @@ external int ERKStepGetNumRelaxBoundFails(
   ffi.Pointer<ffi.Long> fails,
 );
 
+/// Get the total number of times applying relaxation failed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxFails).
 @Deprecated('use ARKodeGetNumRelaxFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxFails(
@@ -5283,6 +8322,10 @@ external int ERKStepGetNumRelaxFails(
   ffi.Pointer<ffi.Long> relax_fails,
 );
 
+/// Get the number of times the user’s relaxation function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxFnEvals).
 @Deprecated('use ARKodeGetNumRelaxFnEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxFnEvals(
@@ -5290,6 +8333,10 @@ external int ERKStepGetNumRelaxFnEvals(
   ffi.Pointer<ffi.Long> r_evals,
 );
 
+/// Get the number of times the user’s relaxation Jacobian was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxJacEvals).
 @Deprecated('use ARKodeGetNumRelaxJacEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxJacEvals(
@@ -5297,6 +8344,10 @@ external int ERKStepGetNumRelaxJacEvals(
   ffi.Pointer<ffi.Long> J_evals,
 );
 
+/// Get the number of times the relaxation parameter nonlinear solver failed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxSolveFails).
 @Deprecated('use ARKodeGetNumRelaxSolveFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxSolveFails(
@@ -5304,6 +8355,10 @@ external int ERKStepGetNumRelaxSolveFails(
   ffi.Pointer<ffi.Long> fails,
 );
 
+/// Get the number of relaxation parameter nonlinear solver iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxSolveIters).
 @Deprecated('use ARKodeGetNumRelaxSolveIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxSolveIters(
@@ -5311,6 +8366,11 @@ external int ERKStepGetNumRelaxSolveIters(
   ffi.Pointer<ffi.Long> iters,
 );
 
+/// Returns the number of calls to the user’s right-hand side function, `f` (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRhsEvals(
@@ -5318,6 +8378,10 @@ external int ERKStepGetNumRhsEvals(
   ffi.Pointer<ffi.Long> nfevals,
 );
 
+/// Returns the cumulative number of steps attempted by the solver (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumStepAttempts).
 @Deprecated('use ARKodeGetNumStepAttempts instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumStepAttempts(
@@ -5325,6 +8389,11 @@ external int ERKStepGetNumStepAttempts(
   ffi.Pointer<ffi.Long> step_attempts,
 );
 
+/// Returns the cumulative number of internal steps taken by the solver (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumSteps(
@@ -5332,10 +8401,19 @@ external int ERKStepGetNumSteps(
   ffi.Pointer<ffi.Long> nsteps,
 );
 
+/// Returns the name of the ERKStep constant corresponding to flag. See ARKODE
+/// Constants.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ERKStepGetReturnFlagName(int flag);
 
+/// Returns an array showing which functions were found to have a root.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ERKStepGetRootInfo(
@@ -5343,6 +8421,10 @@ external int ERKStepGetRootInfo(
   ffi.Pointer<ffi.Int> rootsfound,
 );
 
+/// Returns many of the most useful optional outputs in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetStepStats).
 @Deprecated('use ARKodeGetStepStats instead')
 @ffi.Native<
   ffi.Int Function(
@@ -5363,6 +8445,10 @@ external int ERKStepGetStepStats(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Returns many of the most useful time-stepper statistics in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetTimestepperStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5382,6 +8468,11 @@ external int ERKStepGetTimestepperStats(
   ffi.Pointer<ffi.Long> netfails,
 );
 
+/// Returns a suggested factor by which the user’s tolerances should be scaled
+/// when too much accuracy has been requested for some internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetTolScaleFactor).
 @Deprecated('use ARKodeGetTolScaleFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetTolScaleFactor(
@@ -5389,6 +8480,10 @@ external int ERKStepGetTolScaleFactor(
   ffi.Pointer<sunrealtype> tolsfac,
 );
 
+/// Returns the user data pointer previously set with `ERKStepSetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
@@ -5398,6 +8493,10 @@ external int ERKStepGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the ERKStep real and integer workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -5412,6 +8511,11 @@ external int ERKStepGetWorkSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// Provides required problem specifications and re-initializes the ERKStep
+/// time-stepper module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepReInit).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn, sunrealtype, N_Vector)
 >()
@@ -5422,6 +8526,11 @@ external int ERKStepReInit(
   N_Vector y0,
 );
 
+/// Resets the current ERKStep time-stepper module state to the provided
+/// independent variable value and dependent variable vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepReset).
 @Deprecated('use ARKodeReset instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ERKStepReset(
@@ -5430,6 +8539,11 @@ external int ERKStepReset(
   N_Vector yR,
 );
 
+/// Re-sizes ERKStep with a different state vector but with comparable dynamical
+/// time scale.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepResize).
 @Deprecated('use ARKodeResize instead')
 @ffi.Native<
   ffi.Int Function(
@@ -5450,6 +8564,12 @@ external int ERKStepResize(
   ffi.Pointer<ffi.Void> resize_data,
 );
 
+/// Initializes a rootfinding problem to be solved during the integration of the
+/// ODE system. It must be called after `ERKStepCreate()`, and before
+/// `ERKStepEvolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int ERKStepRootInit(
@@ -5458,6 +8578,10 @@ external int ERKStepRootInit(
   ARKRootFn g,
 );
 
+/// This function specifies scalar relative and absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSStolerances).
 @Deprecated('use ARKodeSStolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ERKStepSStolerances(
@@ -5466,6 +8590,12 @@ external int ERKStepSStolerances(
   double abstol,
 );
 
+/// This function specifies a scalar relative tolerance and a vector absolute
+/// tolerance (a potentially different absolute tolerance for each vector
+/// component).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSVtolerances).
 @Deprecated('use ARKodeSVtolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ERKStepSVtolerances(
@@ -5474,6 +8604,10 @@ external int ERKStepSVtolerances(
   N_Vector abstol,
 );
 
+/// Sets a user-supplied time-step controller object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptController).
 @Deprecated('use ARKodeSetAdaptController instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdaptController)>()
 external int ERKStepSetAdaptController(
@@ -5481,6 +8615,13 @@ external int ERKStepSetAdaptController(
   SUNAdaptController C,
 );
 
+/// Called by a user to adjust the method order supplied to the temporal
+/// adaptivity controller. For example, if the user expects order reduction due
+/// to problem stiffness, they may request that the controller assume a reduced
+/// order of accuracy for the method by specifying a value `adjust < 0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptivityAdjustment).
 @Deprecated('use ARKodeSetAdaptivityAdjustment instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetAdaptivityAdjustment(
@@ -5488,6 +8629,10 @@ external int ERKStepSetAdaptivityAdjustment(
   int adjust,
 );
 
+/// Sets a user-supplied time-step adaptivity function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptivityFn).
 @Deprecated('use SUNAdaptController instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKAdaptFn, ffi.Pointer<ffi.Void>)
@@ -5498,6 +8643,11 @@ external int ERKStepSetAdaptivityFn(
   ffi.Pointer<ffi.Void> h_data,
 );
 
+/// Specifies the method (and associated parameters) used for time step
+/// adaptivity.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptivityMethod).
 @Deprecated('use SUNAdaptController instead')
 @ffi.Native<
   ffi.Int Function(
@@ -5516,6 +8666,10 @@ external int ERKStepSetAdaptivityMethod(
   ffi.Pointer<sunrealtype> adapt_params,
 );
 
+/// Specifies the fraction of the estimated explicitly stable step to use.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetCFLFraction).
 @Deprecated('use ARKodeSetCFLFraction instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetCFLFraction(
@@ -5523,6 +8677,11 @@ external int ERKStepSetCFLFraction(
   double cfl_frac,
 );
 
+/// Specifies a vector defining inequality constraints for each component of the
+/// solution vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetConstraints).
 @Deprecated('use ARKodeSetConstraints instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ERKStepSetConstraints(
@@ -5530,18 +8689,37 @@ external int ERKStepSetConstraints(
   N_Vector constraints,
 );
 
+/// Resets all optional input parameters to ERKStep’s original default values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ERKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Deprecated since version 6.2.0 (ARKODE 5.2.0): Use
+/// `ARKodeSetInterpolantDegree()` instead.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetDenseOrder).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 
+/// Specifies the bias to be applied to the error estimates within
+/// accuracy-based adaptivity strategies.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetErrorBias).
 @Deprecated('use SUNAdaptController instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 
+/// Disabled time step adaptivity within ERKStep, and specifies the fixed time
+/// step size to use for the following internal step(s).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetFixedStep(
@@ -5549,6 +8727,11 @@ external int ERKStepSetFixedStep(
   double hfixed,
 );
 
+/// Specifies the step growth interval in which the step size will remain
+/// unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetFixedStepBounds).
 @Deprecated('use ARKodeSetFixedStepBounds instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ERKStepSetFixedStepBounds(
@@ -5557,10 +8740,21 @@ external int ERKStepSetFixedStepBounds(
   double ub,
 );
 
+/// Specifies the initial time step size ERKStep should use after
+/// initialization, re-initialization, or resetting.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInitStep).
 @Deprecated('use ARKodeSetInitStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 
+/// Specifies the degree of the polynomial interpolant used for dense output
+/// (i.e. interpolation of solution output values and implicit method
+/// predictors).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetInterpolantDegree(
@@ -5568,6 +8762,12 @@ external int ERKStepSetInterpolantDegree(
   int degree,
 );
 
+/// Deprecated since version 7.1.0 (ARKODE 6.1.0): This function is now a
+/// wrapper to `ARKodeSetInterpolantType()`, see the documentation for that
+/// function instead.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetInterpolantType(
@@ -5575,6 +8775,12 @@ external int ERKStepSetInterpolantType(
   int itype,
 );
 
+/// Specifies that the output solution should be interpolated when the current
+/// `t` equals the specified `tstop` (instead of merely copying the internal
+/// solution `y_n`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInterpolateStopTime).
 @Deprecated('use ARKodeSetInterpolateStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetInterpolateStopTime(
@@ -5582,6 +8788,11 @@ external int ERKStepSetInterpolateStopTime(
   int interp,
 );
 
+/// Specifies the maximum step size growth factor upon multiple successive
+/// accuracy-based error failures in the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxEFailGrowth).
 @Deprecated('use ARKodeSetMaxEFailGrowth instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxEFailGrowth(
@@ -5589,6 +8800,11 @@ external int ERKStepSetMaxEFailGrowth(
   double etamxf,
 );
 
+/// Specifies the maximum number of error test failures permitted in attempting
+/// one step, before returning with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxErrTestFails).
 @Deprecated('use ARKodeSetMaxErrTestFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetMaxErrTestFails(
@@ -5596,6 +8812,11 @@ external int ERKStepSetMaxErrTestFails(
   int maxnef,
 );
 
+/// Specifies the maximum allowed growth factor in step size following the very
+/// first integration step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxFirstGrowth).
 @Deprecated('use ARKodeSetMaxFirstGrowth instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxFirstGrowth(
@@ -5603,6 +8824,11 @@ external int ERKStepSetMaxFirstGrowth(
   double etamx1,
 );
 
+/// Specifies the maximum allowed growth factor in step size between consecutive
+/// steps in the integration process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxGrowth).
 @Deprecated('use ARKodeSetMaxGrowth instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxGrowth(
@@ -5610,6 +8836,12 @@ external int ERKStepSetMaxGrowth(
   double mx_growth,
 );
 
+/// Specifies the maximum number of messages issued by the solver to warn that
+/// `t+h=t` on the next internal step, before ERKStep will instead return with
+/// an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxHnilWarns).
 @Deprecated('use ARKodeSetMaxHnilWarns instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetMaxHnilWarns(
@@ -5617,6 +8849,11 @@ external int ERKStepSetMaxHnilWarns(
   int mxhnil,
 );
 
+/// Specifies the maximum number of constraint failures in a step before ERKStep
+/// will return with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxNumConstrFails).
 @Deprecated('use ARKodeSetMaxNumConstrFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetMaxNumConstrFails(
@@ -5624,6 +8861,12 @@ external int ERKStepSetMaxNumConstrFails(
   int maxfails,
 );
 
+/// Specifies the maximum number of steps to be taken by the solver in its
+/// attempt to reach the next output time, before ERKStep will return with an
+/// error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ERKStepSetMaxNumSteps(
@@ -5631,10 +8874,20 @@ external int ERKStepSetMaxNumSteps(
   int mxsteps,
 );
 
+/// Specifies the upper bound on the magnitude of the time step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxStep).
 @Deprecated('use ARKodeSetMaxStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 
+/// Specifies the minimum allowed reduction factor in step size between step
+/// attempts, resulting from a temporal error failure in the integration
+/// process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMinReduction).
 @Deprecated('use ARKodeSetMinReduction instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMinReduction(
@@ -5642,14 +8895,27 @@ external int ERKStepSetMinReduction(
   double eta_min,
 );
 
+/// Specifies the lower bound on the magnitude of the time step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMinStep).
 @Deprecated('use ARKodeSetMinStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 
+/// Disables issuing a warning if some root function appears to be identically
+/// zero at the beginning of the integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ERKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies the order of accuracy for the ERK integration method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
@@ -5668,6 +8934,11 @@ external int ERKStepSetPostprocessStepFn(
   ARKPostProcessFn ProcessStep,
 );
 
+/// Sets the step size reduction factor applied after a failed relaxation
+/// application.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxEtaFail).
 @Deprecated('use ARKodeSetRelaxEtaFail instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxEtaFail(
@@ -5675,6 +8946,11 @@ external int ERKStepSetRelaxEtaFail(
   double eta_rf,
 );
 
+/// Attaches the user supplied functions for evaluating the relaxation function
+/// (`rfn`) and its Jacobian (`rjac`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxFn).
 @Deprecated('use ARKodeSetRelaxFn instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRelaxFn, ARKRelaxJacFn)
@@ -5685,6 +8961,10 @@ external int ERKStepSetRelaxFn(
   ARKRelaxJacFn rjac,
 );
 
+/// Sets the smallest acceptable value for the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxLowerBound).
 @Deprecated('use ARKodeSetRelaxLowerBound instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxLowerBound(
@@ -5692,6 +8972,11 @@ external int ERKStepSetRelaxLowerBound(
   double lower,
 );
 
+/// Sets the maximum number of times applying relaxation can fail within a step
+/// attempt before the integration is halted with an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxMaxFails).
 @Deprecated('use ARKodeSetRelaxMaxFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetRelaxMaxFails(
@@ -5699,6 +8984,11 @@ external int ERKStepSetRelaxMaxFails(
   int max_fails,
 );
 
+/// Sets the maximum number of nonlinear iterations allowed when solving for the
+/// relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxMaxIters).
 @Deprecated('use ARKodeSetRelaxMaxIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetRelaxMaxIters(
@@ -5706,6 +8996,10 @@ external int ERKStepSetRelaxMaxIters(
   int max_iters,
 );
 
+/// Sets the nonlinear solver residual tolerance to use when solving (2.68).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxResTol).
 @Deprecated('use ARKodeSetRelaxResTol instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxResTol(
@@ -5713,6 +9007,10 @@ external int ERKStepSetRelaxResTol(
   double res_tol,
 );
 
+/// Sets the nonlinear solver method used to compute the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxSolver).
 @Deprecated('use ARKodeSetRelaxSolver instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ERKStepSetRelaxSolver(
@@ -5720,6 +9018,11 @@ external int ERKStepSetRelaxSolver(
   int solver,
 );
 
+/// Sets the nonlinear solver relative and absolute tolerance on changes in `r`
+/// when solving (2.68).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxTol).
 @Deprecated('use ARKodeSetRelaxTol instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ERKStepSetRelaxTol(
@@ -5728,6 +9031,10 @@ external int ERKStepSetRelaxTol(
   double abs_tol,
 );
 
+/// Sets the largest acceptable value for the relaxation parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxUpperBound).
 @Deprecated('use ARKodeSetRelaxUpperBound instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxUpperBound(
@@ -5735,6 +9042,10 @@ external int ERKStepSetRelaxUpperBound(
   double upper,
 );
 
+/// Specifies the direction of zero-crossings to be located and returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ERKStepSetRootDirection(
@@ -5742,6 +9053,11 @@ external int ERKStepSetRootDirection(
   ffi.Pointer<ffi.Int> rootdir,
 );
 
+/// Specifies the safety factor to be applied to the accuracy-based estimated
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetSafetyFactor).
 @Deprecated('use ARKodeSetSafetyFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetSafetyFactor(
@@ -5749,6 +9065,11 @@ external int ERKStepSetSafetyFactor(
   double safety,
 );
 
+/// Specifies the threshold for “multiple” successive error failures before the
+/// etamxf parameter from `ERKStepSetMaxEFailGrowth()` is applied.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetSmallNumEFails).
 @Deprecated('use ARKodeSetSmallNumEFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetSmallNumEFails(
@@ -5756,6 +9077,11 @@ external int ERKStepSetSmallNumEFails(
   int small_nef,
 );
 
+/// Sets the problem-dependent function to estimate a stable time step size for
+/// the explicit portion of the ODE system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetStabilityFn).
 @Deprecated('use ARKodeSetStabilityFn instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKExpStabFn, ffi.Pointer<ffi.Void>)
@@ -5766,25 +9092,47 @@ external int ERKStepSetStabilityFn(
   ffi.Pointer<ffi.Void> estab_data,
 );
 
+/// Specifies the value of the independent variable `t` past which the solution
+/// is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
+/// Specifies a customized Butcher table for the ERK method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetTable).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKodeButcherTable)>()
 external int ERKStepSetTable(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKodeButcherTable B,
 );
 
+/// Indicates to use a specific built-in Butcher table for the ERK method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetTableName).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int ERKStepSetTableName(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Char> etable,
 );
 
+/// Indicates to use a specific built-in Butcher table for the ERK method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetTableNum).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetTableNum(ffi.Pointer<ffi.Void> arkode_mem, int etable);
 
+/// Specifies the user data block user_data and attaches it to the main ERKStep
+/// memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int ERKStepSetUserData(
@@ -5792,6 +9140,11 @@ external int ERKStepSetUserData(
   ffi.Pointer<ffi.Void> user_data,
 );
 
+/// This function specifies a user-supplied function efun to compute the error
+/// weight vector `ewt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepWFtolerances).
 @Deprecated('use ARKodeWFtolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int ERKStepWFtolerances(
@@ -5799,6 +9152,11 @@ external int ERKStepWFtolerances(
   ARKEwtFn efun,
 );
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using the ForcingStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ForcingStep/User_callable.html#c.ForcingStepCreate).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     SUNStepper,
@@ -5816,6 +9174,11 @@ external ffi.Pointer<ffi.Void> ForcingStepCreate(
   SUNContext sunctx,
 );
 
+/// Returns the number of times the `SUNStepper` for the given partition index
+/// has been evolved (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ForcingStep/User_callable.html#c.ForcingStepGetNumEvolves).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Long>)
 >()
@@ -5825,6 +9188,11 @@ external int ForcingStepGetNumEvolves(
   ffi.Pointer<ffi.Long> evolves,
 );
 
+/// Provides required problem specifications and re-initializes the ForcingStep
+/// time-stepper module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ForcingStep/User_callable.html#c.ForcingStepReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5842,24 +9210,59 @@ external int ForcingStepReInit(
   N_Vector y0,
 );
 
+/// The function `IDAAdjFree()` frees the memory related to backward integration
+/// allocated by a previous call to `IDAAdjInit()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDAAdjFree(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDAAdjInit()` updates IDAS memory block by allocating the
+/// internal memory needed for backward integration. Space is allocated for the
+/// `Nd` `= N_d` interpolation data points, and a linked list of checkpoints is
+/// initialized.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long, ffi.Int)>()
 external int IDAAdjInit(ffi.Pointer<ffi.Void> ida_mem, int steps, int interp);
 
+/// The function `IDAAdjReInit()` reinitializes the IDAS memory block for ASA,
+/// assuming that the number of steps between check points and the type of
+/// interpolation remain unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjReInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAAdjReInit(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDAAdjSetNoSensi()` instructs `IDASolveF()` not to save
+/// checkpointing data for forward sensitivities any more.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjSetNoSensi).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAAdjSetNoSensi(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDABBDPrecGetNumGfnEvals` returns the cumulative number of
+/// calls to the user `Gres` function due to the finite difference approximation
+/// of the Jacobian blocks used within IDABBDPRE’s preconditioner setup
+/// function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecGetNumGfnEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDABBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> ngevalsBBDP,
 );
 
+/// The function `IDABBDPrecGetWorkSpace` returns the local sizes of the
+/// IDABBDPRE real and integer workspaces.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -5874,6 +9277,11 @@ external int IDABBDPrecGetWorkSpace(
   ffi.Pointer<ffi.Long> leniwBBDP,
 );
 
+/// The function `IDABBDPrecInit` initializes and allocates (internal) memory
+/// for the IDABBDPRE preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5899,6 +9307,11 @@ external int IDABBDPrecInit(
   IDABBDCommFn Gcomm,
 );
 
+/// The function `IDABBDPrecInitB()` initializes and allocates memory for the
+/// IDABBDPRE preconditioner for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDABBDPrecInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5978,6 +9391,10 @@ external int IDABBDPrecInitB(
   GcommB,
 );
 
+/// The function `IDABBDPrecReInit` reinitializes the IDABBDPRE preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5993,6 +9410,11 @@ external int IDABBDPrecReInit(
   double dq_rel_yy,
 );
 
+/// The function `IDABBDPrecReInitB()` reinitializes the IDABBDPRE
+/// preconditioner for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDABBDPrecReInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6010,9 +9432,19 @@ external int IDABBDPrecReInitB(
   double dq_rel_yyB,
 );
 
+/// The function `IDACalcIC` corrects the initial values `y0` and `yp0` at time
+/// `t0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDACalcIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDACalcIC(ffi.Pointer<ffi.Void> ida_mem, int icopt, double tout1);
 
+/// The function `IDACalcICB()` corrects the initial values `yB0` and `ypB0` at
+/// time `tB0` for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDACalcICB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6030,6 +9462,11 @@ external int IDACalcICB(
   N_Vector yp0,
 );
 
+/// The function `IDACalcICBS()` corrects the initial values `yB0` and `ypB0` at
+/// time `tB0` for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDACalcICBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6051,9 +9488,18 @@ external int IDACalcICBS(
   ffi.Pointer<N_Vector> ypS0_1d,
 );
 
+/// Disables the stop time set with `IDASetStopTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAClearStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAClearStopTime(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function computes the current `y(t)` vector based on the given
+/// correction vector from the nonlinear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeY).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int IDAComputeY(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -6061,6 +9507,11 @@ external int IDAComputeY(
   N_Vector y,
 );
 
+/// The function computes the sensitivities based on the given correction vector
+/// from the nonlinear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeYSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6074,6 +9525,10 @@ external int IDAComputeYSens(
   ffi.Pointer<N_Vector> yyS_1d,
 );
 
+/// The function computes `\dot{y}(t)`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeYp).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int IDAComputeYp(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -6081,6 +9536,11 @@ external int IDAComputeYp(
   N_Vector yp,
 );
 
+/// The function computes the sensitivity derivatives based on the given
+/// correction vector from the nonlinear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeYpSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6094,24 +9554,49 @@ external int IDAComputeYpSens(
   ffi.Pointer<N_Vector> ypS_1d,
 );
 
+/// The function `IDACreate` instantiates an IDA solver object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDACreate).
 @ffi.Native<ffi.Pointer<ffi.Void> Function(SUNContext)>()
 external ffi.Pointer<ffi.Void> IDACreate(SUNContext sunctx);
 
+/// The function `IDACreateB()` instantiates an IDAS solver object for the
+/// backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDACreateB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDACreateB(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Int> which,
 );
 
+/// The function `IDAFree` frees the pointer allocated by a previous call to
+/// `IDACreate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void IDAFree(ffi.Pointer<ffi.Pointer<ffi.Void>> ida_mem);
 
+/// The function `IDAGetActualInitStep` returns the value of the integration
+/// step size used on the first step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetActualInitStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetActualInitStep(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> hinused,
 );
 
+/// The function `IDAGetAdjCheckPointsInfo()` loads an array of `ncheck + 1`
+/// records of type `IDAadjCheckPointRec`. The user must allocate space for the
+/// array `ckpnt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetAdjCheckPointsInfo).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<IDAadjCheckPointRec>)
 >()
@@ -6162,12 +9647,22 @@ external int IDAGetAdjDataPointPolynomial(
   N_Vector y,
 );
 
+/// The function `IDAGetAdjIDABmem()` returns a pointer to the IDAS memory block
+/// for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetAdjIDABmem).
 @ffi.Native<ffi.Pointer<ffi.Void> Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external ffi.Pointer<ffi.Void> IDAGetAdjIDABmem(
   ffi.Pointer<ffi.Void> ida_mem,
   int which,
 );
 
+/// The function `IDAGetAdjY()` returns the interpolated value of the forward
+/// solution `y` and its derivative during a backward integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetAdjY).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector, N_Vector)
 >()
@@ -6178,6 +9673,11 @@ external int IDAGetAdjY(
   N_Vector yp,
 );
 
+/// The function `IDAGetB()` provides the solution `yB` of the backward DAE
+/// problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6195,6 +9695,11 @@ external int IDAGetB(
   N_Vector yp,
 );
 
+/// The function `IDAGetConsistentIC` returns the corrected initial conditions
+/// calculated by `IDACalcIC()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetConsistentIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int IDAGetConsistentIC(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -6202,6 +9707,11 @@ external int IDAGetConsistentIC(
   N_Vector yp0_mod,
 );
 
+/// The function `IDAGetConsistentICB()` returns the corrected initial
+/// conditions for backward problem calculated by `IDACalcICB()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetConsistentICB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector, N_Vector)
 >()
@@ -6212,36 +9722,65 @@ external int IDAGetConsistentICB(
   N_Vector ypB0,
 );
 
+/// The function `IDAGetCurrentCj` returns the scalar `c_j` which is
+/// proportional to the inverse of the step size (`\alpha` in (11.7)).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentCj).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetCurrentCj(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> cj,
 );
 
+/// The function `IDAGetCurrentOrder` returns the integration method order to be
+/// used on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetCurrentOrder).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDAGetCurrentOrder(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Int> kcur,
 );
 
+/// The function `IDAGetCurrentStep` returns the integration step size to be
+/// attempted on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetCurrentStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetCurrentStep(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> hcur,
 );
 
+/// The function `IDAGetCurrentTime` returns the current internal time reached
+/// by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetCurrentTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetCurrentTime(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// The function `IDAGetCurrentY` returns the current y vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentY).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetCurrentY(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<N_Vector> ycur,
 );
 
+/// The function `IDAGetCurrentYSens()` returns the current sensitivity vector
+/// array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentYSens).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<N_Vector>>)
 >()
@@ -6250,12 +9789,21 @@ external int IDAGetCurrentYSens(
   ffi.Pointer<ffi.Pointer<N_Vector>> yS_1d_out,
 );
 
+/// The function `IDAGetCurrentYp` returns the current `\dot{y}` vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentYp).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetCurrentYp(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<N_Vector> ypcur,
 );
 
+/// The function `IDAGetCurrentYpSens()` returns the derivative the current
+/// sensitivity vector array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentYpSens).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<N_Vector>>)
 >()
@@ -6264,6 +9812,16 @@ external int IDAGetCurrentYpSens(
   ffi.Pointer<ffi.Pointer<N_Vector>> ypS_1d_out,
 );
 
+/// The function `IDAGetDky` computes the interpolated values of the `k^{th}`
+/// derivative of `y` for any value of `t` in the last internal step taken by
+/// IDA. The value of `k` must be non-negative and smaller than the last
+/// internal order used. A value of `0` for `k` means that the `y` is
+/// interpolated. The value of `t` must satisfy `t_n - h_u \le t \le t_n`, where
+/// `t_n` denotes the current internal time reached, and `h_u` is the last
+/// internal step size used successfully.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetDky).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -6274,12 +9832,27 @@ external int IDAGetDky(
   N_Vector dky,
 );
 
+/// The function `IDAGetErrWeights` returns the solution error weights at the
+/// current time. These are the `W_i` given by (5.4) (or by the user’s
+/// `IDAEwtFn`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAGetErrWeights(ffi.Pointer<ffi.Void> ida_mem, N_Vector eweight);
 
+/// The function `IDAGetEstLocalErrors` returns the estimated local errors.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetEstLocalErrors).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAGetEstLocalErrors(ffi.Pointer<ffi.Void> ida_mem, N_Vector ele);
 
+/// The function `IDAGetIntegratorStats` returns the IDA integrator stats in one
+/// function call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetIntegratorStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6309,48 +9882,95 @@ external int IDAGetIntegratorStats(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Returns the internally stored copy of the Jacobian matrix of the DAE
+/// residual function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJac).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int IDAGetJac(ffi.Pointer<ffi.Void> ida_mem, ffi.Pointer<SUNMatrix> J);
 
+/// Returns the `c_j` value used to compute the internally stored copy of the
+/// Jacobian matrix of the DAE residual function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJacCj).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetJacCj(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> cj_J,
 );
 
+/// Returns the value of the internal step counter at which the internally
+/// stored copy of the Jacobian matrix of the DAE residual function was
+/// evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJacNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetJacNumSteps(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nst_J,
 );
 
+/// Returns the time at which the internally stored copy of the Jacobian matrix
+/// of the DAE residual function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJacTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetJacTime(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> t_J,
 );
 
+/// The function `IDAGetLastLinFlag` returns the last return value from an IDALS
+/// routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLastLinFlag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetLastLinFlag(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// The function `IDAGetLastOrder` returns the integration method order used
+/// during the last internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLastOrder).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDAGetLastOrder(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Int> klast,
 );
 
+/// The function `IDAGetLastStep` returns the integration step size taken on the
+/// last internal step (if from `IDASolve()`), or the last value of the
+/// artificial step size `h` (if from `IDACalcIC()`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLastStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetLastStep(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> hlast,
 );
 
+/// The function `IDAGetLinReturnFlagName` returns the name of the IDALS
+/// constant corresponding to `lsflag`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLinReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> IDAGetLinReturnFlagName(int flag);
 
+/// The function `IDAGetLinWorkSpace` returns the sizes of the real and integer
+/// workspaces used by the IDALS linear solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -6365,6 +9985,11 @@ external int IDAGetLinWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The function `IDAGetNonlinSolvStats` returns the IDA nonlinear solver
+/// statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNonlinSolvStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6378,6 +10003,11 @@ external int IDAGetNonlinSolvStats(
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// The function `IDAGetNonlinearSystemData` returns all internal data required
+/// to construct the current nonlinear system (11.7).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetNonlinearSystemData).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6403,6 +10033,11 @@ external int IDAGetNonlinearSystemData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// The function `IDAGetNonlinearSystemDataSens()` returns all internal
+/// sensitivity data required to construct the current nonlinear system (11.8).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetNonlinearSystemDataSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6426,132 +10061,242 @@ external int IDAGetNonlinearSystemDataSens(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// The function `IDAGetNumBacktrackOps` returns the number of backtrack
+/// operations done in the linesearch algorithm in `IDACalcIC()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumBacktrackOps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumBacktrackOps(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nbacktr,
 );
 
+/// Returns the number of steps where the corrector was modified to satisfy an
+/// inequality constraint without failing the step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumConstraintCorrections).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumConstraintCorrections(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> num_corrections_out,
 );
 
+/// Returns the number of failed steps due to an inequality constraint failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumConstraintFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumConstraintFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> num_fails_out,
 );
 
+/// The function `IDAGetNumErrTestFails` returns the cumulative number of local
+/// error test failures that have occurred (total so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> netfails,
 );
 
+/// The function `IDAGetNumGEvals` returns the cumulative number of calls to the
+/// user root function `g`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumGEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumGEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> ngevals,
 );
 
+/// The function `IDAGetNumJTSetupEvals` returns the cumulative number of calls
+/// made to the Jacobian-vector product setup function `jtsetup`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumJTSetupEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> njtsetups,
 );
 
+/// The function `IDAGetNumJacEvals` returns the cumulative number of calls to
+/// the IDALS Jacobian approximation function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumJacEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumJacEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> njevals,
 );
 
+/// The function `IDAGetNumJtimesEvals` returns the cumulative number of calls
+/// made to the Jacobian-vector product function, `jtimes`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumJtimesEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> njvevals,
 );
 
+/// The function `IDAGetNumLinConvFails` returns the cumulative number of linear
+/// convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinConvFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nlcfails,
 );
 
+/// The function `IDAGetNumLinIters` returns the cumulative number of linear
+/// iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinIters(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nliters,
 );
 
+/// The function `IDAGetNumLinResEvals` returns the cumulative number of calls
+/// to the user residual function due to the finite difference Jacobian
+/// approximation or finite difference Jacobian-vector product approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinResEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinResEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nrevalsLS,
 );
 
+/// The function `IDAGetNumLinSolvSetups` returns the cumulative number of calls
+/// made to the linear solver’s setup function (total so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinSolvSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nlinsetups,
 );
 
+/// The function `IDAGetNumNonlinSolvConvFails` returns the cumulative number of
+/// nonlinear convergence failures that have occurred.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumNonlinSolvConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// The function `IDAGetNumNonlinSolvIters` returns the cumulative number of
+/// nonlinear iterations performed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumNonlinSolvIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nniters,
 );
 
+/// The function `IDAGetNumPrecEvals` returns the cumulative number of
+/// preconditioner evaluations, i.e., the number of calls made to `psetup`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumPrecEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumPrecEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> npevals,
 );
 
+/// The function `IDAGetNumPrecSolves` returns the cumulative number of calls
+/// made to the preconditioner solve function, `psolve`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumPrecSolves).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumPrecSolves(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> npsolves,
 );
 
+/// The function `IDAGetNumResEvals` returns the number of calls to the user’s
+/// residual evaluation function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumResEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumResEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nrevals,
 );
 
+/// The function `IDAGetNumResEvalsSens()` returns the number of calls to the
+/// user’s residual function due to the internal finite difference approximation
+/// of the sensitivity residuals.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetNumResEvalsSens).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumResEvalsSens(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nresevalsS,
 );
 
+/// Returns the number of failed steps due to a sensitivity nonlinear solver
+/// failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetNumStepSensSolveFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumStepSensSolveFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nSncfails,
 );
 
+/// Returns the number of failed steps due to a nonlinear solver failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumStepSolveFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nncfails,
 );
 
+/// The function `IDAGetNumSteps` returns the cumulative number of internal
+/// steps taken by the solver (total so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumSteps(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nsteps,
 );
 
+/// The function `IDAGetQuad()` returns the quadrature solution vector after a
+/// successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuad).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>, N_Vector)
 >()
@@ -6561,6 +10306,11 @@ external int IDAGetQuad(
   N_Vector yQout,
 );
 
+/// The function `IDAGetQuadB()` returns the quadrature solution vector after a
+/// successful return from `IDASolveB()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetQuadB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6576,6 +10326,11 @@ external int IDAGetQuadB(
   N_Vector qB,
 );
 
+/// The function `IDAGetQuadDky()` returns derivatives of the quadrature
+/// solution vector after a successful return from `IDA`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadDky).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -6586,24 +10341,44 @@ external int IDAGetQuadDky(
   N_Vector dky,
 );
 
+/// The function `IDAGetQuadErrWeights()` returns the quadrature error weights
+/// at the current time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAGetQuadErrWeights(
   ffi.Pointer<ffi.Void> ida_mem,
   N_Vector eQweight,
 );
 
+/// The function `IDAGetQuadNumErrTestFails()` returns the number of local error
+/// test failures due to quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nQetfails,
 );
 
+/// The function `IDAGetQuadNumRhsEvals()` returns the number of calls made to
+/// the user’s quadrature right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadNumRhsEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nrhsQevals,
 );
 
+/// The function `IDAGetQuadSens()` returns the quadrature sensitivity solution
+/// vectors after a successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6617,6 +10392,11 @@ external int IDAGetQuadSens(
   ffi.Pointer<N_Vector> yyQSout_1d,
 );
 
+/// The function `IDAGetQuadSens1` returns the `is`-th sensitivity of
+/// quadratures after a successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSens1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6632,6 +10412,11 @@ external int IDAGetQuadSens1(
   N_Vector yyQSret,
 );
 
+/// The function `IDAGetQuadSensDky()` returns derivatives of the quadrature
+/// sensitivities solution vectors after a successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensDky).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6647,6 +10432,12 @@ external int IDAGetQuadSensDky(
   ffi.Pointer<N_Vector> dkyQS_1d,
 );
 
+/// The function `IDAGetQuadSensDky1` returns the `k`-th derivative of the
+/// `is`-th sensitivity solution vector after a successful return from
+/// `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensDky1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6664,24 +10455,44 @@ external int IDAGetQuadSensDky1(
   N_Vector dkyQS,
 );
 
+/// The function `IDAGetQuadSensErrWeights()` returns the quadrature error
+/// weights at the current time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetQuadSensErrWeights(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<N_Vector> eQSweight_1d,
 );
 
+/// The function `IDAGetQuadSensNumErrTestFails()` returns the number of local
+/// error test failures due to quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadSensNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nQSetfails,
 );
 
+/// The function `IDAGetQuadSensNumRhsEvals()` returns the number of calls made
+/// to the user’s quadrature right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensNumRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadSensNumRhsEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nrhsQSevals,
 );
 
+/// The function `IDAGetQuadSensStats()` returns the IDAS integrator statistics
+/// as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6695,6 +10506,11 @@ external int IDAGetQuadSensStats(
   ffi.Pointer<ffi.Long> nQSetfails,
 );
 
+/// The function `IDAGetQuadStats()` returns the IDAS integrator statistics as a
+/// group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6708,15 +10524,30 @@ external int IDAGetQuadStats(
   ffi.Pointer<ffi.Long> nQetfails,
 );
 
+/// The function `IDAGetReturnFlagName` returns the name of the IDA constant
+/// corresponding to `flag`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> IDAGetReturnFlagName(int flag);
 
+/// The function `IDAGetRootInfo` returns an array showing which functions were
+/// found to have a root.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetRootInfo).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDAGetRootInfo(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Int> rootsfound_1d,
 );
 
+/// The function `IDAGetSens()` returns the sensitivity solution vectors after a
+/// successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSens).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6730,6 +10561,11 @@ external int IDAGetSens(
   ffi.Pointer<N_Vector> yySout_1d,
 );
 
+/// The function `IDAGetSens1` returns the `is`-th sensitivity solution vector
+/// after a successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSens1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6745,6 +10581,11 @@ external int IDAGetSens1(
   N_Vector yySret,
 );
 
+/// The function `IDAGetSensConsistentIC()` returns the corrected initial
+/// conditions calculated by `IDACalcIC()` for sensitivities variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensConsistentIC).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6758,6 +10599,11 @@ external int IDAGetSensConsistentIC(
   ffi.Pointer<N_Vector> ypS0_1d,
 );
 
+/// The function `IDAGetSensDky()` returns derivatives of the sensitivity
+/// solution vectors after a successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensDky).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6773,6 +10619,11 @@ external int IDAGetSensDky(
   ffi.Pointer<N_Vector> dkyS_1d,
 );
 
+/// The function `IDAGetSensDky1` returns the `k`-th derivative of the `is`-th
+/// sensitivity solution vector after a successful return from `IDASolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensDky1).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6790,12 +10641,23 @@ external int IDAGetSensDky1(
   N_Vector dkyS,
 );
 
+/// The function `IDAGetSensErrWeights()` returns the sensitivity error weight
+/// vectors at the current time. These are the reciprocals of the `W_i` of (6.5)
+/// for the sensitivity variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensErrWeights).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetSensErrWeights(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<N_Vector> eSweight_1d,
 );
 
+/// The function `IDAGetSensNonlinSolvStats()` returns the sensitivity-related
+/// nonlinear solver statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNonlinSolvStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6809,36 +10671,67 @@ external int IDAGetSensNonlinSolvStats(
   ffi.Pointer<ffi.Long> nSnfails,
 );
 
+/// The function `IDAGetSensNumErrTestFails()` returns the number of local error
+/// test failures for the sensitivity variables that have occurred.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nSetfails,
 );
 
+/// The function `IDAGetSensNumLinSolvSetups()` returns the number of calls to
+/// the linear solver setup function due to forward sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumLinSolvSetups).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumLinSolvSetups(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nlinsetupsS,
 );
 
+/// The function `IDAGetSensNumNonlinSolvConvFails()` returns the number of
+/// nonlinear convergence failures that have occurred for sensitivity
+/// calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumNonlinSolvConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nSnfails,
 );
 
+/// The function `IDAGetSensNumNonlinSolvIters()` returns the number of
+/// nonlinear iterations performed for sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumNonlinSolvIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nSniters,
 );
 
+/// The function `IDAGetSensNumResEvals()` returns the number of calls to the
+/// sensitivity residual function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumResEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumResEvals(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Long> nresSevals,
 );
 
+/// The function `IDAGetSensStats()` returns all of the above
+/// sensitivity-related solver statistics as a group.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensStats).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6856,12 +10749,23 @@ external int IDAGetSensStats(
   ffi.Pointer<ffi.Long> nlinsetupsS,
 );
 
+/// The function `IDAGetTolScaleFactor` returns a suggested factor by which the
+/// user’s tolerances should be scaled when too much accuracy has been requested
+/// for some internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetTolScaleFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetTolScaleFactor(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<sunrealtype> tolsfact,
 );
 
+/// The function `IDAGetUserData` returns the user data pointer provided to
+/// `IDASetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetUserData).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -6883,6 +10787,11 @@ external int IDAGetUserDataB(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// The function `IDAGetWorkSpace` returns the IDA real and integer workspace
+/// sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -6897,6 +10806,11 @@ external int IDAGetWorkSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The function `IDAInit` provides required problem and solution
+/// specifications, allocates internal memory, and initializes IDA.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6914,6 +10828,11 @@ external int IDAInit(
   N_Vector yp0,
 );
 
+/// The function `IDAInitB()` provides problem specification, allocates internal
+/// memory, and initializes the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6958,6 +10877,11 @@ external int IDAInitB(
   N_Vector ypB0,
 );
 
+/// The function `IDAInitBS()` provides problem specification, allocates
+/// internal memory, and initializes the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAInitBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7006,9 +10930,19 @@ external int IDAInitBS(
   N_Vector ypB0,
 );
 
+/// The function `IDAQuadFree()` frees the memory allocated for quadrature
+/// integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDAQuadFree(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDAQuadInit()` provides required problem specifications,
+/// allocates internal memory, and initializes quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAQuadRhsFn, N_Vector)>()
 external int IDAQuadInit(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7016,6 +10950,11 @@ external int IDAQuadInit(
   N_Vector yQ0,
 );
 
+/// The function `IDAQuadInitB()` provides required problem specifications,
+/// allocates internal memory, and initializes backward quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAQuadInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7056,6 +10995,12 @@ external int IDAQuadInitB(
   N_Vector yQB0,
 );
 
+/// The function `IDAQuadInitBS()` provides required problem specifications,
+/// allocates internal memory, and initializes backward quadrature integration
+/// with sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAQuadInitBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7100,9 +11045,19 @@ external int IDAQuadInitBS(
   N_Vector yQB0,
 );
 
+/// The function `IDAQuadReInit()` provides required problem specifications and
+/// reinitializes the quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadReInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAQuadReInit(ffi.Pointer<ffi.Void> ida_mem, N_Vector yQ0);
 
+/// The function `IDAQuadReInitB()` re-initializes the backward quadrature
+/// integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAQuadReInitB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int IDAQuadReInitB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7110,6 +11065,11 @@ external int IDAQuadReInitB(
   N_Vector yQB0,
 );
 
+/// The function `IDAQuadSStolerances()` specifies scalar relative and absolute
+/// tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadSStolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int IDAQuadSStolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7127,6 +11087,11 @@ external int IDAQuadSStolerancesB(
   double abstolQB,
 );
 
+/// The function `IDAQuadSVtolerances()` specifies scalar relative and vector
+/// absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadSVtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int IDAQuadSVtolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7144,12 +11109,28 @@ external int IDAQuadSVtolerancesB(
   N_Vector abstolQB,
 );
 
+/// The function `IDAQuadSensEEtolerances()` specifies that the tolerances for
+/// the sensitivity-dependent quadratures should be estimated from those
+/// provided for the pure quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensEEtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAQuadSensEEtolerances(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDAQuadSensFree()` frees the memory allocated for sensitivity
+/// quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDAQuadSensFree(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDAQuadSensInit()` provides required problem specifications,
+/// allocates internal memory, and initializes quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7163,12 +11144,22 @@ external int IDAQuadSensInit(
   ffi.Pointer<N_Vector> yQS0_1d,
 );
 
+/// The function `IDAQuadSensReInit()` provides required problem specifications
+/// and reinitializes the sensitivity-dependent quadrature integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensReInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAQuadSensReInit(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<N_Vector> yQS0_1d,
 );
 
+/// The function `IDAQuadSensSStolerances()` specifies scalar relative and
+/// absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensSStolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -7178,6 +11169,11 @@ external int IDAQuadSensSStolerances(
   ffi.Pointer<sunrealtype> abstolQS_1d,
 );
 
+/// The function `IDAQuadSensSVtolerances()` specifies scalar relative and
+/// vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensSVtolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -7187,6 +11183,11 @@ external int IDAQuadSensSVtolerances(
   ffi.Pointer<N_Vector> abstolQS_1d,
 );
 
+/// The function `IDAReInit` provides required problem specifications and
+/// reinitializes IDA.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAReInit).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector, N_Vector)
 >()
@@ -7197,6 +11198,10 @@ external int IDAReInit(
   N_Vector yp0,
 );
 
+/// The function `IDAReInitB()` reinitializes an IDAS backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAReInitB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7214,9 +11219,19 @@ external int IDAReInitB(
   N_Vector ypB0,
 );
 
+/// The function `IDARootInit` specifies that the roots of a set of functions
+/// `g_i(t,y)` are to be found while the IVP is being solved.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDARootInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, IDARootFn)>()
 external int IDARootInit(ffi.Pointer<ffi.Void> ida_mem, int nrtfn, IDARootFn g);
 
+/// The function `IDASStolerances` specifies scalar relative and absolute
+/// tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASStolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int IDASStolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7224,6 +11239,11 @@ external int IDASStolerances(
   double abstol,
 );
 
+/// The function `IDASStolerancesB()` specifies scalar relative and absolute
+/// tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASStolerancesB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, sunrealtype)
 >()
@@ -7234,6 +11254,11 @@ external int IDASStolerancesB(
   double absTolB,
 );
 
+/// The function `IDASVtolerances` specifies scalar relative tolerance and
+/// vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASVtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int IDASVtolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7241,6 +11266,11 @@ external int IDASVtolerances(
   N_Vector abstol,
 );
 
+/// The function `IDASVtolerancesB()` specifies scalar relative tolerance and
+/// vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASVtolerancesB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -7251,12 +11281,28 @@ external int IDASVtolerancesB(
   N_Vector absTolB,
 );
 
+/// When `IDASensEEtolerances()` is called, IDAS will estimate tolerances for
+/// sensitivity variables based on the tolerances supplied for states variables
+/// and the scaling factors `\bar p`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensEEtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDASensEEtolerances(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDASensFree()` frees the memory allocated for forward
+/// sensitivity computations by a previous call to `IDASensInit()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDASensFree(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The routine `IDASensInit()` activates forward sensitivity computations and
+/// allocates internal memory related to sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7276,6 +11322,11 @@ external int IDASensInit(
   ffi.Pointer<N_Vector> ypS0_1d,
 );
 
+/// The routine `IDASensReInit()` reinitializes forward sensitivity
+/// computations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7291,6 +11342,11 @@ external int IDASensReInit(
   ffi.Pointer<N_Vector> ypS0_1d,
 );
 
+/// The function `IDASensSStolerances()` specifies scalar relative and absolute
+/// tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensSStolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -7300,6 +11356,11 @@ external int IDASensSStolerances(
   ffi.Pointer<sunrealtype> abstolS_1d,
 );
 
+/// The function `IDASensSVtolerances()` specifies scalar relative tolerance and
+/// vector absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensSVtolerances).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -7309,9 +11370,19 @@ external int IDASensSVtolerances(
   ffi.Pointer<N_Vector> abstolS_1d,
 );
 
+/// The function `IDASensToggleOff()` deactivates forward sensitivity
+/// calculations. It does not deallocate sensitivity-related memory.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensToggleOff).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDASensToggleOff(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDASetConstraints` specifies a vector defining inequality
+/// constraints for each component of the solution vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetConstraints).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDASetConstraints(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7325,12 +11396,34 @@ external int IDASetConstraintsB(
   N_Vector constraintsB,
 );
 
+/// The function `IDASetDeltaCjLSetup` specifies the parameter that determines
+/// the bounds on a change in `c_j` that require a linear solver setup call. If
+/// `cj_current / cj_previous < (1 - dcj) / (1 + dcj)` or `cj_current /
+/// cj_previous > (1 + dcj) / (1 - dcj)`, the linear solver setup function is
+/// called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetDeltaCjLSetup).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetDeltaCjLSetup(ffi.Pointer<ffi.Void> ida_max, double dcj);
 
+/// The function `IDASetEpsLin` specifies the factor `\epsilon_L` by which the
+/// Krylov linear solver’s convergence test constant is reduced from the
+/// nonlinear iteration test constant.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEpsLin).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEpsLin(ffi.Pointer<ffi.Void> ida_mem, double eplifac);
 
+/// The function `IDASetEpsLinB()` specifies the factor `\epsilon_L` by which
+/// the Krylov linear solver’s convergence test constant is reduced from the
+/// nonlinear iteration test constant. (See §6.2.2). This routine can be used in
+/// both the cases where the backward problem does and does not depend on the
+/// forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetEpsLinB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetEpsLinB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7338,9 +11431,21 @@ external int IDASetEpsLinB(
   double eplifacB,
 );
 
+/// The function `IDASetEtaConvFail` specifies the step size reduction factor
+/// `\eta_{\mathrm{cf}}` after a nonlinear solver convergence failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaConvFail).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaConvFail(ffi.Pointer<ffi.Void> ida_mem, double eta_cf);
 
+/// The function `IDASetEtaFixedStepBounds` specifies the bounds
+/// `\eta_{\mathrm{min\_fx}}` and `\eta_{\mathrm{max\_fx}}`. If step size change
+/// factor `\eta` satisfies `\eta_{\mathrm{min\_fx}} < \eta <
+/// \eta_{\mathrm{max\_fx}}` the current step size is retained.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaFixedStepBounds).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int IDASetEtaFixedStepBounds(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7348,33 +11453,72 @@ external int IDASetEtaFixedStepBounds(
   double eta_max_fx,
 );
 
+/// The function `IDASetEtaLow` specifies the maximum step size reduction factor
+/// `\eta_{\mathrm{low}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaLow).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaLow(ffi.Pointer<ffi.Void> ida_mem, double eta_low);
 
+/// The function `IDASetEtaMax` specifies the maximum step size growth factor
+/// `\eta_{\mathrm{max}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaMax).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaMax(ffi.Pointer<ffi.Void> ida_mem, double eta_max);
 
+/// The function `IDASetEtaMin` specifies the minimum step size reduction factor
+/// `\eta_{\mathrm{min}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaMin).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaMin(ffi.Pointer<ffi.Void> ida_mem, double eta_min);
 
+/// The function `IDASetEtaMinErrFail` specifies the minimum step size reduction
+/// factor `\eta_{\mathrm{min\_ef}}` after an error test failure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaMinErrFail).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaMinErrFail(
   ffi.Pointer<ffi.Void> ida_mem,
   double eta_min_ef,
 );
 
+/// The function `IDASetId` specifies algebraic/differential components in the
+/// `y` vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetId).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDASetId(ffi.Pointer<ffi.Void> ida_mem, N_Vector id);
 
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int IDASetIdB(ffi.Pointer<ffi.Void> ida_mem, int which, N_Vector idB);
 
+/// The function `IDASetIncrementFactor` specifies the increment factor to be
+/// used in the difference-quotient approximation to the product `Jv`.
+/// Specifically, `Jv` is approximated via the formula
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetIncrementFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetIncrementFactor(
   ffi.Pointer<ffi.Void> ida_mem,
   double dqincfac,
 );
 
+/// The function `IDASetIncrementFactorB()` specifies the factor in the
+/// increments used in the difference quotient approximations to matrix-vector
+/// products for the backward problem. This routine can be used in both the
+/// cases where the backward problem does and does not depend on the forward
+/// sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetIncrementFactorB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetIncrementFactorB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7382,6 +11526,10 @@ external int IDASetIncrementFactorB(
   double dqincfacB,
 );
 
+/// The function `IDASetInitStep` specifies the initial step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetInitStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetInitStep(ffi.Pointer<ffi.Void> ida_mem, double hin);
 
@@ -7392,9 +11540,19 @@ external int IDASetInitStepB(
   double hinB,
 );
 
+/// The function `IDASetJacFn` specifies the Jacobian approximation function to
+/// be used for a matrix-based solver within the IDALS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetJacFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDALsJacFn)>()
 external int IDASetJacFn(ffi.Pointer<ffi.Void> ida_mem, IDALsJacFn jac);
 
+/// The function `IDASetJacFnB()` specifies the Jacobian approximation function
+/// to be used for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacFnB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7443,6 +11601,12 @@ external int IDASetJacFnB(
   jacB,
 );
 
+/// The function `IDASetJacFnBS()` specifies the Jacobian approximation function
+/// to be used for the backward problem in the case where the backward problem
+/// depends on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacFnBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7495,6 +11659,11 @@ external int IDASetJacFnBS(
   jacBS,
 );
 
+/// The function `IDASetJacTimes` specifies the Jacobian-vector product setup
+/// and product functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetJacTimes).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7508,6 +11677,11 @@ external int IDASetJacTimes(
   IDALsJacTimesVecFn jtimes,
 );
 
+/// The function `IDASetJacTimesB()` specifies the Jacobian-vector setup and
+/// product functions to be used.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacTimesB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7585,6 +11759,12 @@ external int IDASetJacTimesB(
   jtimesB,
 );
 
+/// The function `IDASetJacTimesBS()` specifies the Jacobian-vector product
+/// setup and evaluation functions to be used, in the case where the backward
+/// problem depends on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacTimesBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7670,12 +11850,24 @@ external int IDASetJacTimesBS(
   jtimesBS,
 );
 
+/// The function `IDASetJacTimesResFn` specifies an alternative DAE residual
+/// function for use in the internal Jacobian-vector product difference quotient
+/// approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetJacTimesResFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAResFn)>()
 external int IDASetJacTimesResFn(
   ffi.Pointer<ffi.Void> ida_mem,
   IDAResFn jtimesResFn,
 );
 
+/// The function `IDASetJacTimesResFnB()` specifies an alternative DAE residual
+/// function for use in the internal Jacobian-vector product difference quotient
+/// approximation for the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacTimesResFnB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, IDAResFn)>()
 external int IDASetJacTimesResFnB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7683,9 +11875,26 @@ external int IDASetJacTimesResFnB(
   IDAResFn jtimesResFn,
 );
 
+/// The function `IDASetLSNormFactor` specifies the factor to use when
+/// converting from the integrator tolerance (WRMS norm) to the linear solver
+/// tolerance (L2 norm) for Newton linear system solves e.g., `tol_L2 = fac *
+/// tol_WRMS`. See §10.5.2 for how this tolerance is used in the linear solver
+/// convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLSNormFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetLSNormFactor(ffi.Pointer<ffi.Void> ida_mem, double nrmfac);
 
+/// The function `IDASetLSNormFactorB()` specifies the factor to use when
+/// converting from the integrator tolerance (WRMS norm) to the linear solver
+/// tolerance (L2 norm) for Newton linear system solves e.g., `tol_L2 = fac *
+/// tol_WRMS`. See §10.6.2 for how this tolerance is used in the linear solver
+/// convergence test. This routine can be used in both the cases where the
+/// backward problem does and does not depend on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetLSNormFactorB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetLSNormFactorB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7693,15 +11902,32 @@ external int IDASetLSNormFactorB(
   double nrmfacB,
 );
 
+/// The function `IDASetLineSearchOffIC` specifies whether to turn on or off the
+/// linesearch algorithm.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLineSearchOffIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetLineSearchOffIC(ffi.Pointer<ffi.Void> ida_mem, int lsoff);
 
+/// The function `IDASetLinearSolutionScaling` enables or disables scaling the
+/// linear system solution to account for a change in `\alpha` in the linear
+/// system. For more details see §10.5.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLinearSolutionScaling).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> ida_mem,
   int onoff,
 );
 
+/// The function `IDASetLinearSolutionScalingB()` enables or disables scaling
+/// the linear system solution to account for a change in `\alpha` in the linear
+/// system in the backward problem. For more details see §10.6.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetLinearSolutionScalingB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int IDASetLinearSolutionScalingB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -7709,6 +11935,12 @@ external int IDASetLinearSolutionScalingB(
   int onoffB,
 );
 
+/// The function `IDASetLinearSolver` attaches a `SUNLinearSolver` object `LS`
+/// and corresponding template Jacobian `SUNMatrix` object `J` (if applicable)
+/// to IDA, initializing the IDALS linear solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLinearSolver).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -7718,6 +11950,13 @@ external int IDASetLinearSolver(
   SUNMatrix A,
 );
 
+/// The function `IDASetLinearSolverB()` attaches a generic `SUNLinearSolver`
+/// object `LS` and corresponding template Jacobian `SUNMatrix` object `A` (if
+/// applicable) to IDAS, initializing the IDALS linear solver interface for
+/// solution of the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetLinearSolverB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNLinearSolver, SUNMatrix)
 >()
@@ -7728,30 +11967,73 @@ external int IDASetLinearSolverB(
   SUNMatrix A,
 );
 
+/// The function `IDASetMaxBacksIC` specifies the maximum number of linesearch
+/// backtracks allowed in any Newton iteration, when solving the initial
+/// conditions calculation problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxBacksIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxBacksIC(ffi.Pointer<ffi.Void> ida_mem, int maxbacks);
 
+/// The function `IDASetMaxConvFails` specifies the maximum number of nonlinear
+/// solver convergence failures in one step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxConvFails(ffi.Pointer<ffi.Void> ida_mem, int maxncf);
 
+/// The function `IDASetMaxErrTestFails` specifies the maximum number of error
+/// test failures in attempting one step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxErrTestFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxErrTestFails(ffi.Pointer<ffi.Void> ida_mem, int maxnef);
 
+/// The function `IDASetMaxNonlinIters` specifies the maximum number of
+/// nonlinear solver iterations in one solve attempt.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNonlinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNonlinIters(ffi.Pointer<ffi.Void> ida_mem, int maxcor);
 
+/// Sets the maximum number of inequality constraint failures allowed in a step
+/// attempt (default 10).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumConstraintFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumConstraintFails(
   ffi.Pointer<ffi.Void> ida_mem,
   int max_fails,
 );
 
+/// The function `IDASetMaxNumItersIC` specifies the maximum number of Newton
+/// iterations allowed in any one attempt to solve the initial conditions
+/// calculation problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumItersIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumItersIC(ffi.Pointer<ffi.Void> ida_mem, int maxnit);
 
+/// The function `IDASetMaxNumJacsIC` specifies the maximum number of the
+/// approximate Jacobian or preconditioner evaluations allowed when the Newton
+/// iteration appears to be slowly converging.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumJacsIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumJacsIC(ffi.Pointer<ffi.Void> ida_mem, int maxnj);
 
+/// The function `IDASetMaxNumSteps` specifies the maximum number of steps to be
+/// taken by the solver in its attempt to reach the next output time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumSteps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int IDASetMaxNumSteps(ffi.Pointer<ffi.Void> ida_mem, int mxsteps);
 
@@ -7762,9 +12044,21 @@ external int IDASetMaxNumStepsB(
   int mxstepsB,
 );
 
+/// The function `IDASetMaxNumStepsIC` specifies the maximum number of steps
+/// allowed when `icopt = IDA_YA_YDP_INIT` in `IDACalcIC()`, where `h` appears
+/// in the system Jacobian, `J = \dfrac{\partial F}{\partial y} +
+/// \left(\dfrac1h\right)\dfrac{\partial F}{\partial \dot{y}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumStepsIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumStepsIC(ffi.Pointer<ffi.Void> ida_mem, int maxnh);
 
+/// The function `IDASetMaxOrd` specifies the maximum order of the linear
+/// multistep method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxOrd).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxOrd(ffi.Pointer<ffi.Void> ida_mem, int maxord);
 
@@ -7775,6 +12069,11 @@ external int IDASetMaxOrdB(
   int maxordB,
 );
 
+/// The function `IDASetMaxStep` specifies the maximum absolute value of the
+/// step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetMaxStep(ffi.Pointer<ffi.Void> ida_mem, double hmax);
 
@@ -7785,30 +12084,66 @@ external int IDASetMaxStepB(
   double hmaxB,
 );
 
+/// The function `IDASetMinStep` specifies the minimum absolute value of the
+/// step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMinStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetMinStep(ffi.Pointer<ffi.Void> ida_mem, double hmin);
 
+/// The function `IDASetNlsResFn` specifies an alternative residual function for
+/// use in nonlinear system function evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNlsResFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAResFn)>()
 external int IDASetNlsResFn(ffi.Pointer<ffi.Void> IDA_mem, IDAResFn res);
 
+/// The function `IDASetNoInactiveRootWarn` disables issuing a warning if some
+/// root function appears to be identically zero at the beginning of the
+/// integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNoInactiveRootWarn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDASetNoInactiveRootWarn(ffi.Pointer<ffi.Void> ida_mem);
 
+/// The function `IDASetNonlinConvCoef` specifies the safety factor `\epsilon_N`
+/// in the nonlinear convergence test; see (5.7).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNonlinConvCoef).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetNonlinConvCoef(ffi.Pointer<ffi.Void> ida_mem, double epcon);
 
+/// The function `IDASetNonlinConvCoefIC` specifies the positive constant in the
+/// Newton iteration convergence test within the initial condition calculation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNonlinConvCoefIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetNonlinConvCoefIC(
   ffi.Pointer<ffi.Void> ida_mem,
   double epiccon,
 );
 
+/// The function `IDASetNonlinearSolver` attaches a `SUNNonlinearSolver` object
+/// (`NLS`) to IDA.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNonlinearSolver).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int IDASetNonlinearSolver(
   ffi.Pointer<ffi.Void> ida_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// The function `IDASetNonlinearSolverB()` attaches a `SUNNonlinearSolver`
+/// object (`NLS`) to IDAS for the solution of the backward problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetNonlinearSolverB).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNNonlinearSolver)
 >()
@@ -7818,18 +12153,36 @@ external int IDASetNonlinearSolverB(
   SUNNonlinearSolver NLS,
 );
 
+/// The function `IDASetNonlinearSolverSensSim()` attaches a
+/// `SUNNonlinearSolver` object (`NLS`) to IDAS when using the
+/// `IDA_SIMULTANEOUS` approach to correct the state and sensitivity variables
+/// at the same time.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetNonlinearSolverSensSim).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int IDASetNonlinearSolverSensSim(
   ffi.Pointer<ffi.Void> ida_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// The function `IDASetNonlinearSolverSensStg()` attaches a
+/// `SUNNonlinearSolver` object (`NLS`) to IDAS when using the `IDA_STAGGERED`
+/// approach to correct all the sensitivity variables after the correction of
+/// the state variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetNonlinearSolverSensStg).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int IDASetNonlinearSolverSensStg(
   ffi.Pointer<ffi.Void> ida_mem,
   SUNNonlinearSolver NLS,
 );
 
+/// Sets IDA options from an array of strings or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetOptions).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7847,6 +12200,11 @@ external int IDASetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// The function `IDASetPreconditioner` specifies the preconditioner setup and
+/// solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetPreconditioner).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, IDALsPrecSetupFn, IDALsPrecSolveFn)
 >()
@@ -7856,6 +12214,11 @@ external int IDASetPreconditioner(
   IDALsPrecSolveFn psolve,
 );
 
+/// The function `IDASetPreconditionerB()` specifies the preconditioner setup
+/// and solve functions for the backward integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetPreconditionerB).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7931,6 +12294,12 @@ external int IDASetPreconditionerB(
   psolveB,
 );
 
+/// The function `IDASetPreconditionerBS()` specifies the preconditioner setup
+/// and solve functions for the backward integration, in the case where the
+/// backward problem depends on the forward sensitivities.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetPreconditionerBS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8014,6 +12383,14 @@ external int IDASetPreconditionerBS(
   psolveBS,
 );
 
+/// The function `IDASetQuadErrCon()` specifies whether or not the quadrature
+/// variables are to be used in the step size control mechanism within IDAS. If
+/// they are, the user must call either `IDAQuadSStolerances()` or
+/// `IDAQuadSVtolerances()` to specify the integration tolerances for the
+/// quadrature variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDASetQuadErrCon).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetQuadErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconQ);
 
@@ -8024,15 +12401,34 @@ external int IDASetQuadErrConB(
   int errconQB,
 );
 
+/// The function `IDASetQuadSensErrCon()` specifies whether or not the
+/// quadrature variables are to be used in the local error control mechanism. If
+/// they are, the user must specify the error tolerances for the quadrature
+/// variables by calling `IDAQuadSensSStolerances()`,
+/// `IDAQuadSensSVtolerances()`, or `IDAQuadSensEEtolerances()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetQuadSensErrCon).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetQuadSensErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconQS);
 
+/// The function `IDASetRootDirection` specifies the direction of zero-crossings
+/// to be located and returned to the user.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetRootDirection).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDASetRootDirection(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Int> rootdir_1d,
 );
 
+/// The function `IDASetSensDQMethod()` specifies the difference quotient
+/// strategy in the case in which the residual of the sensitivity equations are
+/// to be computed by IDAS.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensDQMethod).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetSensDQMethod(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -8040,15 +12436,30 @@ external int IDASetSensDQMethod(
   double DQrhomax,
 );
 
+/// The function `IDASetSensErrCon()` specifies the error control strategy for
+/// sensitivity variables.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensErrCon).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetSensErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconS);
 
+/// The function `IDASetSensMaxNonlinIters()` specifies the maximum number of
+/// nonlinear solver iterations for sensitivity variables per step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensMaxNonlinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetSensMaxNonlinIters(
   ffi.Pointer<ffi.Void> ida_mem,
   int maxcorS,
 );
 
+/// The function `IDASetSensParams()` specifies problem parameter information
+/// for sensitivity calculations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensParams).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8064,15 +12475,30 @@ external int IDASetSensParams(
   ffi.Pointer<ffi.Int> plist_1d,
 );
 
+/// The function `IDASetStepToleranceIC` specifies a positive lower bound on the
+/// Newton step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetStepToleranceIC).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetStepToleranceIC(
   ffi.Pointer<ffi.Void> ida_mem,
   double steptol,
 );
 
+/// The function `IDASetStopTime` specifies the value of the independent
+/// variable `t` past which the solution is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetStopTime).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetStopTime(ffi.Pointer<ffi.Void> ida_mem, double tstop);
 
+/// The function `IDASetSuppressAlg` indicates whether or not to suppress
+/// algebraic variables in the local error test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetSuppressAlg).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetSuppressAlg(ffi.Pointer<ffi.Void> ida_mem, int suppressalg);
 
@@ -8083,6 +12509,11 @@ external int IDASetSuppressAlgB(
   int suppressalgB,
 );
 
+/// The function `IDASetUserData` attaches a user-defined data pointer to the
+/// main IDA solver object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetUserData).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int IDASetUserData(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -8098,6 +12529,10 @@ external int IDASetUserDataB(
   ffi.Pointer<ffi.Void> user_dataB,
 );
 
+/// The function `IDASolve` integrates the DAE over an interval in t.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASolve).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8117,9 +12552,18 @@ external int IDASolve(
   int itask,
 );
 
+/// The function `IDASolveB()` integrates the backward DAE problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASolveB).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int)>()
 external int IDASolveB(ffi.Pointer<ffi.Void> ida_mem, double tBout, int itaskB);
 
+/// The function `IDASolveF()` integrates the forward problem over an interval
+/// in `t` and saves checkpointing data.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASolveF).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8141,15 +12585,33 @@ external int IDASolveF(
   ffi.Pointer<ffi.Int> ncheckPtr,
 );
 
+/// The function `IDAWFtolerances` specifies a user-supplied function `efun`
+/// that sets the multiplicative error weights `W_i` for use in the weighted RMS
+/// norm, which are normally defined by (5.4).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAWFtolerances).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAEwtFn)>()
 external int IDAWFtolerances(ffi.Pointer<ffi.Void> ida_mem, IDAEwtFn efun);
 
+/// The function `KINBBDPrecGetNumGfnEvals()` returns the cumulative number of
+/// calls to the user `Gres` function due to the finite difference approximation
+/// of the Jacobian blocks used within KINBBDPRE’s preconditioner setup
+/// function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDPrecGetNumGfnEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINBBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> ngevalsBBDP,
 );
 
+/// The function `KINBBDPrecGetWorkSpace()` returns the local sizes of the
+/// KINBBDPRE real and integer workspaces.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -8164,6 +12626,11 @@ external int KINBBDPrecGetWorkSpace(
   ffi.Pointer<ffi.Long> leniwBBDP,
 );
 
+/// The function `KINBBDPrecInit()` initializes and allocates memory for the
+/// KINBBDPRE preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDPrecInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8189,36 +12656,74 @@ external int KINBBDPrecInit(
   KINBBDCommFn gcomm,
 );
 
+/// The function `KINCreate()` instantiates a KINSOL solver object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINCreate).
 @ffi.Native<ffi.Pointer<ffi.Void> Function(SUNContext)>()
 external ffi.Pointer<ffi.Void> KINCreate(SUNContext sunctx);
 
+/// The function `KINFree()` frees the pointer allocated by a previous call to
+/// `KINCreate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINFree).
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void KINFree(ffi.Pointer<ffi.Pointer<ffi.Void>> kinmem);
 
+/// The function `KINGetFuncNorm()` returns the scaled Euclidean `\ell_2` norm
+/// of the nonlinear system function `F(u)` evaluated at the current iterate.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetFuncNorm).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int KINGetFuncNorm(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<sunrealtype> fnorm,
 );
 
+/// Returns the internally stored copy of the Jacobian matrix of the nonlinear
+/// system function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetJac).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int KINGetJac(ffi.Pointer<ffi.Void> kinmem, ffi.Pointer<SUNMatrix> J);
 
+/// Returns the nonlinear iteration number at which the Jacobian was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetJacNumIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetJacNumIters(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nni_J,
 );
 
+/// The function `KINGetLastLinFlag()` returns the last return value from an
+/// KINLS routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetLastLinFlag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetLastLinFlag(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// The function `KINGetLinReturnFlagName()` returns the name of the KINLS
+/// constant corresponding to `lsflag`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetLinReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> KINGetLinReturnFlagName(int flag);
 
+/// The function `KINGetLinWorkSpace()` returns the sizes of the real and
+/// integer workspaces used by the KINLS linear solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -8233,81 +12738,152 @@ external int KINGetLinWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The function `KINGetNumBacktrackOps()` returns the number of backtrack
+/// operations (step length adjustments) performed by the line search algorithm.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumBacktrackOps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumBacktrackOps(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nbacktr,
 );
 
+/// The function `KINGetNumBetaCondFails()` returns the number of
+/// `\beta`-condition failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumBetaCondFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumBetaCondFails(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nbcfails,
 );
 
+/// The function `KINGetNumFuncEvals()` returns the number of evaluations of the
+/// system function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumFuncEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumFuncEvals(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nfevals,
 );
 
+/// The function `KINGetNumJacEvals()` returns the cumulative number of calls to
+/// the KINLS Jacobian approximation function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumJacEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumJacEvals(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> njevals,
 );
 
+/// The function `KINGetNumJtimesEvals()` returns the cumulative number of calls
+/// made to the Jacobian-vector product function, `jtimes`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumJtimesEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> njvevals,
 );
 
+/// The function `KINGetNumLinConvFails()` returns the cumulative number of
+/// linear convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumLinConvFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumLinConvFails(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nlcfails,
 );
 
+/// The function `KINGetNumLinFuncEvals()` returns the cumulative number of
+/// calls to the user residual function due to the finite difference Jacobian
+/// approximation or finite difference Jacobian-vector product approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumLinFuncEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumLinFuncEvals(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nfevals,
 );
 
+/// The function `KINGetNumLinIters()` returns the cumulative number of linear
+/// iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumLinIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumLinIters(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nliters,
 );
 
+/// The function `KINGetNumNonlinSolvIters()` returns the number of nonlinear
+/// iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumNonlinSolvIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> nniters,
 );
 
+/// The function `KINGetNumPrecEvals()` returns the cumulative number of
+/// preconditioner evaluations, i.e., the number of calls made to `psetup`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumPrecEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumPrecEvals(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> npevals,
 );
 
+/// The function `KINGetNumPrecSolves()` returns the cumulative number of calls
+/// made to the preconditioner solve function, `psolve`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumPrecSolves).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumPrecSolves(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Long> npsolves,
 );
 
+/// The function `KINGetReturnFlagName()` returns the name of the KINSOL
+/// constant corresponding to `flag`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetReturnFlagName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> KINGetReturnFlagName(int flag);
 
+/// The function `KINGetStepLength()` returns the scaled Euclidean `\ell_2` norm
+/// of the step used during the previous iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetStepLength).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int KINGetStepLength(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<sunrealtype> steplength,
 );
 
+/// The function `KINGetUserData()` returns the user data pointer provided to
+/// `KINSetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetUserData).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -8316,6 +12892,11 @@ external int KINGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// The function `KINGetWorkSpace()` returns the KINSOL integer and real
+/// workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -8330,6 +12911,11 @@ external int KINGetWorkSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The function `KINInit()` specifies the problem-defining function, allocates
+/// internal memory, and initializes KINSOL.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINInit).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINSysFn, N_Vector)>()
 external int KINInit(
   ffi.Pointer<ffi.Void> kinmem,
@@ -8337,36 +12923,83 @@ external int KINInit(
   N_Vector tmpl,
 );
 
+/// The function `KINSetConstraints()` specifies a vector that defines
+/// inequality constraints for each component of the solution vector `u`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetConstraints).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int KINSetConstraints(
   ffi.Pointer<ffi.Void> kinmem,
   N_Vector constraints,
 );
 
+/// The function `KINSetDamping()` specifies the value of the damping parameter
+/// in the fixed point or Picard iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDamping).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetDamping(ffi.Pointer<ffi.Void> kinmem, double beta);
 
+/// The function `KINSetDampingAA()` specifies the value of the Anderson
+/// acceleration damping parameter.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDampingAA).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetDampingAA(ffi.Pointer<ffi.Void> kinmem, double beta);
 
+/// Sets the function used to compute the damping factor, `\beta_n`, in
+/// fixed-point or Picard iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDampingFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINDampingFn)>()
 external int KINSetDampingFn(
   ffi.Pointer<ffi.Void> kinmem,
   KINDampingFn damping_fn,
 );
 
+/// The function `KINSetDelayAA()` specifies the number of iterations to delay
+/// the start of Anderson acceleration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDelayAA).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetDelayAA(ffi.Pointer<ffi.Void> kinmem, int delay);
 
+/// Sets the function used to compute the updated depth, `m_n`, in fixed-point
+/// or Picard iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDepthFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINDepthFn)>()
 external int KINSetDepthFn(ffi.Pointer<ffi.Void> kinmem, KINDepthFn depth_fn);
 
+/// The function `KINSetEtaConstValue()` specifies the constant value for `\eta`
+/// in the case `etachoice = KIN_ETACONSTANT`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetEtaConstValue).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetEtaConstValue(ffi.Pointer<ffi.Void> kinmem, double eta);
 
+/// The function `KINSetEtaForm()` specifies the method for computing the value
+/// of the `\eta` coefficient used in the calculation of the linear solver
+/// convergence tolerance.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetEtaForm).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetEtaForm(ffi.Pointer<ffi.Void> kinmem, int etachoice);
 
+/// The function `KINSetEtaParams()` specifies the parameters `\gamma` and
+/// `\alpha` in the formula for `\eta`, in the case `etachoice =
+/// KIN_ETACHOICE2`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetEtaParams).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int KINSetEtaParams(
   ffi.Pointer<ffi.Void> kinmem,
@@ -8374,24 +13007,51 @@ external int KINSetEtaParams(
   double ealpha,
 );
 
+/// The function `KINSetFuncNormTol()` specifies the scalar used as a stopping
+/// tolerance on the scaled maximum norm of the system function `F(u)`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetFuncNormTol).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetFuncNormTol(ffi.Pointer<ffi.Void> kinmem, double fnormtol);
 
+/// The function `KINSetJacFn()` specifies the Jacobian approximation function
+/// to be used for a matrix-based solver within the KINLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetJacFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINLsJacFn)>()
 external int KINSetJacFn(ffi.Pointer<ffi.Void> kinmem, KINLsJacFn jac);
 
+/// The function `KINSetJacTimesVecFn()` specifies the Jacobian-vector product
+/// function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetJacTimesVecFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINLsJacTimesVecFn)>()
 external int KINSetJacTimesVecFn(
   ffi.Pointer<ffi.Void> kinmem,
   KINLsJacTimesVecFn jtv,
 );
 
+/// The function `KINSetJacTimesVecSysFn()` specifies an alternative system
+/// function for use in the internal Jacobian-vector product difference quotient
+/// approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetJacTimesVecSysFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINSysFn)>()
 external int KINSetJacTimesVecSysFn(
   ffi.Pointer<ffi.Void> kinmem,
   KINSysFn jtimesSysFn,
 );
 
+/// The function `KINSetLinearSolver()` attaches a generic `SUNLinSol` object
+/// `LS` and corresponding template Jacobian `SUNMatrix` object `J` (if
+/// applicable) to KINSOL, initializing the KINLS linear solver interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetLinearSolver).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -8401,39 +13061,90 @@ external int KINSetLinearSolver(
   SUNMatrix A,
 );
 
+/// The function `KINSetMAA()` specifies the Anderson acceleration subspace size
+/// (depth) in the Picard or fixed-point iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMAA).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMAA(ffi.Pointer<ffi.Void> kinmem, int maa);
 
+/// The function `KINSetMaxBetaFails()` specifies the maximum number of
+/// `\beta`-condition failures in the linesearch algorithm.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxBetaFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMaxBetaFails(ffi.Pointer<ffi.Void> kinmem, int mxnbcf);
 
+/// The function `KINSetMaxNewtonStep()` specifies the maximum allowable scaled
+/// length of the Newton step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxNewtonStep).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetMaxNewtonStep(
   ffi.Pointer<ffi.Void> kinmem,
   double mxnewtstep,
 );
 
+/// The function `KINSetMaxSetupCalls()` specifies the maximum number of
+/// nonlinear iterations that can be performed between calls to the
+/// preconditioner or Jacobian setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxSetupCalls).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMaxSetupCalls(ffi.Pointer<ffi.Void> kinmem, int msbset);
 
+/// The function `KINSetMaxSubSetupCalls()` specifies the maximum number of
+/// nonlinear iterations between checks by the residual monitoring algorithm.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxSubSetupCalls).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMaxSubSetupCalls(
   ffi.Pointer<ffi.Void> kinmem,
   int msbsetsub,
 );
 
+/// The function `KINSetNoInitSetup()` specifies whether an initial call to the
+/// preconditioner or Jacobian setup function should be made or not.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNoInitSetup).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetNoInitSetup(ffi.Pointer<ffi.Void> kinmem, int noInitSetup);
 
+/// The function `KINSetNoMinEps()` specifies a flag that controls whether or
+/// not the value of `\epsilon`, the scaled linear residual tolerance, is
+/// bounded from below.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNoMinEps).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetNoMinEps(ffi.Pointer<ffi.Void> kinmem, int noMinEps);
 
+/// The function `KINSetNoResMon()` specifies whether or not the nonlinear
+/// residual monitoring scheme is used to control Jacobian updating
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNoResMon).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetNoResMon(ffi.Pointer<ffi.Void> kinmem, int noNNIResMon);
 
+/// The function `KINSetNumMaxIters()` specifies the maximum number of nonlinear
+/// iterations allowed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNumMaxIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetNumMaxIters(ffi.Pointer<ffi.Void> kinmem, int mxiter);
 
+/// Sets KINSOL options from an array of strings or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetOptions).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8451,9 +13162,19 @@ external int KINSetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// The function `KINSetOrthAA()` specifies the orthogonalization routine to be
+/// used in the QR factorization portion of Anderson acceleration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetOrthAA).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetOrthAA(ffi.Pointer<ffi.Void> kinmem, int orthaa);
 
+/// The function `KINSetPreconditioner()` specifies the preconditioner setup and
+/// solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetPreconditioner).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, KINLsPrecSetupFn, KINLsPrecSolveFn)
 >()
@@ -8463,15 +13184,32 @@ external int KINSetPreconditioner(
   KINLsPrecSolveFn psolve,
 );
 
+/// The function `KINSetRelErrFunc()` specifies the relative error in computing
+/// `F(u)`, which is used in the difference quotient approximation to the
+/// Jacobian matrix \[see Eq. (7.6) \] or the Jacobian-vector product \[see Eq.
+/// (7.8) \]. The value stored is `\sqrt{\texttt{relfunc}}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetRelErrFunc).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetRelErrFunc(ffi.Pointer<ffi.Void> kinmem, double relfunc);
 
+/// The function `KINSetResMonConstValue()` specifies the constant value for
+/// `\omega` when using residual monitoring.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetResMonConstValue).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetResMonConstValue(
   ffi.Pointer<ffi.Void> kinmem,
   double omegaconst,
 );
 
+/// The function `KINSetResMonParams()` specifies the parameters `\omega_{min}`
+/// and `\omega_{max}` in the formula (7.4) for `\omega`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetResMonParams).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int KINSetResMonParams(
   ffi.Pointer<ffi.Void> kinmem,
@@ -8479,24 +13217,50 @@ external int KINSetResMonParams(
   double omegamax,
 );
 
+/// The function `KINSetReturnNewest()` specifies if the fixed point iteration
+/// should return the newest iteration or the iteration consistent with the last
+/// function evaluation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetReturnNewest).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetReturnNewest(ffi.Pointer<ffi.Void> kinmem, int ret_newest);
 
+/// The function `KINSetScaledStepTol()` specifies the scalar used as a stopping
+/// tolerance on the minimum scaled step length.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetScaledStepTol).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetScaledStepTol(
   ffi.Pointer<ffi.Void> kinmem,
   double scsteptol,
 );
 
+/// The function `KINSetSysFunc()` specifies the user-provided function that
+/// evaluates the nonlinear system function `F(u)` or `G(u)`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetSysFunc).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINSysFn)>()
 external int KINSetSysFunc(ffi.Pointer<ffi.Void> kinmem, KINSysFn func);
 
+/// The function `KINSetUserData()` specifies the pointer to user-defined memory
+/// that is to be passed to all user-supplied functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetUserData).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int KINSetUserData(
   ffi.Pointer<ffi.Void> kinmem,
   ffi.Pointer<ffi.Void> user_data,
 );
 
+/// The function `KINSol()` computes an approximate solution to the nonlinear
+/// system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSol).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, ffi.Int, N_Vector, N_Vector)
 >()
@@ -8508,6 +13272,11 @@ external int KINSol(
   N_Vector f_scale,
 );
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using SSP methods from the LSRKStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepCreateSSP).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(ARKRhsFn, sunrealtype, N_Vector, SUNContext)
 >()
@@ -8518,6 +13287,11 @@ external ffi.Pointer<ffi.Void> LSRKStepCreateSSP(
   SUNContext sunctx,
 );
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using STS methods from the LSRKStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepCreateSTS).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(ARKRhsFn, sunrealtype, N_Vector, SUNContext)
 >()
@@ -8528,30 +13302,53 @@ external ffi.Pointer<ffi.Void> LSRKStepCreateSTS(
   SUNContext sunctx,
 );
 
+/// Returns the max number of stages used in any single step (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetMaxNumStages).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int LSRKStepGetMaxNumStages(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Int> stage_max,
 );
 
+/// Returns the number of iterations used in the dominant eigenvalue estimator
+/// (DEE) (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetNumDomEigEstIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int LSRKStepGetNumDomEigEstIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> num_iters,
 );
 
+/// Returns the number of RHS function evaluations used in the difference
+/// quotient Jacobian approximations (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetNumDomEigEstRhsEvals).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int LSRKStepGetNumDomEigEstRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> nfeDQ,
 );
 
+/// Returns the number of dominant eigenvalue evaluations (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetNumDomEigUpdates).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int LSRKStepGetNumDomEigUpdates(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> dom_eig_num_evals,
 );
 
+/// Provides required problem specifications and re-initializes the LSRKStep
+/// time-stepper module when using SSP methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepReInitSSP).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn, sunrealtype, N_Vector)
 >()
@@ -8562,6 +13359,11 @@ external int LSRKStepReInitSSP(
   N_Vector y0,
 );
 
+/// Provides required problem specifications and re-initializes the LSRKStep
+/// time-stepper module when using STS methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepReInitSTS).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn, sunrealtype, N_Vector)
 >()
@@ -8572,82 +13374,167 @@ external int LSRKStepReInitSTS(
   N_Vector y0,
 );
 
+/// Specifies the dominant eigenvalue estimator (DEE) used to determine the
+/// number of stages in an RKC or RKL method. This function is an alternative to
+/// supplying a dominant eigenvalue function with `LSRKStepSetDomEigFn()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigEstimator).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNDomEigEstimator)>()
 external int LSRKStepSetDomEigEstimator(
   ffi.Pointer<ffi.Void> arkode_mem,
   SUNDomEigEstimator DEE,
 );
 
+/// Specifies the user-supplied dominant eigenvalue approximation routine to be
+/// used for determining the number of stages that will be used by either the
+/// RKC or RKL methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKDomEigFn)>()
 external int LSRKStepSetDomEigFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKDomEigFn dom_eig,
 );
 
+/// Specifies the number of steps after which the dominant eigenvalue
+/// information is considered out-of-date, and should be recomputed. This only
+/// applies to RKL and RKC methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigFrequency).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int LSRKStepSetDomEigFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
   int nsteps,
 );
 
+/// Specifies a safety factor to use for the result of the dominant eigenvalue
+/// estimation function. This value is used to scale the magnitude of the
+/// dominant eigenvalue, in the hope of ensuring a sufficient number of stages
+/// for the method to be stable. This input is only used for RKC and RKL
+/// methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigSafetyFactor).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int LSRKStepSetDomEigSafetyFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
   double dom_eig_safety,
 );
 
+/// Specifies the maximum number of stages allowed within each time step. This
+/// bound only applies to RKL and RKC methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetMaxNumStages).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetMaxNumStages(
   ffi.Pointer<ffi.Void> arkode_mem,
   int stage_max_limit,
 );
 
+/// Specifies the number of the preprocessing iterations before the very first
+/// estimate call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetNumDomEigEstInitPreprocessIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetNumDomEigEstInitPreprocessIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   int num_iters,
 );
 
+/// Specifies the number of the preprocessing iterations before each estimate
+/// call after the very first estimate.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetNumDomEigEstPreprocessIters).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetNumDomEigEstPreprocessIters(
   ffi.Pointer<ffi.Void> arkode_mem,
   int num_iters,
 );
 
+/// Sets the number of stages, `s` in `SSP(s, p)` methods. This input is only
+/// utilized by SSPRK methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetNumSSPStages).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetNumSSPStages(
   ffi.Pointer<ffi.Void> arkode_mem,
   int num_of_stages,
 );
 
+/// This function selects the LSRK SSP method that should be used. The list of
+/// allowable values for this input is below. `LSRKStepCreateSSP()` defaults to
+/// using `ARKODE_LSRK_SSP_S_2`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSSPMethod).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int LSRKStepSetSSPMethod(ffi.Pointer<ffi.Void> arkode_mem, int method);
 
+/// This function selects the LSRK SSP method by name. The list of allowable
+/// values for this input is above. `LSRKStepCreateSSP()` defaults to using
+/// `ARKODE_LSRK_SSP_S_2`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSSPMethodByName).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int LSRKStepSetSSPMethodByName(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Char> emethod,
 );
 
+/// This function selects the LSRK STS method that should be used. The list of
+/// allowable values for this input is below. `LSRKStepCreateSTS()` defaults to
+/// using `ARKODE_LSRK_RKC_2`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSTSMethod).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int LSRKStepSetSTSMethod(ffi.Pointer<ffi.Void> arkode_mem, int method);
 
+/// This function selects the LSRK STS method by name. The list of allowable
+/// values for this input is above. `LSRKStepCreateSTS()` defaults to using
+/// `ARKODE_LSRK_RKC_2`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSTSMethodByName).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int LSRKStepSetSTSMethodByName(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Char> emethod,
 );
 
+/// Specifies whether to use the analytic stability region for determining the
+/// number of stages in STS methods.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetUseAnalyticStabilityRegion).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetUseAnalyticStabilityRegion(
   ffi.Pointer<ffi.Void> arkode_mem,
   int analytic_stab_region,
 );
 
+/// Disables the stop time set with `MRIStepSetStopTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepClearStopTime).
 @Deprecated('use ARKodeClearStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Computes the current stage state vector using the stored prediction and the
+/// supplied correction from the nonlinear solver i.e., `z_i = z_{pred} +
+/// z_{cor}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.MRIStepComputeState).
 @Deprecated('use ARKodeComputeState instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int MRIStepComputeState(
@@ -8656,12 +13543,24 @@ external int MRIStepComputeState(
   N_Vector z,
 );
 
+/// Allocates an empty MRIStepCoupling table.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Alloc).
 @ffi.Native<MRIStepCoupling Function(ffi.Int, ffi.Int, ffi.UnsignedInt)>()
 external MRIStepCoupling MRIStepCoupling_Alloc(int nmat, int stages, int type);
 
+/// Creates copy of the given coupling table.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Copy).
 @ffi.Native<MRIStepCoupling Function(MRIStepCoupling)>()
 external MRIStepCoupling MRIStepCoupling_Copy(MRIStepCoupling MRIC);
 
+/// Allocates a coupling table and fills it with the given values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Create).
 @ffi.Native<
   MRIStepCoupling Function(
     ffi.Int,
@@ -8683,17 +13582,36 @@ external MRIStepCoupling MRIStepCoupling_Create(
   ffi.Pointer<sunrealtype> c_1d,
 );
 
+/// Deallocate the coupling table memory.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Free).
 @ffi.Native<ffi.Void Function(MRIStepCoupling)>()
 external void MRIStepCoupling_Free(MRIStepCoupling MRIC);
 
+/// Retrieves a specified coupling table. For further information on the current
+/// set of coupling tables and their corresponding identifiers, see §2.4.11.4.5.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_LoadTable).
 @ffi.Native<MRIStepCoupling Function(ffi.Int)>()
 external MRIStepCoupling MRIStepCoupling_LoadTable(int method);
 
+/// Retrieves a specified coupling table. For further information on the current
+/// set of coupling tables and their corresponding name, see §2.4.11.4.5.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_LoadTableByName).
 @ffi.Native<MRIStepCoupling Function(ffi.Pointer<ffi.Char>)>()
 external MRIStepCoupling MRIStepCoupling_LoadTableByName(
   ffi.Pointer<ffi.Char> method,
 );
 
+/// Creates an MRI coupling table for a traditional MIS method based on the slow
+/// Butcher table B.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_MIStoMRI).
 @ffi.Native<MRIStepCoupling Function(ARKodeButcherTable, ffi.Int, ffi.Int)>()
 external MRIStepCoupling MRIStepCoupling_MIStoMRI(
   ARKodeButcherTable B,
@@ -8701,6 +13619,10 @@ external MRIStepCoupling MRIStepCoupling_MIStoMRI(
   int p,
 );
 
+/// Get the real and integer workspace size for a coupling table.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Void Function(
@@ -8715,6 +13637,11 @@ external void MRIStepCoupling_Space(
   ffi.Pointer<sunindextype> lrw,
 );
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using the MRIStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepCreate).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -8734,6 +13661,11 @@ external ffi.Pointer<ffi.Void> MRIStepCreate(
   SUNContext sunctx,
 );
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using an ExtSTS time-stepping method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepCreateExtSTS).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -8753,6 +13685,10 @@ external ffi.Pointer<ffi.Void> MRIStepCreateExtSTS(
   SUNContext sunctx,
 );
 
+/// Integrates the ODE over an interval in `t`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
 @ffi.Native<
   ffi.Int Function(
@@ -8771,10 +13707,19 @@ external int MRIStepEvolve(
   int itask,
 );
 
+/// This function frees the problem memory arkode_mem created by
+/// `MRIStepCreate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepFree).
 @Deprecated('use ARKodeFree instead')
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void MRIStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
+/// Returns the MRI coupling table currently in use by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentCoupling).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<MRIStepCoupling>)
 >()
@@ -8783,6 +13728,11 @@ external int MRIStepGetCurrentCoupling(
   ffi.Pointer<MRIStepCoupling> MRIC,
 );
 
+/// Returns the current internal value of `\gamma` used in the implicit solver
+/// Newton matrix (see equation (2.52)).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentGamma).
 @Deprecated('use ARKodeGetCurrentGamma instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetCurrentGamma(
@@ -8790,6 +13740,10 @@ external int MRIStepGetCurrentGamma(
   ffi.Pointer<sunrealtype> gamma,
 );
 
+/// Returns the current internal solution reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentState).
 @Deprecated('use ARKodeGetCurrentState instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int MRIStepGetCurrentState(
@@ -8797,6 +13751,10 @@ external int MRIStepGetCurrentState(
   ffi.Pointer<N_Vector> state,
 );
 
+/// Returns the current internal time reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetCurrentTime(
@@ -8804,6 +13762,18 @@ external int MRIStepGetCurrentTime(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Computes the k-th derivative of the function `y` at the time t, i.e.
+/// `y^{(k)}(t)`, for values of the independent variable satisfying `t_n-h_n \le
+/// t \le t_n`, with `t_n` as current internal time reached, and `h_n` is the
+/// last internal step size successfully used by the solver. This routine uses
+/// an interpolating polynomial of degree min(degree, 5), where degree is the
+/// argument provided to `MRIStepSetInterpolantDegree()`. The user may request k
+/// in the range {0,…, min(degree, kmax)} where kmax depends on the choice of
+/// interpolation module. For Hermite interpolants kmax = 5 and for Lagrange
+/// interpolants kmax = 3.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
@@ -8815,6 +13785,10 @@ external int MRIStepGetDky(
   N_Vector dky,
 );
 
+/// Returns the current error weight vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetErrWeights).
 @Deprecated('use ARKodeGetErrWeights instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int MRIStepGetErrWeights(
@@ -8822,6 +13796,11 @@ external int MRIStepGetErrWeights(
   N_Vector eweight,
 );
 
+/// Returns the internally stored copy of the Jacobian matrix of the ODE
+/// implicit slow right-hand side function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetJac).
 @Deprecated('use ARKodeGetJac instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int MRIStepGetJac(
@@ -8829,6 +13808,12 @@ external int MRIStepGetJac(
   ffi.Pointer<SUNMatrix> J,
 );
 
+/// Returns the value of the internal step counter at which the internally
+/// stored copy of the Jacobian matrix of the ODE implicit slow right-hand side
+/// function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetJacNumSteps).
 @Deprecated('use ARKodeGetJacNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetJacNumSteps(
@@ -8836,6 +13821,11 @@ external int MRIStepGetJacNumSteps(
   ffi.Pointer<ffi.Long> nst_J,
 );
 
+/// Returns the time at which the internally stored copy of the Jacobian matrix
+/// of the ODE implicit slow right-hand side function was evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetJacTime).
 @Deprecated('use ARKodeGetJacTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetJacTime(
@@ -8843,12 +13833,20 @@ external int MRIStepGetJacTime(
   ffi.Pointer<sunrealtype> t_J,
 );
 
+/// Returns the last return value from the inner stepper.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLastInnerStepFlag).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int MRIStepGetLastInnerStepFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Int> flag,
 );
 
+/// Returns the last return value from an ARKLS routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLastLinFlag).
 @Deprecated('use ARKodeGetLastLinFlag instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetLastLinFlag(
@@ -8856,6 +13854,11 @@ external int MRIStepGetLastLinFlag(
   ffi.Pointer<ffi.Long> flag,
 );
 
+/// Returns the integration step size taken on the last successful internal
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetLastStep(
@@ -8863,10 +13866,19 @@ external int MRIStepGetLastStep(
   ffi.Pointer<sunrealtype> hlast,
 );
 
+/// Returns the name of the ARKLS constant corresponding to lsflag.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLinReturnFlagName).
 @Deprecated('use ARKodeGetLinReturnFlagName instead')
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> MRIStepGetLinReturnFlagName(int flag);
 
+/// Returns the real and integer workspace used by the ARKLS linear solver
+/// interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -8881,6 +13893,10 @@ external int MRIStepGetLinWorkSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// Returns all of the nonlinear solver statistics in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNonlinSolvStats).
 @Deprecated('use ARKodeGetNonlinSolvStats instead')
 @ffi.Native<
   ffi.Int Function(
@@ -8895,6 +13911,11 @@ external int MRIStepGetNonlinSolvStats(
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// Returns all internal data required to construct the current nonlinear
+/// implicit system (11.1) or (11.2):
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.MRIStepGetNonlinearSystemData).
 @Deprecated('use ARKodeGetNonlinearSystemData instead')
 @ffi.Native<
   ffi.Int Function(
@@ -8919,6 +13940,10 @@ external int MRIStepGetNonlinearSystemData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the cumulative number of calls made to the user’s root function `g`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumGEvals).
 @Deprecated('use ARKodeGetNumGEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumGEvals(
@@ -8926,12 +13951,22 @@ external int MRIStepGetNumGEvals(
   ffi.Pointer<ffi.Long> ngevals,
 );
 
+/// Returns the number of recoverable failures reported by the inner stepper (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumInnerStepperFails).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumInnerStepperFails(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Long> inner_fails,
 );
 
+/// Returns the cumulative number of calls made to the user-supplied
+/// Jacobian-vector setup function, jtsetup.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumJTSetupEvals).
 @Deprecated('use ARKodeGetNumJTSetupEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumJTSetupEvals(
@@ -8939,6 +13974,10 @@ external int MRIStepGetNumJTSetupEvals(
   ffi.Pointer<ffi.Long> njtsetups,
 );
 
+/// Returns the number of Jacobian evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumJacEvals).
 @Deprecated('use ARKodeGetNumJacEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumJacEvals(
@@ -8946,6 +13985,11 @@ external int MRIStepGetNumJacEvals(
   ffi.Pointer<ffi.Long> njevals,
 );
 
+/// Returns the cumulative number of calls made to the Jacobian-vector product
+/// function, jtimes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumJtimesEvals).
 @Deprecated('use ARKodeGetNumJtimesEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumJtimesEvals(
@@ -8953,6 +13997,10 @@ external int MRIStepGetNumJtimesEvals(
   ffi.Pointer<ffi.Long> njvevals,
 );
 
+/// Returns the cumulative number of linear convergence failures.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinConvFails).
 @Deprecated('use ARKodeGetNumLinConvFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinConvFails(
@@ -8960,6 +14008,10 @@ external int MRIStepGetNumLinConvFails(
   ffi.Pointer<ffi.Long> nlcfails,
 );
 
+/// Returns the cumulative number of linear iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinIters).
 @Deprecated('use ARKodeGetNumLinIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinIters(
@@ -8967,6 +14019,12 @@ external int MRIStepGetNumLinIters(
   ffi.Pointer<ffi.Long> nliters,
 );
 
+/// Returns the number of calls to the user-supplied implicit right-hand side
+/// function `f^I` for finite difference Jacobian or Jacobian-vector product
+/// approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinRhsEvals).
 @Deprecated('use ARKodeGetNumLinRhsEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinRhsEvals(
@@ -8974,6 +14032,11 @@ external int MRIStepGetNumLinRhsEvals(
   ffi.Pointer<ffi.Long> nfevalsLS,
 );
 
+/// Returns the number of calls made to the linear solver’s setup routine (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinSolvSetups).
 @Deprecated('use ARKodeGetNumLinSolvSetups instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinSolvSetups(
@@ -8981,6 +14044,11 @@ external int MRIStepGetNumLinSolvSetups(
   ffi.Pointer<ffi.Long> nlinsetups,
 );
 
+/// Returns the number of nonlinear solver convergence failures that have
+/// occurred (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumNonlinSolvConvFails).
 @Deprecated('use ARKodeGetNumNonlinSolvConvFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumNonlinSolvConvFails(
@@ -8988,6 +14056,10 @@ external int MRIStepGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Long> nnfails,
 );
 
+/// Returns the number of nonlinear solver iterations performed (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumNonlinSolvIters).
 @Deprecated('use ARKodeGetNumNonlinSolvIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumNonlinSolvIters(
@@ -8995,6 +14067,12 @@ external int MRIStepGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Long> nniters,
 );
 
+/// Returns the total number of preconditioner evaluations, i.e., the number of
+/// calls made to psetup with `jok` = `SUNFALSE` and that returned `*jcurPtr` =
+/// `SUNTRUE`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumPrecEvals).
 @Deprecated('use ARKodeGetNumPrecEvals instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumPrecEvals(
@@ -9002,6 +14080,11 @@ external int MRIStepGetNumPrecEvals(
   ffi.Pointer<ffi.Long> npevals,
 );
 
+/// Returns the number of calls made to the preconditioner solve function,
+/// psolve.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumPrecSolves).
 @Deprecated('use ARKodeGetNumPrecSolves instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumPrecSolves(
@@ -9009,6 +14092,11 @@ external int MRIStepGetNumPrecSolves(
   ffi.Pointer<ffi.Long> npsolves,
 );
 
+/// Returns the number of calls to the user’s outer (slow) right-hand side
+/// functions, `f^E` and `f^I`, so far.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
 @ffi.Native<
   ffi.Int Function(
@@ -9023,6 +14111,11 @@ external int MRIStepGetNumRhsEvals(
   ffi.Pointer<ffi.Long> nfsi_evals,
 );
 
+/// Returns the number of failed steps due to a nonlinear solver failure (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumStepSolveFails).
 @Deprecated('use ARKodeGetNumStepSolveFails instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumStepSolveFails(
@@ -9030,6 +14123,11 @@ external int MRIStepGetNumStepSolveFails(
   ffi.Pointer<ffi.Long> nncfails,
 );
 
+/// Returns the cumulative number of slow and fast internal steps taken by the
+/// solver (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumSteps(
@@ -9037,10 +14135,19 @@ external int MRIStepGetNumSteps(
   ffi.Pointer<ffi.Long> nssteps,
 );
 
+/// Returns the name of the MRIStep constant corresponding to flag. See ARKODE
+/// Constants.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> MRIStepGetReturnFlagName(int flag);
 
+/// Returns an array showing which functions were found to have a root.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int MRIStepGetRootInfo(
@@ -9048,6 +14155,11 @@ external int MRIStepGetRootInfo(
   ffi.Pointer<ffi.Int> rootsfound,
 );
 
+/// Returns a pointer to the LSRKStep super-time-stepping object used within the
+/// MRIStep module when performing ExtSTS time-stepping.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetSTS).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -9056,6 +14168,11 @@ external int MRIStepGetSTS(
   ffi.Pointer<ffi.Pointer<ffi.Void>> stsptr,
 );
 
+/// Returns a suggested factor by which the user’s tolerances should be scaled
+/// when too much accuracy has been requested for some internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetTolScaleFactor).
 @Deprecated('use ARKodeGetTolScaleFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetTolScaleFactor(
@@ -9063,6 +14180,10 @@ external int MRIStepGetTolScaleFactor(
   ffi.Pointer<sunrealtype> tolsfac,
 );
 
+/// Returns the user data pointer previously set with `MRIStepSetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
@@ -9072,6 +14193,10 @@ external int MRIStepGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Returns the MRIStep real and integer workspace sizes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -9086,6 +14211,11 @@ external int MRIStepGetWorkSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// This function computes the forcing term (2.78) at the input time t and adds
+/// it to input vector ff, i.e., the inner (fast) right-hand side vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_AddForcing).
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, sunrealtype, N_Vector)>()
 external int MRIStepInnerStepper_AddForcing(
   MRIStepInnerStepper stepper,
@@ -9093,21 +14223,39 @@ external int MRIStepInnerStepper_AddForcing(
   N_Vector f,
 );
 
+/// This function creates an `MRIStepInnerStepper` object to which a user should
+/// attach the member data (content) pointer and method function pointers.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_Create).
 @ffi.Native<ffi.Int Function(SUNContext, ffi.Pointer<MRIStepInnerStepper>)>()
 external int MRIStepInnerStepper_Create(
   SUNContext sunctx,
   ffi.Pointer<MRIStepInnerStepper> stepper,
 );
 
+/// This utility function wraps a `SUNStepper` as an `MRIStepInnerStepper`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_CreateFromSUNStepper).
 @ffi.Native<ffi.Int Function(SUNStepper, ffi.Pointer<MRIStepInnerStepper>)>()
 external int MRIStepInnerStepper_CreateFromSUNStepper(
   SUNStepper sunstepper,
   ffi.Pointer<MRIStepInnerStepper> stepper,
 );
 
+/// This function destroys an `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_Free).
 @ffi.Native<ffi.Int Function(ffi.Pointer<MRIStepInnerStepper>)>()
 external int MRIStepInnerStepper_Free(ffi.Pointer<MRIStepInnerStepper> stepper);
 
+/// This function retrieves the member data (content) pointer from an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_GetContent).
 @ffi.Native<
   ffi.Int Function(MRIStepInnerStepper, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -9116,6 +14264,13 @@ external int MRIStepInnerStepper_GetContent(
   ffi.Pointer<ffi.Pointer<ffi.Void>> content,
 );
 
+/// This function provides access to data necessary to compute the forcing term
+/// (2.78). This includes the shift and scaling factors for the normalized time
+/// `\tau = (t - t_{n,i-1}^S)/(h^S \Delta c_i^S)` and the array of polynomial
+/// coefficient vectors `\hat{\gamma}^{i,k}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_GetForcingData).
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -9133,6 +14288,11 @@ external int MRIStepInnerStepper_GetForcingData(
   ffi.Pointer<ffi.Int> nforcing,
 );
 
+/// This function attaches an `MRIStepInnerGetAccumulatedError` function to an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetAccumulatedErrorGetFn).
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -9159,6 +14319,11 @@ external int MRIStepInnerStepper_SetAccumulatedErrorGetFn(
   fn,
 );
 
+/// This function attaches an `MRIStepInnerResetAccumulatedError` function to an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetAccumulatedErrorResetFn).
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -9173,24 +14338,44 @@ external int MRIStepInnerStepper_SetAccumulatedErrorResetFn(
   fn,
 );
 
+/// This function attaches a member data (content) pointer to an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetContent).
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, ffi.Pointer<ffi.Void>)>()
 external int MRIStepInnerStepper_SetContent(
   MRIStepInnerStepper stepper,
   ffi.Pointer<ffi.Void> content,
 );
 
+/// This function attaches an `MRIStepInnerEvolveFn` function to an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetEvolveFn).
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, MRIStepInnerEvolveFn)>()
 external int MRIStepInnerStepper_SetEvolveFn(
   MRIStepInnerStepper stepper,
   MRIStepInnerEvolveFn fn,
 );
 
+/// This function attaches an `MRIStepInnerFullRhsFn` function to an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetFullRhsFn).
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, MRIStepInnerFullRhsFn)>()
 external int MRIStepInnerStepper_SetFullRhsFn(
   MRIStepInnerStepper stepper,
   MRIStepInnerFullRhsFn fn,
 );
 
+/// This function attaches an `MRIStepInnerSetRTol` function to an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetRTolFn).
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -9211,12 +14396,22 @@ external int MRIStepInnerStepper_SetRTolFn(
   fn,
 );
 
+/// This function attaches an `MRIStepInnerResetFn` function to an
+/// `MRIStepInnerStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetResetFn).
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, MRIStepInnerResetFn)>()
 external int MRIStepInnerStepper_SetResetFn(
   MRIStepInnerStepper stepper,
   MRIStepInnerResetFn fn,
 );
 
+/// Provides required problem specifications and re-initializes the MRIStep
+/// outer (slow) stepper.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9234,6 +14429,11 @@ external int MRIStepReInit(
   N_Vector y0,
 );
 
+/// Provides required problem specifications and re-initializes MRIStep for an
+/// Extended Super Time Stepping (ExtSTS) method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepReInitExtSTS).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9253,6 +14453,11 @@ external int MRIStepReInitExtSTS(
   N_Vector y0,
 );
 
+/// Resets the current MRIStep outer (slow) time-stepper module state to the
+/// provided independent variable value and dependent variable vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepReset).
 @Deprecated('use ARKodeReset instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int MRIStepReset(
@@ -9261,6 +14466,10 @@ external int MRIStepReset(
   N_Vector yR,
 );
 
+/// Re-initializes MRIStep with a different state vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepResize).
 @Deprecated('use ARKodeResize instead')
 @ffi.Native<
   ffi.Int Function(
@@ -9279,6 +14488,12 @@ external int MRIStepResize(
   ffi.Pointer<ffi.Void> resize_data,
 );
 
+/// Initializes a rootfinding problem to be solved during the integration of the
+/// ODE system. It must be called after `MRIStepCreate()`, and before
+/// `MRIStepEvolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int MRIStepRootInit(
@@ -9287,6 +14502,10 @@ external int MRIStepRootInit(
   ARKRootFn g,
 );
 
+/// This function specifies scalar relative and absolute tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSStolerances).
 @Deprecated('use ARKodeSStolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int MRIStepSStolerances(
@@ -9295,6 +14514,12 @@ external int MRIStepSStolerances(
   double abstol,
 );
 
+/// This function specifies a scalar relative tolerance and a vector absolute
+/// tolerance (a potentially different absolute tolerance for each vector
+/// component).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSVtolerances).
 @Deprecated('use ARKodeSVtolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int MRIStepSVtolerances(
@@ -9303,12 +14528,22 @@ external int MRIStepSVtolerances(
   N_Vector abstol,
 );
 
+/// Specifies a customized set of slow-to-fast coupling coefficients for the MRI
+/// method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetCoupling).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, MRIStepCoupling)>()
 external int MRIStepSetCoupling(
   ffi.Pointer<ffi.Void> arkode_mem,
   MRIStepCoupling MRIC,
 );
 
+/// Specifies if implicit stage derivatives are deduced without evaluating
+/// `f^I`. See §2.2.15.1 for more details.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDeduceImplicitRhs).
 @Deprecated('use ARKodeSetDeduceImplicitRhs instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetDeduceImplicitRhs(
@@ -9316,10 +14551,19 @@ external int MRIStepSetDeduceImplicitRhs(
   int deduce,
 );
 
+/// Resets all optional input parameters to MRIStep’s original default values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies a scaled step size ratio tolerance, beyond which the linear solver
+/// setup routine will be signaled.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDeltaGammaMax).
 @Deprecated('use ARKodeSetDeltaGammaMax instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetDeltaGammaMax(
@@ -9327,14 +14571,29 @@ external int MRIStepSetDeltaGammaMax(
   double dgmax,
 );
 
+/// Deprecated since version 6.2.0 (ARKODE 5.2.0): Use
+/// `ARKodeSetInterpolantDegree()` instead.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDenseOrder).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 
+/// Specifies the factor by which the tolerance on the nonlinear iteration is
+/// multiplied to get a tolerance on the linear iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetEpsLin).
 @Deprecated('use ARKodeSetEpsLin instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 
+/// Set the slow step size used within MRIStep for the following internal
+/// step(s).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetFixedStep(
@@ -9342,6 +14601,12 @@ external int MRIStepSetFixedStep(
   double hsfixed,
 );
 
+/// Specifies the degree of the polynomial interpolant used for dense output
+/// (i.e. interpolation of solution output values and implicit method
+/// predictors).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetInterpolantDegree(
@@ -9349,6 +14614,12 @@ external int MRIStepSetInterpolantDegree(
   int degree,
 );
 
+/// Deprecated since version 7.1.0 (ARKODE 6.1.0): This function is now a
+/// wrapper to `ARKodeSetInterpolantType()`, see the documentation for that
+/// function instead.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetInterpolantType(
@@ -9356,6 +14627,12 @@ external int MRIStepSetInterpolantType(
   int itype,
 );
 
+/// Specifies that the output solution should be interpolated when the current
+/// `t` equals the specified `tstop` (instead of merely copying the internal
+/// solution `y_n`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetInterpolateStopTime).
 @Deprecated('use ARKodeSetInterpolateStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetInterpolateStopTime(
@@ -9363,6 +14640,11 @@ external int MRIStepSetInterpolateStopTime(
   int interp,
 );
 
+/// Specifies the frequency for recomputing the Jacobian or recommending a
+/// preconditioner update.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacEvalFrequency).
 @Deprecated('use ARKodeSetJacEvalFrequency instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int MRIStepSetJacEvalFrequency(
@@ -9370,10 +14652,19 @@ external int MRIStepSetJacEvalFrequency(
   int msbj,
 );
 
+/// Specifies the Jacobian approximation routine to be used for the matrix-based
+/// solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacFn).
 @Deprecated('use ARKodeSetJacFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsJacFn)>()
 external int MRIStepSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 
+/// Specifies the Jacobian-times-vector setup and product functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacTimes).
 @Deprecated('use ARKodeSetJacTimes instead')
 @ffi.Native<
   ffi.Int Function(
@@ -9388,6 +14679,11 @@ external int MRIStepSetJacTimes(
   ARKLsJacTimesVecFn jtimes,
 );
 
+/// Specifies an alternative implicit right-hand side function for use in the
+/// internal Jacobian-vector product difference quotient approximation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacTimesRhsFn).
 @Deprecated('use ARKodeSetJacTimesRhsFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int MRIStepSetJacTimesRhsFn(
@@ -9395,6 +14691,13 @@ external int MRIStepSetJacTimesRhsFn(
   ARKRhsFn jtimesRhsFn,
 );
 
+/// Specifies the factor to use when converting from the integrator tolerance
+/// (WRMS norm) to the linear solver tolerance (L2 norm) for Newton linear
+/// system solves e.g., `tol_L2 = fac * tol_WRMS`. See §10.2.2 for how this
+/// tolerance is used in the linear solver convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLSNormFactor).
 @Deprecated('use ARKodeSetLSNormFactor instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetLSNormFactor(
@@ -9402,6 +14705,10 @@ external int MRIStepSetLSNormFactor(
   double nrmfac,
 );
 
+/// Specifies the frequency of calls to the linear solver setup routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLSetupFrequency).
 @Deprecated('use ARKodeSetLSetupFrequency instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetLSetupFrequency(
@@ -9409,6 +14716,11 @@ external int MRIStepSetLSetupFrequency(
   int msbp,
 );
 
+/// Specifies the linear system approximation routine to be used for the
+/// matrix-based solver with the ARKLS interface.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinSysFn).
 @Deprecated('use ARKodeSetLinSysFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsLinSysFn)>()
 external int MRIStepSetLinSysFn(
@@ -9416,10 +14728,20 @@ external int MRIStepSetLinSysFn(
   ARKLsLinSysFn linsys,
 );
 
+/// Specifies that the implicit slow right-hand side function, `f^I(t,y)` is
+/// linear in `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinear).
 @Deprecated('use ARKodeSetLinear instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 
+/// Enables or disables scaling the linear system solution to account for a
+/// change in `\gamma` in the linear system. For more details see §10.2.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinearSolutionScaling).
 @Deprecated('use ARKodeSetLinearSolutionScaling instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetLinearSolutionScaling(
@@ -9427,6 +14749,11 @@ external int MRIStepSetLinearSolutionScaling(
   int onoff,
 );
 
+/// This function specifies the `SUNLinearSolver` object that MRIStep should
+/// use, as well as a template Jacobian `SUNMatrix` object (if applicable).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinearSolver).
 @Deprecated('use ARKodeSetLinearSolver instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
@@ -9437,6 +14764,12 @@ external int MRIStepSetLinearSolver(
   SUNMatrix A,
 );
 
+/// Specifies the maximum number of messages issued by the solver to warn that
+/// `t+h=t` on the next internal step, before MRIStep will instead return with
+/// an error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetMaxHnilWarns).
 @Deprecated('use ARKodeSetMaxHnilWarns instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetMaxHnilWarns(
@@ -9444,6 +14777,11 @@ external int MRIStepSetMaxHnilWarns(
   int mxhnil,
 );
 
+/// Specifies the maximum number of nonlinear solver iterations permitted per
+/// slow MRI stage within each time step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetMaxNonlinIters).
 @Deprecated('use ARKodeSetMaxNonlinIters instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetMaxNonlinIters(
@@ -9451,6 +14789,12 @@ external int MRIStepSetMaxNonlinIters(
   int maxcor,
 );
 
+/// Specifies the maximum number of steps to be taken by the solver in its
+/// attempt to reach the next output time, before MRIStep will return with an
+/// error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int MRIStepSetMaxNumSteps(
@@ -9458,6 +14802,11 @@ external int MRIStepSetMaxNumSteps(
   int mxsteps,
 );
 
+/// Specifies an alternative implicit slow right-hand side function for
+/// evaluating `f^I(t,y)` within nonlinear system function evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNlsRhsFn).
 @Deprecated('use ARKodeSetNlsRhsFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int MRIStepSetNlsRhsFn(
@@ -9465,10 +14814,20 @@ external int MRIStepSetNlsRhsFn(
   ARKRhsFn nls_fs,
 );
 
+/// Disables issuing a warning if some root function appears to be identically
+/// zero at the beginning of the integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies the constant used in estimating the nonlinear solver convergence
+/// rate.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinCRDown).
 @Deprecated('use ARKodeSetNonlinCRDown instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetNonlinCRDown(
@@ -9476,6 +14835,11 @@ external int MRIStepSetNonlinCRDown(
   double crdown,
 );
 
+/// Specifies the safety factor used within the nonlinear solver convergence
+/// test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinConvCoef).
 @Deprecated('use ARKodeSetNonlinConvCoef instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetNonlinConvCoef(
@@ -9483,6 +14847,11 @@ external int MRIStepSetNonlinConvCoef(
   double nlscoef,
 );
 
+/// Specifies the nonlinear correction threshold beyond which the iteration will
+/// be declared divergent.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinRDiv).
 @Deprecated('use ARKodeSetNonlinRDiv instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetNonlinRDiv(
@@ -9490,10 +14859,20 @@ external int MRIStepSetNonlinRDiv(
   double rdiv,
 );
 
+/// Specifies that the implicit slow right-hand side function, `f^I(t,y)` is
+/// nonlinear in `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinear).
 @Deprecated('use ARKodeSetNonlinear instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// This function specifies the `SUNNonlinearSolver` object that MRIStep should
+/// use for implicit stage solves.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinearSolver).
 @Deprecated('use ARKodeSetNonlinearSolver instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int MRIStepSetNonlinearSolver(
@@ -9501,10 +14880,18 @@ external int MRIStepSetNonlinearSolver(
   SUNNonlinearSolver NLS,
 );
 
+/// Select the default MRI method of a given order.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int ord);
 
+/// Specifies the function called after each inner integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPostInnerFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, MRIStepPostInnerFn)>()
 external int MRIStepSetPostInnerFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9525,12 +14912,20 @@ external int MRIStepSetPostprocessStepFn(
   ARKPostProcessFn ProcessStep,
 );
 
+/// Specifies the function called before each inner integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPreInnerFn).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, MRIStepPreInnerFn)>()
 external int MRIStepSetPreInnerFn(
   ffi.Pointer<ffi.Void> arkode_mem,
   MRIStepPreInnerFn prefn,
 );
 
+/// Specifies the user-supplied preconditioner setup and solve functions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPreconditioner).
 @Deprecated('use ARKodeSetPreconditioner instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsPrecSetupFn, ARKLsPrecSolveFn)
@@ -9541,6 +14936,10 @@ external int MRIStepSetPreconditioner(
   ARKLsPrecSolveFn psolve,
 );
 
+/// Specifies the method to use for predicting implicit solutions.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPredictorMethod).
 @Deprecated('use ARKodeSetPredictorMethod instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetPredictorMethod(
@@ -9548,6 +14947,10 @@ external int MRIStepSetPredictorMethod(
   int method,
 );
 
+/// Specifies the direction of zero-crossings to be located and returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int MRIStepSetRootDirection(
@@ -9555,6 +14958,12 @@ external int MRIStepSetRootDirection(
   ffi.Pointer<ffi.Int> rootdir,
 );
 
+/// Sets the user-supplied function to update the implicit stage predictor prior
+/// to execution of the nonlinear or linear solver algorithms that compute the
+/// implicit stage solution.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetStagePredictFn).
 @Deprecated('use ARKodeSetStagePredictFn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKStagePredictFn)>()
 external int MRIStepSetStagePredictFn(
@@ -9562,10 +14971,20 @@ external int MRIStepSetStagePredictFn(
   ARKStagePredictFn PredictStage,
 );
 
+/// Specifies the value of the independent variable `t` past which the solution
+/// is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
+/// Specifies the user data block user_data for the outer integrator and
+/// attaches it to the main MRIStep memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetUserData(
@@ -9573,6 +14992,11 @@ external int MRIStepSetUserData(
   ffi.Pointer<ffi.Void> user_data,
 );
 
+/// This function specifies a user-supplied function efun to compute the error
+/// weight vector `ewt`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepWFtolerances).
 @Deprecated('use ARKodeWFtolerances instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int MRIStepWFtolerances(
@@ -9580,102 +15004,239 @@ external int MRIStepWFtolerances(
   ARKEwtFn efun,
 );
 
+/// Sets the components of the `N_Vector` z to be the absolute values of the
+/// components of the `N_Vector` x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs(N_Vector x, N_Vector z);
 
+/// The ManyVector implementation of [N_VAbs].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs_ManyVector(N_Vector x, N_Vector z);
 
+/// The SensWrapper implementation of [N_VAbs].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs_SensWrapper(N_Vector x, N_Vector z);
 
+/// The Serial implementation of [N_VAbs].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs_Serial(N_Vector x, N_Vector z);
 
+/// Adds the `sunrealtype` scalar b to all components of x and returns the
+/// result in the `N_Vector` z:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst(N_Vector x, double b, N_Vector z);
 
+/// The ManyVector implementation of [N_VAddConst].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst_ManyVector(N_Vector x, double b, N_Vector z);
 
+/// The SensWrapper implementation of [N_VAddConst].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst_SensWrapper(N_Vector x, double b, N_Vector z);
 
+/// The Serial implementation of [N_VAddConst].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst_Serial(N_Vector x, double b, N_Vector z);
 
+/// This routine fills the exchange buffer buf with the vector data in x.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufPack).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufPack(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
+/// The ManyVector implementation of [N_VBufPack].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufPack).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufPack_ManyVector(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
+/// The Serial implementation of [N_VBufPack].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufPack).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufPack_Serial(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
+/// This routine returns the buffer size need to exchange in the data in the
+/// vector x between computational nodes.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufSize).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<sunindextype>)>()
 external int N_VBufSize(N_Vector x, ffi.Pointer<sunindextype> size);
 
+/// The ManyVector implementation of [N_VBufSize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufSize).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<sunindextype>)>()
 external int N_VBufSize_ManyVector(N_Vector x, ffi.Pointer<sunindextype> size);
 
+/// The Serial implementation of [N_VBufSize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufSize).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<sunindextype>)>()
 external int N_VBufSize_Serial(N_Vector x, ffi.Pointer<sunindextype> size);
 
+/// This routine unpacks the data in the exchange buffer buf into the vector x.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufUnpack).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufUnpack(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
+/// The ManyVector implementation of [N_VBufUnpack].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufUnpack).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufUnpack_ManyVector(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
+/// The Serial implementation of [N_VBufUnpack].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufUnpack).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufUnpack_Serial(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
+/// Creates a new `N_Vector` of the same type as an existing vector w and sets
+/// the ops field. It does not copy the vector, but rather allocates storage for
+/// the new vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone(N_Vector w);
 
+/// Creates a new `N_Vector` of the same type as an existing vector w and sets
+/// the ops field. It does not allocate storage for the new vector’s data.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty(N_Vector w);
 
 @ffi.Native<ffi.Pointer<N_Vector> Function(ffi.Int, N_Vector)>()
 external ffi.Pointer<N_Vector> N_VCloneEmptyVectorArray(int count, N_Vector w);
 
+/// The ManyVector implementation of [N_VCloneEmpty].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty_ManyVector(N_Vector w);
 
+/// The SensWrapper implementation of [N_VCloneEmpty].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty_SensWrapper(N_Vector w);
 
+/// The Serial implementation of [N_VCloneEmpty].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty_Serial(N_Vector w);
 
+/// Clones an array of `count` `N_Vector` objects, allocating their data arrays
+/// (similar to `N_VClone()`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneVectorArray).
 @ffi.Native<ffi.Pointer<N_Vector> Function(ffi.Int, N_Vector)>()
 external ffi.Pointer<N_Vector> N_VCloneVectorArray(int count, N_Vector w);
 
+/// The ManyVector implementation of [N_VClone].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone_ManyVector(N_Vector w);
 
+/// The SensWrapper implementation of [N_VClone].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone_SensWrapper(N_Vector w);
 
+/// The Serial implementation of [N_VClone].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone_Serial(N_Vector w);
 
+/// Compares the components of the `N_Vector` x to the `sunrealtype` scalar c
+/// and returns an `N_Vector` z such that for all `0\le i< n`,
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare(double c, N_Vector x, N_Vector z);
 
+/// The ManyVector implementation of [N_VCompare].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare_ManyVector(double c, N_Vector x, N_Vector z);
 
+/// The SensWrapper implementation of [N_VCompare].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare_SensWrapper(double c, N_Vector x, N_Vector z);
 
+/// The Serial implementation of [N_VCompare].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare_Serial(double c, N_Vector x, N_Vector z);
 
+/// Sets all components of the `N_Vector` z to `sunrealtype` c:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst(double c, N_Vector z);
 
+/// This routine sets each element in a vector of `n` elements in a vector array
+/// of nv vectors to the same value:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstVectorArray).
 @ffi.Native<SUNErrCode Function(ffi.Int, sunrealtype, ffi.Pointer<N_Vector>)>()
 external int N_VConstVectorArray(
   int nvec,
@@ -9683,6 +15244,10 @@ external int N_VConstVectorArray(
   ffi.Pointer<N_Vector> Z_1d,
 );
 
+/// The ManyVector implementation of [N_VConstVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstVectorArray).
 @ffi.Native<SUNErrCode Function(ffi.Int, sunrealtype, ffi.Pointer<N_Vector>)>()
 external int N_VConstVectorArray_ManyVector(
   int nvecs,
@@ -9690,6 +15255,10 @@ external int N_VConstVectorArray_ManyVector(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The Serial implementation of [N_VConstVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstVectorArray).
 @ffi.Native<SUNErrCode Function(ffi.Int, sunrealtype, ffi.Pointer<N_Vector>)>()
 external int N_VConstVectorArray_Serial(
   int nvecs,
@@ -9697,69 +15266,161 @@ external int N_VConstVectorArray_Serial(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The ManyVector implementation of [N_VConst].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst_ManyVector(double c, N_Vector z);
 
+/// The SensWrapper implementation of [N_VConst].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst_SensWrapper(double c, N_Vector z);
 
+/// The Serial implementation of [N_VConst].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst_Serial(double c, N_Vector z);
 
+/// Performs the following constraint tests based on the values in `c_i`:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMask).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMask(N_Vector c, N_Vector x, N_Vector m);
 
+/// Performs the following constraint tests based on the values in `c_i`:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMaskLocal).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMaskLocal(N_Vector c, N_Vector x, N_Vector m);
 
+/// The ManyVector implementation of [N_VConstrMaskLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMaskLocal).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMaskLocal_ManyVector(N_Vector c, N_Vector x, N_Vector m);
 
+/// The SensWrapper implementation of [N_VConstrMask].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMask).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMask_SensWrapper(N_Vector c, N_Vector x, N_Vector m);
 
+/// The Serial implementation of [N_VConstrMask].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMask).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMask_Serial(N_Vector c, N_Vector x, N_Vector m);
 
+/// This function copies the function pointers in the `ops` structure of `w`
+/// into the `ops` structure of `v`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCopyOps).
 @ffi.Native<SUNErrCode Function(N_Vector, N_Vector)>()
 external int N_VCopyOps(N_Vector w, N_Vector v);
 
+/// Destroys the `N_Vector` v and frees memory allocated for its internal data.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy(N_Vector v);
 
+/// Destroys an array of `count` `N_Vector` objects.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroyVectorArray).
 @ffi.Native<ffi.Void Function(ffi.Pointer<N_Vector>, ffi.Int)>()
 external void N_VDestroyVectorArray(ffi.Pointer<N_Vector> vs_1d, int count);
 
+/// The ManyVector implementation of [N_VDestroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy_ManyVector(N_Vector v);
 
+/// The SensWrapper implementation of [N_VDestroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy_SensWrapper(N_Vector v);
 
+/// The Serial implementation of [N_VDestroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy_Serial(N_Vector v);
 
+/// Sets the `N_Vector` z to be the component-wise ratio of the `N_Vector`
+/// inputs x and y:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv(N_Vector x, N_Vector y, N_Vector z);
 
+/// The ManyVector implementation of [N_VDiv].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv_ManyVector(N_Vector x, N_Vector y, N_Vector z);
 
+/// The SensWrapper implementation of [N_VDiv].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv_SensWrapper(N_Vector x, N_Vector y, N_Vector z);
 
+/// The Serial implementation of [N_VDiv].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv_Serial(N_Vector x, N_Vector y, N_Vector z);
 
+/// Returns the value of the dot-product of the vectors x and y:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProd).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProd(N_Vector x, N_Vector y);
 
+/// This routine computes the MPI task-local portion of the ordinary dot product
+/// of x and y:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProdLocal(N_Vector x, N_Vector y);
 
+/// The ManyVector implementation of [N_VDotProdLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProdLocal_ManyVector(N_Vector x, N_Vector y);
 
+/// This routine computes the dot product of a vector with nv vectors having `n`
+/// elements:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMulti).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -9775,6 +15436,11 @@ external int N_VDotProdMulti(
   ffi.Pointer<sunrealtype> dotprods_1d,
 );
 
+/// This routine combines the MPI task-local portions of the dot product of a
+/// vector `x` with nv vectors:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMultiAllReduce).
 @ffi.Native<SUNErrCode Function(ffi.Int, N_Vector, ffi.Pointer<sunrealtype>)>()
 external int N_VDotProdMultiAllReduce(
   int nvec_total,
@@ -9782,6 +15448,11 @@ external int N_VDotProdMultiAllReduce(
   ffi.Pointer<sunrealtype> sum_1d,
 );
 
+/// This routine computes the MPI task-local portion of the dot product of a
+/// vector `x` with nv vectors `y_j`:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMultiLocal).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -9797,6 +15468,10 @@ external int N_VDotProdMultiLocal(
   ffi.Pointer<sunrealtype> dotprods_1d,
 );
 
+/// The ManyVector implementation of [N_VDotProdMultiLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMultiLocal).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -9812,6 +15487,10 @@ external int N_VDotProdMultiLocal_ManyVector(
   ffi.Pointer<sunrealtype> dotprods,
 );
 
+/// The ManyVector implementation of [N_VDotProdMulti].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMulti).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -9827,6 +15506,10 @@ external int N_VDotProdMulti_ManyVector(
   ffi.Pointer<sunrealtype> dotprods,
 );
 
+/// The Serial implementation of [N_VDotProdMulti].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMulti).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -9842,174 +15525,457 @@ external int N_VDotProdMulti_Serial(
   ffi.Pointer<sunrealtype> dotprods,
 );
 
+/// The SensWrapper implementation of [N_VDotProd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProd).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProd_SensWrapper(N_Vector x, N_Vector y);
 
+/// The Serial implementation of [N_VDotProd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProd).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProd_Serial(N_Vector x, N_Vector y);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the const
+/// operation for vector arrays in the manyvector vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableConstVectorArray_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableConstVectorArray_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the const
+/// operation for vector arrays in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableConstVectorArray_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableConstVectorArray_Serial(N_Vector v, int tf);
 
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableDotProdMultiLocal_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the multiple dot
+/// products fused operation in the manyvector vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableDotProdMulti_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableDotProdMulti_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the multiple dot
+/// products fused operation in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableDotProdMulti_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableDotProdMulti_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) all fused and
+/// vector array operations in the manyvector vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableFusedOps_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableFusedOps_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) all fused and
+/// vector array operations in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableFusedOps_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableFusedOps_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the linear
+/// combination operation for vector arrays in the serial vector. The return
+/// value is a `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearCombinationVectorArray_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearCombinationVectorArray_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the linear
+/// combination fused operation in the manyvector vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearCombination_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearCombination_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the linear
+/// combination fused operation in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearCombination_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearCombination_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the linear sum
+/// operation for vector arrays in the manyvector vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearSumVectorArray_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearSumVectorArray_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the linear sum
+/// operation for vector arrays in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearSumVectorArray_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearSumVectorArray_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the scale and add
+/// a vector array to multiple vector arrays operation in the serial vector. The
+/// return value is a `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleAddMultiVectorArray_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleAddMultiVectorArray_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the scale and add
+/// a vector to multiple vectors fused operation in the manyvector vector. The
+/// return value is a `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleAddMulti_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleAddMulti_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the scale and add
+/// a vector to multiple vectors fused operation in the serial vector. The
+/// return value is a `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleAddMulti_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleAddMulti_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the scale
+/// operation for vector arrays in the manyvector vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleVectorArray_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleVectorArray_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the scale
+/// operation for vector arrays in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleVectorArray_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleVectorArray_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the masked WRMS
+/// norm operation for vector arrays in the manyvector vector. The return value
+/// is a `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormMaskVectorArray_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormMaskVectorArray_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the masked WRMS
+/// norm operation for vector arrays in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormMaskVectorArray_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormMaskVectorArray_Serial(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the WRMS norm
+/// operation for vector arrays in the manyvector vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormVectorArray_ManyVector).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormVectorArray_ManyVector(N_Vector v, int tf);
 
+/// This function enables (`SUNTRUE`) or disables (`SUNFALSE`) the WRMS norm
+/// operation for vector arrays in the serial vector. The return value is a
+/// `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormVectorArray_Serial).
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormVectorArray_Serial(N_Vector v, int tf);
 
+/// This routine frees the generic `N_Vector` object, under the assumption that
+/// any implementation-specific data that was allocated within the underlying
+/// content structure has already been freed. It will additionally test whether
+/// the ops pointer is `NULL`, and, if it is not, it will free it as well.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VFreeEmpty).
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VFreeEmpty(N_Vector v);
 
+/// Returns a pointer to a `sunrealtype` array from the `N_Vector` v. Note that
+/// this assumes that the internal data in the `N_Vector` is a contiguous array
+/// of `sunrealtype` and is accessible from the CPU.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetArrayPointer).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector)>()
 external ffi.Pointer<sunrealtype> N_VGetArrayPointer(N_Vector v);
 
+/// The Serial implementation of [N_VGetArrayPointer].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetArrayPointer).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector)>()
 external ffi.Pointer<sunrealtype> N_VGetArrayPointer_Serial(N_Vector v);
 
+/// Returns the `SUNComm` (which is just an `MPI_Comm` when SUNDIALS is built
+/// with MPI, otherwise it is an `int`) associated with the vector (if
+/// applicable). For MPI-unaware vector implementations, this should return
+/// `SUN_COMM_NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetCommunicator).
 @ffi.Native<SUNComm Function(N_Vector)>()
 external int N_VGetCommunicator(N_Vector v);
 
+/// Returns a device pointer to a `sunrealtype` array from the `N_Vector` `v`.
+/// Note that this assumes that the internal data in `N_Vector` is a contiguous
+/// array of `sunrealtype` and is accessible from the device (e.g., GPU).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetDeviceArrayPointer).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector)>()
 external ffi.Pointer<sunrealtype> N_VGetDeviceArrayPointer(N_Vector v);
 
+/// Returns the global length (number of “active” entries) in the NVECTOR v.
+/// This value should be cumulative across all processes if the vector is used
+/// in a parallel environment. If v contains additional storage, e.g., for
+/// parallel communication, those entries should not be included.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLength).
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLength(N_Vector v);
 
+/// The ManyVector implementation of [N_VGetLength].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLength).
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLength_ManyVector(N_Vector v);
 
+/// The Serial implementation of [N_VGetLength].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLength).
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLength_Serial(N_Vector v);
 
+/// Returns the local length (number of “active” entries) in the NVECTOR v. This
+/// value should be the length of the array returned by `N_VGetArrayPointer()`
+/// or `N_VGetDeviceArrayPointer()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLocalLength).
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLocalLength(N_Vector v);
 
+/// This function returns the overall number of subvectors in the ManyVector
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetNumSubvectors_ManyVector).
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetNumSubvectors_ManyVector(N_Vector v);
 
+/// This function returns the data array pointer for the vec_num subvector from
+/// the NVECTOR array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetSubvectorArrayPointer_ManyVector).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector, sunindextype)>()
 external ffi.Pointer<sunrealtype> N_VGetSubvectorArrayPointer_ManyVector(
   N_Vector v,
   int vec_num,
 );
 
+/// This function returns the local length of the vec_num subvector from the
+/// NVECTOR array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetSubvectorLocalLength_ManyVector).
 @ffi.Native<sunindextype Function(N_Vector, sunindextype)>()
 external int N_VGetSubvectorLocalLength_ManyVector(N_Vector v, int vec_num);
 
+/// This function returns the vec_num subvector from the NVECTOR array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetSubvector_ManyVector).
 @ffi.Native<N_Vector Function(N_Vector, sunindextype)>()
 external N_Vector N_VGetSubvector_ManyVector(N_Vector v, int vec_num);
 
+/// Accesses the `N_Vector` at the location `index` within the `N_Vector` array
+/// `vs`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVecAtIndexVectorArray).
 @ffi.Native<N_Vector Function(ffi.Pointer<N_Vector>, ffi.Int)>()
 external N_Vector N_VGetVecAtIndexVectorArray(
   ffi.Pointer<N_Vector> vs_1d,
   int index,
 );
 
+/// Returns the vector type identifier for the vector `w`. It is used to
+/// determine the vector implementation type (e.g. serial, parallel, …) from the
+/// abstract `N_Vector` interface. Returned values are given in Table 8.1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVectorID).
 @ffi.Native<ffi.UnsignedInt Function(N_Vector)>()
 external int N_VGetVectorID(N_Vector w);
 
+/// The ManyVector implementation of [N_VGetVectorID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVectorID).
 @ffi.Native<ffi.UnsignedInt Function(N_Vector)>()
 external int N_VGetVectorID_ManyVector(N_Vector v);
 
+/// The Serial implementation of [N_VGetVectorID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVectorID).
 @ffi.Native<ffi.UnsignedInt Function(N_Vector)>()
 external int N_VGetVectorID_Serial(N_Vector v);
 
+/// Sets the components of the `N_Vector` z to be the inverses of the components
+/// of the `N_Vector` x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv(N_Vector x, N_Vector z);
 
+/// Sets the components of the `N_Vector` z to be the inverses of the components
+/// of the `N_Vector` x, with prior testing for zero values:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTest).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTest(N_Vector x, N_Vector z);
 
+/// This routine sets the MPI task-local components of the NVECTOR z to be the
+/// inverses of the components of the NVECTOR x, with prior testing for zero
+/// values:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTestLocal).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTestLocal(N_Vector x, N_Vector z);
 
+/// The ManyVector implementation of [N_VInvTestLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTestLocal).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTestLocal_ManyVector(N_Vector x, N_Vector z);
 
+/// The SensWrapper implementation of [N_VInvTest].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTest).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTest_SensWrapper(N_Vector x, N_Vector z);
 
+/// The Serial implementation of [N_VInvTest].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTest).
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTest_Serial(N_Vector x, N_Vector z);
 
+/// The ManyVector implementation of [N_VInv].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv_ManyVector(N_Vector x, N_Vector z);
 
+/// The SensWrapper implementation of [N_VInv].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv_SensWrapper(N_Vector x, N_Vector z);
 
+/// The Serial implementation of [N_VInv].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv_Serial(N_Vector x, N_Vector z);
 
+/// Returns the `l_1` norm of the `N_Vector` x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1Norm).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1Norm(N_Vector x);
 
+/// This routine computes the MPI task-local portion of the `l_1` norm of the
+/// `N_Vector` x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1NormLocal).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1NormLocal(N_Vector x);
 
+/// The ManyVector implementation of [N_VL1NormLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1NormLocal).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1NormLocal_ManyVector(N_Vector x);
 
+/// The SensWrapper implementation of [N_VL1Norm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1Norm).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1Norm_SensWrapper(N_Vector x);
 
+/// The Serial implementation of [N_VL1Norm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1Norm).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1Norm_Serial(N_Vector x);
 
+/// This routine computes the linear combination of nv vectors with `n`
+/// elements:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombination).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10025,6 +15991,11 @@ external int N_VLinearCombination(
   N_Vector z,
 );
 
+/// This routine computes the linear combination of nsum vector arrays
+/// containing nv vectors:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombinationVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10042,6 +16013,10 @@ external int N_VLinearCombinationVectorArray(
   ffi.Pointer<N_Vector> Z_1d,
 );
 
+/// The Serial implementation of [N_VLinearCombinationVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombinationVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10059,6 +16034,10 @@ external int N_VLinearCombinationVectorArray_Serial(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The ManyVector implementation of [N_VLinearCombination].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombination).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10074,6 +16053,10 @@ external int N_VLinearCombination_ManyVector(
   N_Vector z,
 );
 
+/// The Serial implementation of [N_VLinearCombination].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombination).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10089,6 +16072,11 @@ external int N_VLinearCombination_Serial(
   N_Vector z,
 );
 
+/// Performs the operation z = ax + by, where a and b are `sunrealtype` scalars
+/// and x and y are of type `N_Vector`:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -10100,6 +16088,11 @@ external void N_VLinearSum(
   N_Vector z,
 );
 
+/// This routine computes the linear sum of two vector arrays of nv vectors with
+/// `n` elements:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSumVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10119,6 +16112,10 @@ external int N_VLinearSumVectorArray(
   ffi.Pointer<N_Vector> Z_1d,
 );
 
+/// The ManyVector implementation of [N_VLinearSumVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSumVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10138,6 +16135,10 @@ external int N_VLinearSumVectorArray_ManyVector(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The Serial implementation of [N_VLinearSumVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSumVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10157,6 +16158,10 @@ external int N_VLinearSumVectorArray_Serial(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The ManyVector implementation of [N_VLinearSum].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -10168,6 +16173,10 @@ external void N_VLinearSum_ManyVector(
   N_Vector z,
 );
 
+/// The SensWrapper implementation of [N_VLinearSum].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -10179,6 +16188,10 @@ external void N_VLinearSum_SensWrapper(
   N_Vector z,
 );
 
+/// The Serial implementation of [N_VLinearSum].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -10190,6 +16203,11 @@ external void N_VLinearSum_Serial(
   N_Vector z,
 );
 
+/// This function creates and allocates memory for a serial vector with
+/// user-provided data array, v_data.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VMake_Serial).
 @ffi.Native<
   N_Vector Function(sunindextype, ffi.Pointer<sunrealtype>, SUNContext)
 >()
@@ -10199,63 +16217,153 @@ external N_Vector N_VMake_Serial(
   SUNContext sunctx,
 );
 
+/// Returns the value of the `l_{\infty}` norm of the `N_Vector` x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNorm).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNorm(N_Vector x);
 
+/// This routine computes the MPI task-local portion of the maximum norm of the
+/// NVECTOR x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNormLocal).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNormLocal(N_Vector x);
 
+/// The ManyVector implementation of [N_VMaxNormLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNormLocal).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNormLocal_ManyVector(N_Vector x);
 
+/// The SensWrapper implementation of [N_VMaxNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNorm).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNorm_SensWrapper(N_Vector x);
 
+/// The Serial implementation of [N_VMaxNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNorm).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNorm_Serial(N_Vector x);
 
+/// Returns the smallest element of the `N_Vector` x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMin).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMin(N_Vector x);
 
+/// This routine computes the smallest element of the MPI task-local portion of
+/// the NVECTOR x:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinLocal).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMinLocal(N_Vector x);
 
+/// The ManyVector implementation of [N_VMinLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinLocal).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMinLocal_ManyVector(N_Vector x);
 
+/// This routine returns the minimum of the quotients obtained by termwise
+/// dividing the elements of n by the elements in d:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotient).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotient(N_Vector num, N_Vector denom);
 
+/// This routine returns the minimum of the quotients obtained by term-wise
+/// dividing `num_i` by `denom_i`, for all MPI task-local components of the
+/// vectors. A zero element in denom will be skipped. If no such quotients are
+/// found, then the large value `SUN_BIG_REAL` (defined in the header file
+/// `sundials_types.h`) is returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotientLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotientLocal(N_Vector num, N_Vector denom);
 
+/// The ManyVector implementation of [N_VMinQuotientLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotientLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotientLocal_ManyVector(N_Vector num, N_Vector denom);
 
+/// The SensWrapper implementation of [N_VMinQuotient].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotient).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotient_SensWrapper(N_Vector num, N_Vector denom);
 
+/// The Serial implementation of [N_VMinQuotient].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotient).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotient_Serial(N_Vector num, N_Vector denom);
 
+/// The SensWrapper implementation of [N_VMin].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMin).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMin_SensWrapper(N_Vector x);
 
+/// The Serial implementation of [N_VMin].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMin).
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMin_Serial(N_Vector x);
 
+/// This allocates a new generic `N_Vector` object and initializes its content
+/// pointer and the function pointers in the operations structure to `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VNewEmpty).
 @ffi.Native<N_Vector Function(SUNContext)>()
 external N_Vector N_VNewEmpty(SUNContext sunctx);
 
+/// The SensWrapper implementation of [N_VNewEmpty].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VNewEmpty).
 @ffi.Native<N_Vector Function(ffi.Int, SUNContext)>()
 external N_Vector N_VNewEmpty_SensWrapper(int nvecs, SUNContext sunctx);
 
+/// This function creates a new serial `N_Vector` with an empty (`NULL`) data
+/// array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VNewEmpty_Serial).
 @ffi.Native<N_Vector Function(sunindextype, SUNContext)>()
 external N_Vector N_VNewEmpty_Serial(int vec_length, SUNContext sunctx);
 
+/// Creates an array of `count` `N_Vector` objects, the pointers to each are
+/// initialized as `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VNewVectorArray).
 @ffi.Native<ffi.Pointer<N_Vector> Function(ffi.Int, SUNContext)>()
 external ffi.Pointer<N_Vector> N_VNewVectorArray(int count, SUNContext sunctx);
 
+/// This function creates a ManyVector from a set of existing NVECTOR objects.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VNew_ManyVector).
 @ffi.Native<
   N_Vector Function(sunindextype, ffi.Pointer<N_Vector>, SUNContext)
 >()
@@ -10268,24 +16376,55 @@ external N_Vector N_VNew_ManyVector(
 @ffi.Native<N_Vector Function(ffi.Int, N_Vector)>()
 external N_Vector N_VNew_SensWrapper(int count, N_Vector w);
 
+/// This function creates and allocates memory for a serial `N_Vector`. Its only
+/// argument is the vector length.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VNew_Serial).
 @ffi.Native<N_Vector Function(sunindextype, SUNContext)>()
 external N_Vector N_VNew_Serial(int vec_length, SUNContext sunctx);
 
+/// Sets the `N_Vector` z to be the component-wise product of the `N_Vector`
+/// inputs x and y:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd(N_Vector x, N_Vector y, N_Vector z);
 
+/// The ManyVector implementation of [N_VProd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd_ManyVector(N_Vector x, N_Vector y, N_Vector z);
 
+/// The SensWrapper implementation of [N_VProd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd_SensWrapper(N_Vector x, N_Vector y, N_Vector z);
 
+/// The Serial implementation of [N_VProd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd_Serial(N_Vector x, N_Vector y, N_Vector z);
 
+/// Scales the `N_Vector` x by the `sunrealtype` scalar c and returns the result
+/// in z:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale(double c, N_Vector x, N_Vector z);
 
+/// This routine scales and adds one vector to nv vectors with `n` elements:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMulti).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10303,6 +16442,11 @@ external int N_VScaleAddMulti(
   ffi.Pointer<N_Vector> Z_1d,
 );
 
+/// This routine scales and adds a vector array of nv vectors to nsum other
+/// vector arrays:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMultiVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10322,6 +16466,10 @@ external int N_VScaleAddMultiVectorArray(
   ffi.Pointer<ffi.Pointer<N_Vector>> Z_2d,
 );
 
+/// The Serial implementation of [N_VScaleAddMultiVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMultiVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10341,6 +16489,10 @@ external int N_VScaleAddMultiVectorArray_Serial(
   ffi.Pointer<ffi.Pointer<N_Vector>> Z,
 );
 
+/// The ManyVector implementation of [N_VScaleAddMulti].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMulti).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10358,6 +16510,10 @@ external int N_VScaleAddMulti_ManyVector(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The Serial implementation of [N_VScaleAddMulti].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMulti).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10375,6 +16531,11 @@ external int N_VScaleAddMulti_Serial(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// This routine scales each element in a vector of `n` elements in a vector
+/// array of nv vectors by a potentially different constant:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10390,6 +16551,10 @@ external int N_VScaleVectorArray(
   ffi.Pointer<N_Vector> Z_1d,
 );
 
+/// The ManyVector implementation of [N_VScaleVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10405,6 +16570,10 @@ external int N_VScaleVectorArray_ManyVector(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The Serial implementation of [N_VScaleVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10420,33 +16589,69 @@ external int N_VScaleVectorArray_Serial(
   ffi.Pointer<N_Vector> Z,
 );
 
+/// The ManyVector implementation of [N_VScale].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale_ManyVector(double c, N_Vector x, N_Vector z);
 
+/// The SensWrapper implementation of [N_VScale].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale_SensWrapper(double c, N_Vector x, N_Vector z);
 
+/// The Serial implementation of [N_VScale].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale_Serial(double c, N_Vector x, N_Vector z);
 
+/// Replaces the data array pointer in an `N_Vector` with a given array of
+/// `sunrealtype`. Note that this assumes that the internal data in the
+/// `N_Vector` is a contiguous array of `sunrealtype`. This routine is only used
+/// in the interfaces to the dense (serial) linear solver, hence need not exist
+/// in a user-supplied NVECTOR module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetArrayPointer).
 @ffi.Native<ffi.Void Function(ffi.Pointer<sunrealtype>, N_Vector)>()
 external void N_VSetArrayPointer(
   ffi.Pointer<sunrealtype> v_data_1d,
   N_Vector v,
 );
 
+/// The Serial implementation of [N_VSetArrayPointer].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetArrayPointer).
 @ffi.Native<ffi.Void Function(ffi.Pointer<sunrealtype>, N_Vector)>()
 external void N_VSetArrayPointer_Serial(
   ffi.Pointer<sunrealtype> v_data,
   N_Vector v,
 );
 
+/// Replaces the device data array pointer in an `N_Vector` with a given
+/// device-accessible array of `sunrealtype`. Note that this assumes that the
+/// internal data in the `N_Vector` is a contiguous array of `sunrealtype` and
+/// is accessible from the device (e.g., GPU).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetDeviceArrayPointer).
 @ffi.Native<ffi.Void Function(ffi.Pointer<sunrealtype>, N_Vector)>()
 external void N_VSetDeviceArrayPointer(
   ffi.Pointer<sunrealtype> d_vdata_1d,
   N_Vector v,
 );
 
+/// This function sets the data array pointer for the vec_num subvector from the
+/// NVECTOR array.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VSetSubvectorArrayPointer_ManyVector).
 @ffi.Native<
   SUNErrCode Function(ffi.Pointer<sunrealtype>, N_Vector, sunindextype)
 >()
@@ -10456,6 +16661,10 @@ external int N_VSetSubvectorArrayPointer_ManyVector(
   int vec_num,
 );
 
+/// Sets a pointer to `w` at the location `index` within the vector array `vs`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetVecAtIndexVectorArray).
 @ffi.Native<ffi.Void Function(ffi.Pointer<N_Vector>, ffi.Int, N_Vector)>()
 external void N_VSetVecAtIndexVectorArray(
   ffi.Pointer<N_Vector> vs_1d,
@@ -10463,6 +16672,10 @@ external void N_VSetVecAtIndexVectorArray(
   N_Vector w,
 );
 
+/// Returns storage requirements for the `N_Vector` v:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Void Function(
@@ -10477,6 +16690,10 @@ external void N_VSpace(
   ffi.Pointer<sunindextype> liw,
 );
 
+/// The ManyVector implementation of [N_VSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Void Function(
@@ -10491,6 +16708,10 @@ external void N_VSpace_ManyVector(
   ffi.Pointer<sunindextype> liw,
 );
 
+/// The Serial implementation of [N_VSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Void Function(
@@ -10505,30 +16726,70 @@ external void N_VSpace_Serial(
   ffi.Pointer<sunindextype> liw,
 );
 
+/// Returns the weighted Euclidean `l_2` norm of the `N_Vector` x with
+/// `sunrealtype` weight vector w:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm(N_Vector x, N_Vector w);
 
+/// The ManyVector implementation of [N_VWL2Norm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm_ManyVector(N_Vector x, N_Vector w);
 
+/// The SensWrapper implementation of [N_VWL2Norm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm_SensWrapper(N_Vector x, N_Vector w);
 
+/// The Serial implementation of [N_VWL2Norm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm_Serial(N_Vector x, N_Vector w);
 
+/// This routine computes the MPI task-local portion of the weighted squared sum
+/// of the NVECTOR x with weight vector w:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWSqrSumLocal(N_Vector x, N_Vector w);
 
+/// The ManyVector implementation of [N_VWSqrSumLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWSqrSumLocal_ManyVector(N_Vector x, N_Vector w);
 
+/// The Serial implementation of [N_VWSqrSumLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWSqrSumLocal_Serial(N_Vector x, N_Vector w);
 
+/// This routine computes the MPI task-local portion of the weighted squared sum
+/// of the NVECTOR x with weight vector w built using only the elements of x
+/// corresponding to positive elements of the NVECTOR id:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumMaskLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWSqrSumMaskLocal(N_Vector x, N_Vector w, N_Vector id);
 
+/// The ManyVector implementation of [N_VWSqrSumMaskLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumMaskLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWSqrSumMaskLocal_ManyVector(
   N_Vector x,
@@ -10536,15 +16797,35 @@ external double N_VWSqrSumMaskLocal_ManyVector(
   N_Vector id,
 );
 
+/// The Serial implementation of [N_VWSqrSumMaskLocal].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumMaskLocal).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWSqrSumMaskLocal_Serial(N_Vector x, N_Vector w, N_Vector id);
 
+/// Returns the weighted root-mean-square norm of the `N_Vector` x with
+/// (positive) `sunrealtype` weight vector w:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm(N_Vector x, N_Vector w);
 
+/// Returns the weighted root mean square norm of the `N_Vector` x with
+/// `sunrealtype` weight vector w built using only the elements of x
+/// corresponding to positive elements of the `N_Vector` id:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask(N_Vector x, N_Vector w, N_Vector id);
 
+/// This routine computes the masked weighted root mean square norm of each
+/// vector in a vector array:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMaskVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10562,6 +16843,10 @@ external int N_VWrmsNormMaskVectorArray(
   ffi.Pointer<sunrealtype> nrm_1d,
 );
 
+/// The ManyVector implementation of [N_VWrmsNormMaskVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMaskVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10579,6 +16864,10 @@ external int N_VWrmsNormMaskVectorArray_ManyVector(
   ffi.Pointer<sunrealtype> nrm,
 );
 
+/// The Serial implementation of [N_VWrmsNormMaskVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMaskVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10596,9 +16885,17 @@ external int N_VWrmsNormMaskVectorArray_Serial(
   ffi.Pointer<sunrealtype> nrm,
 );
 
+/// The ManyVector implementation of [N_VWrmsNormMask].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask_ManyVector(N_Vector x, N_Vector w, N_Vector id);
 
+/// The SensWrapper implementation of [N_VWrmsNormMask].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask_SensWrapper(
   N_Vector x,
@@ -10606,9 +16903,18 @@ external double N_VWrmsNormMask_SensWrapper(
   N_Vector id,
 );
 
+/// The Serial implementation of [N_VWrmsNormMask].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask_Serial(N_Vector x, N_Vector w, N_Vector id);
 
+/// This routine computes the weighted root mean square norm of each vector in a
+/// vector array:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10624,6 +16930,10 @@ external int N_VWrmsNormVectorArray(
   ffi.Pointer<sunrealtype> nrm_1d,
 );
 
+/// The ManyVector implementation of [N_VWrmsNormVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10639,6 +16949,10 @@ external int N_VWrmsNormVectorArray_ManyVector(
   ffi.Pointer<sunrealtype> nrm,
 );
 
+/// The Serial implementation of [N_VWrmsNormVectorArray].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormVectorArray).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -10654,15 +16968,32 @@ external int N_VWrmsNormVectorArray_Serial(
   ffi.Pointer<sunrealtype> nrm,
 );
 
+/// The ManyVector implementation of [N_VWrmsNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm_ManyVector(N_Vector x, N_Vector w);
 
+/// The SensWrapper implementation of [N_VWrmsNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm_SensWrapper(N_Vector x, N_Vector w);
 
+/// The Serial implementation of [N_VWrmsNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm_Serial(N_Vector x, N_Vector w);
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using the SPRKStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepCreate).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -10680,6 +17011,10 @@ external ffi.Pointer<ffi.Void> SPRKStepCreate(
   SUNContext sunctx,
 );
 
+/// Integrates the ODE over an interval in `t`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
 @ffi.Native<
   ffi.Int Function(
@@ -10698,10 +17033,19 @@ external int SPRKStepEvolve(
   int itask,
 );
 
+/// This function frees the problem memory arkode_mem created by
+/// `SPRKStepCreate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepFree).
 @Deprecated('use ARKodeFree instead')
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void SPRKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
+/// Returns the SPRK method coefficient table currently in use by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentMethod).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ARKodeSPRKTable>)
 >()
@@ -10710,6 +17054,10 @@ external int SPRKStepGetCurrentMethod(
   ffi.Pointer<ARKodeSPRKTable> sprk_storage,
 );
 
+/// Returns the current internal solution reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentState).
 @Deprecated('use ARKodeGetCurrentState instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int SPRKStepGetCurrentState(
@@ -10717,6 +17065,10 @@ external int SPRKStepGetCurrentState(
   ffi.Pointer<N_Vector> state,
 );
 
+/// Returns the integration step size to be attempted on the next internal step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentStep).
 @Deprecated('use ARKodeGetCurrentStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int SPRKStepGetCurrentStep(
@@ -10724,6 +17076,10 @@ external int SPRKStepGetCurrentStep(
   ffi.Pointer<sunrealtype> hcur,
 );
 
+/// Returns the current internal time reached by the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int SPRKStepGetCurrentTime(
@@ -10731,6 +17087,15 @@ external int SPRKStepGetCurrentTime(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Computes the k-th derivative of the function `y` at the time t, i.e.,
+/// `y^{(k)}(t)`, for values of the independent variable satisfying `t_n-h_n \le
+/// t \le t_n`, with `t_n` as current internal time reached, and `h_n` is the
+/// last internal step size successfully used by the solver. A user may access
+/// the values `t_n` and `h_n` via the functions `SPRKStepGetCurrentTime()` and
+/// `SPRKStepGetLastStep()`, respectively.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
@@ -10742,6 +17107,11 @@ external int SPRKStepGetDky(
   N_Vector dky,
 );
 
+/// Returns the integration step size taken on the last successful internal
+/// step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int SPRKStepGetLastStep(
@@ -10749,6 +17119,11 @@ external int SPRKStepGetLastStep(
   ffi.Pointer<sunrealtype> hlast,
 );
 
+/// Returns the number of calls to the user’s right-hand side functions, `f_1`
+/// and `f_2` (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
 @ffi.Native<
   ffi.Int Function(
@@ -10763,6 +17138,10 @@ external int SPRKStepGetNumRhsEvals(
   ffi.Pointer<ffi.Long> nf2,
 );
 
+/// Returns the cumulative number of steps attempted by the solver (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetNumStepAttempts).
 @Deprecated('use ARKodeGetNumStepAttempts instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int SPRKStepGetNumStepAttempts(
@@ -10770,6 +17149,11 @@ external int SPRKStepGetNumStepAttempts(
   ffi.Pointer<ffi.Long> step_attempts,
 );
 
+/// Returns the cumulative number of internal steps taken by the solver (so
+/// far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int SPRKStepGetNumSteps(
@@ -10777,10 +17161,19 @@ external int SPRKStepGetNumSteps(
   ffi.Pointer<ffi.Long> nsteps,
 );
 
+/// Returns the name of the SPRKStep constant corresponding to flag. See ARKODE
+/// Constants.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> SPRKStepGetReturnFlagName(int flag);
 
+/// Returns an array showing which functions were found to have a root.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int SPRKStepGetRootInfo(
@@ -10788,6 +17181,10 @@ external int SPRKStepGetRootInfo(
   ffi.Pointer<ffi.Int> rootsfound,
 );
 
+/// Returns many of the most useful optional outputs in a single call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetStepStats).
 @Deprecated('use ARKodeGetStepStats instead')
 @ffi.Native<
   ffi.Int Function(
@@ -10808,6 +17205,10 @@ external int SPRKStepGetStepStats(
   ffi.Pointer<sunrealtype> tcur,
 );
 
+/// Returns the user data pointer previously set with `SPRKStepSetUserData()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
@@ -10817,6 +17218,11 @@ external int SPRKStepGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+/// Provides required problem specifications and re-initializes the SPRKStep
+/// time-stepper module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10834,6 +17240,11 @@ external int SPRKStepReInit(
   N_Vector y0,
 );
 
+/// Resets the current SPRKStep time-stepper module state to the provided
+/// independent variable value and dependent variable vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepReset).
 @Deprecated('use ARKodeReset instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int SPRKStepReset(
@@ -10842,6 +17253,12 @@ external int SPRKStepReset(
   N_Vector yR,
 );
 
+/// Initializes a rootfinding problem to be solved during the integration of the
+/// ODE system. It must be called after `SPRKStepCreate()`, and before
+/// `SPRKStepEvolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int SPRKStepRootInit(
@@ -10850,10 +17267,18 @@ external int SPRKStepRootInit(
   ARKRootFn g,
 );
 
+/// Resets all optional input parameters to SPRKStep’s original default values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int SPRKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Sets the time step size used within SPRKStep.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int SPRKStepSetFixedStep(
@@ -10861,6 +17286,12 @@ external int SPRKStepSetFixedStep(
   double hfixed,
 );
 
+/// Specifies the degree of the polynomial interpolant used for dense output
+/// (i.e. interpolation of solution output values). Allowed values are between 0
+/// and 5.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetInterpolantDegree(
@@ -10868,6 +17299,12 @@ external int SPRKStepSetInterpolantDegree(
   int degree,
 );
 
+/// Deprecated since version 7.1.0 (ARKODE 6.1.0): This function is now a
+/// wrapper to `ARKodeSetInterpolantType()`, see the documentation for that
+/// function instead.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetInterpolantType(
@@ -10875,6 +17312,12 @@ external int SPRKStepSetInterpolantType(
   int itype,
 );
 
+/// Specifies the maximum number of steps to be taken by the solver in its
+/// attempt to reach the next output time, before SPRKStep will return with an
+/// error.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int SPRKStepSetMaxNumSteps(
@@ -10882,22 +17325,39 @@ external int SPRKStepSetMaxNumSteps(
   int mxsteps,
 );
 
+/// Specifies the SPRK method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetMethod).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKodeSPRKTable)>()
 external int SPRKStepSetMethod(
   ffi.Pointer<ffi.Void> arkode_mem,
   ARKodeSPRKTable sprk_storage,
 );
 
+/// Specifies the SPRK method by its name.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetMethodName).
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int SPRKStepSetMethodName(
   ffi.Pointer<ffi.Void> arkode_mem,
   ffi.Pointer<ffi.Char> method,
 );
 
+/// Disables issuing a warning if some root function appears to be identically
+/// zero at the beginning of the integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int SPRKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
+/// Specifies the order of accuracy for the SPRK integration method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
@@ -10916,6 +17376,10 @@ external int SPRKStepSetPostprocessStepFn(
   ARKPostProcessFn ProcessStep,
 );
 
+/// Specifies the direction of zero-crossings to be located and returned.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int SPRKStepSetRootDirection(
@@ -10923,6 +17387,11 @@ external int SPRKStepSetRootDirection(
   ffi.Pointer<ffi.Int> rootdir,
 );
 
+/// Specifies the value of the independent variable `t` past which the solution
+/// is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int SPRKStepSetStopTime(
@@ -10930,6 +17399,11 @@ external int SPRKStepSetStopTime(
   double tstop,
 );
 
+/// Specifies if compensated summation (and the incremental form) should be used
+/// where applicable.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetUseCompensatedSums).
 @Deprecated('use ARKodeSetUseCompensatedSums instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetUseCompensatedSums(
@@ -10937,6 +17411,11 @@ external int SPRKStepSetUseCompensatedSums(
   int onoff,
 );
 
+/// Specifies the user data block user_data and attaches it to the main SPRKStep
+/// memory block.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int SPRKStepSetUserData(
@@ -10944,6 +17423,10 @@ external int SPRKStepSetUserData(
   ffi.Pointer<ffi.Void> user_data,
 );
 
+/// Logs the error and aborts the program if an error occurred.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNAbortErrHandlerFn).
 @ffi.Native<
   ffi.Void Function(
     ffi.Int,
@@ -10965,12 +17448,35 @@ external void SUNAbortErrHandlerFn(
   SUNContext sunctx,
 );
 
+/// Deallocates the controller C. If this method is not provided by the
+/// implementation, the base class method will free both the content and ops
+/// objects – this should be sufficient unless a controller implementation
+/// performs dynamic memory allocation of its own (note that the
+/// SUNDIALS-provided SUNAdaptController implementations do not need to supply
+/// this routine).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Destroy).
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Destroy(SUNAdaptController C);
 
+/// This routine frees the generic `SUNAdaptController` object, under the
+/// assumption that any implementation-specific data that was allocated within
+/// the underlying content structure has already been freed. It will
+/// additionally test whether the ops pointer is `NULL`, and, if it is not, it
+/// will free it as well.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_DestroyEmpty).
 @ffi.Native<ffi.Void Function(SUNAdaptController)>()
 external void SUNAdaptController_DestroyEmpty(SUNAdaptController C);
 
+/// Estimates a single-rate step size. This routine is required for controllers
+/// of type `SUN_ADAPTCONTROLLER_H`. If this is not provided by the
+/// implementation, the base class method will set `*hnew = h` and return.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStep).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -10988,6 +17494,11 @@ external int SUNAdaptController_EstimateStep(
   ffi.Pointer<sunrealtype> hnew,
 );
 
+/// Estimates a slow step size and a fast tolerance multiplication factor for
+/// two adjacent time scales within a multirate application.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStepTol).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -11011,6 +17522,10 @@ external int SUNAdaptController_EstimateStepTol(
   ffi.Pointer<sunrealtype> tolfacnew,
 );
 
+/// The MRIHTol implementation of [SUNAdaptController_EstimateStepTol].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStepTol).
 @ffi.Native<
   ffi.Int Function(
     SUNAdaptController,
@@ -11034,6 +17549,10 @@ external int SUNAdaptController_EstimateStepTol_MRIHTol(
   ffi.Pointer<sunrealtype> tolfacnew,
 );
 
+/// The ImExGus implementation of [SUNAdaptController_EstimateStep].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStep).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -11051,6 +17570,10 @@ external int SUNAdaptController_EstimateStep_ImExGus(
   ffi.Pointer<sunrealtype> hnew,
 );
 
+/// The Soderlind implementation of [SUNAdaptController_EstimateStep].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStep).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -11068,6 +17591,13 @@ external int SUNAdaptController_EstimateStep_Soderlind(
   ffi.Pointer<sunrealtype> hnew,
 );
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_Soderlind object, set up to replicate Gustafsson’s
+/// explicit controller \[71\], and inserts its default parameters `k_1=0.635`,
+/// `k_2=-0.268`, and `k_3=k_4=k_5=0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_ExpGus).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_ExpGus(SUNContext sunctx);
 
@@ -11087,39 +17617,107 @@ external int SUNAdaptController_GetSlowController_MRIHTol(
   ffi.Pointer<SUNAdaptController> Cslow,
 );
 
+/// Returns the type identifier for the controller C. Returned values are given
+/// in Section §13.1.5
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType(SUNAdaptController C);
 
+/// The ImExGus implementation of [SUNAdaptController_GetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType_ImExGus(SUNAdaptController C);
 
+/// The MRIHTol implementation of [SUNAdaptController_GetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType_MRIHTol(SUNAdaptController C);
 
+/// The Soderlind implementation of [SUNAdaptController_GetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType_Soderlind(SUNAdaptController C);
 
+/// This constructor creates and allocates memory for a
+/// `SUNAdaptController_Soderlind` object, set up to replicate the `H_{0}211`
+/// controller from \[147\], corresponding with the parameters `k_1=0.5`,
+/// `k_2=0.5`, `k_4=-0.5`, and `k_3=k_5=0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H0211).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H0211(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// `SUNAdaptController_Soderlind` object, set up to replicate the `H_{0}321`
+/// controller from \[147\], corresponding with the parameters `k_1=1.25`,
+/// `k_2=0.5`, `k_3=-0.75`, `k_4=0.25`, and `k_5=0.75`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H0321).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H0321(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// `SUNAdaptController_Soderlind` object, set up to replicate the `H211`
+/// controller from \[147\], corresponding with the parameters `k_1=0.25`,
+/// `k_2=0.25`, `k_4=-0.25`, and `k_3=k_5=0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H211).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H211(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_Soderlind object, set up to replicate the `H312`
+/// controller from \[147\], corresponding with the parameters `k_1=0.125`,
+/// `k_2=0.25`, `k_3=0.125`, `k_4=-0.375`, and `k_5=-0.125`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H312).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H312(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_Soderlind object, set up to replicate an I controller,
+/// and inserts its default parameters `k_1=1.0` and `k_2=k_3=k_4=k_5=0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_I).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_I(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_ImExGus object, and inserts its default parameters.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_ImExGus).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_ImExGus(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_Soderlind object, set up to replicate Gustafsson’s
+/// implicit controller \[72\], and inserts its default parameters `k_1=1.93`,
+/// `k_2=-0.95`, `k_4=1`, and `k_3=k_5=0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_ImpGus).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_ImpGus(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_MRIHTol object, and inserts its default parameters.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_MRIHTol).
 @ffi.Native<
   SUNAdaptController Function(
     SUNAdaptController,
@@ -11133,60 +17731,135 @@ external SUNAdaptController SUNAdaptController_MRIHTol(
   SUNContext sunctx,
 );
 
+/// This function allocates a new generic `SUNAdaptController` object and
+/// initializes its content pointer and the function pointers in the operations
+/// structure to `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_NewEmpty).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_NewEmpty(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_Soderlind object, set up to replicate a PI controller,
+/// and inserts its default parameters `k_1=0.8`, `k_2=-0.31`, and
+/// `k_3=k_4=k_5=0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_PI).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_PI(SUNContext sunctx);
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_Soderlind object, set up to replicate a PID controller,
+/// and inserts its default parameters `k_1=0.58`, `k_2=-0.21`, `k_3=0.1`, and
+/// `k_4=k_5=0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_PID).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_PID(SUNContext sunctx);
 
+/// Resets the controller to its initial state, e.g., if it stores a small
+/// number of previous `dsm` or `h` values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset(SUNAdaptController C);
 
+/// The ImExGus implementation of [SUNAdaptController_Reset].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset_ImExGus(SUNAdaptController C);
 
+/// The MRIHTol implementation of [SUNAdaptController_Reset].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
 @ffi.Native<ffi.Int Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset_MRIHTol(SUNAdaptController C);
 
+/// The Soderlind implementation of [SUNAdaptController_Reset].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset_Soderlind(SUNAdaptController C);
 
+/// Sets the controller parameters to their default values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults(SUNAdaptController C);
 
+/// The ImExGus implementation of [SUNAdaptController_SetDefaults].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults_ImExGus(SUNAdaptController C);
 
+/// The MRIHTol implementation of [SUNAdaptController_SetDefaults].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
 @ffi.Native<ffi.Int Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults_MRIHTol(SUNAdaptController C);
 
+/// The Soderlind implementation of [SUNAdaptController_SetDefaults].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults_Soderlind(SUNAdaptController C);
 
+/// Sets an error bias factor for scaling the local error factors. This is
+/// typically used to slightly exaggerate the temporal error during the
+/// estimation process, leading to a more conservative estimated step size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias(SUNAdaptController C, double bias);
 
+/// The ImExGus implementation of [SUNAdaptController_SetErrorBias].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias_ImExGus(
   SUNAdaptController C,
   double bias,
 );
 
+/// The MRIHTol implementation of [SUNAdaptController_SetErrorBias].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
 @ffi.Native<ffi.Int Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias_MRIHTol(
   SUNAdaptController C,
   double bias,
 );
 
+/// The Soderlind implementation of [SUNAdaptController_SetErrorBias].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias_Soderlind(
   SUNAdaptController C,
   double bias,
 );
 
+/// Sets SUNAdaptController options from an array of strings or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetOptions).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -11204,6 +17877,13 @@ external int SUNAdaptController_SetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// This user-callable function provides control over the relevant parameters
+/// above for the explicit Gustafsson controller, setting `k_3 = k_4 = k_5 = 0`.
+/// This should be called before the time integrator is called to evolve the
+/// problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_ExpGus).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_SetParams_ExpGus(
   SUNAdaptController C,
@@ -11211,9 +17891,21 @@ external int SUNAdaptController_SetParams_ExpGus(
   double k2,
 );
 
+/// This user-callable function provides control over the relevant parameters
+/// above for an I controller, setting `k_2 = k_3 = k_4 = k_5 = 0`. This should
+/// be called before the time integrator is called to evolve the problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_I).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetParams_I(SUNAdaptController C, double k1);
 
+/// This user-callable function provides control over the relevant parameters
+/// above. This should be called before the time integrator is called to evolve
+/// the problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_ImExGus).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -11231,6 +17923,13 @@ external int SUNAdaptController_SetParams_ImExGus(
   double k2i,
 );
 
+/// This user-callable function provides control over the relevant parameters
+/// above for the implicit Gustafsson controller, setting `k_4 = 1` and `k_3 =
+/// k_5 = 0`. This should be called before the time integrator is called to
+/// evolve the problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_ImpGus).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_SetParams_ImpGus(
   SUNAdaptController C,
@@ -11238,6 +17937,13 @@ external int SUNAdaptController_SetParams_ImpGus(
   double k2,
 );
 
+/// This user-callable function provides control over the relevant parameters
+/// above. This should be called before the time integrator is called to evolve
+/// the problem. If any argument is outside the allowable range, that parameter
+/// will be reset to its default value.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_MRIHTol).
 @ffi.Native<
   SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype, sunrealtype)
 >()
@@ -11248,6 +17954,12 @@ external int SUNAdaptController_SetParams_MRIHTol(
   double inner_max_tolfac,
 );
 
+/// This user-callable function provides control over the relevant parameters
+/// above for a PI controller, setting `k_3 = k_4 = k_5 = 0`. This should be
+/// called before the time integrator is called to evolve the problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_PI).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_SetParams_PI(
   SUNAdaptController C,
@@ -11255,6 +17967,12 @@ external int SUNAdaptController_SetParams_PI(
   double k2,
 );
 
+/// This user-callable function provides control over the relevant parameters
+/// above for a PID controller, setting `k_4 = k_5 = 0`. This should be called
+/// before the time integrator is called to evolve the problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_PID).
 @ffi.Native<
   SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype, sunrealtype)
 >()
@@ -11265,6 +17983,12 @@ external int SUNAdaptController_SetParams_PID(
   double k3,
 );
 
+/// This user-callable function provides control over the relevant parameters
+/// above. This should be called before the time integrator is called to evolve
+/// the problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_Soderlind).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -11284,9 +18008,19 @@ external int SUNAdaptController_SetParams_Soderlind(
   double k5,
 );
 
+/// This constructor creates and allocates memory for a
+/// SUNAdaptController_Soderlind object, and inserts its default parameters.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Soderlind).
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_Soderlind(SUNContext sunctx);
 
+/// Informative routine that returns the memory requirements of the
+/// `SUNAdaptController` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -11301,6 +18035,10 @@ external int SUNAdaptController_Space(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The ImExGus implementation of [SUNAdaptController_Space].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -11315,6 +18053,10 @@ external int SUNAdaptController_Space_ImExGus(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The MRIHTol implementation of [SUNAdaptController_Space].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   ffi.Int Function(
@@ -11329,6 +18071,10 @@ external int SUNAdaptController_Space_MRIHTol(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The Soderlind implementation of [SUNAdaptController_Space].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -11343,6 +18089,14 @@ external int SUNAdaptController_Space_Soderlind(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// Notifies a controller of type `SUN_ADAPTCONTROLLER_H` that a successful time
+/// step was taken with stepsize h and local error factor dsm, indicating that
+/// these can be saved for subsequent controller functions. This is typically
+/// relevant for controllers that store a history of either step sizes or error
+/// estimates for performing the estimation process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateH).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_UpdateH(
   SUNAdaptController C,
@@ -11350,6 +18104,10 @@ external int SUNAdaptController_UpdateH(
   double dsm,
 );
 
+/// The ImExGus implementation of [SUNAdaptController_UpdateH].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateH).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_UpdateH_ImExGus(
   SUNAdaptController C,
@@ -11357,6 +18115,10 @@ external int SUNAdaptController_UpdateH_ImExGus(
   double dsm,
 );
 
+/// The Soderlind implementation of [SUNAdaptController_UpdateH].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateH).
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_UpdateH_Soderlind(
   SUNAdaptController C,
@@ -11364,6 +18126,16 @@ external int SUNAdaptController_UpdateH_Soderlind(
   double dsm,
 );
 
+/// Notifies a controller of type `SUN_ADAPTCONTROLLER_MRI_H_TOL` that a
+/// successful time step was taken with slow stepsize `H` and fast relative
+/// tolerance factor `tolfac`, and that the step had slow and fast local error
+/// factors `DSM` and `dsm`, indicating that these can be saved for subsequent
+/// controller functions. This is typically relevant for controllers that store
+/// a history of either step sizes or error estimates for performing the
+/// estimation process.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateMRIHTol).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -11381,6 +18153,10 @@ external int SUNAdaptController_UpdateMRIHTol(
   double dsm,
 );
 
+/// The MRIHTol implementation of [SUNAdaptController_UpdateMRIHTol].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateMRIHTol).
 @ffi.Native<
   ffi.Int Function(
     SUNAdaptController,
@@ -11398,6 +18174,11 @@ external int SUNAdaptController_UpdateMRIHTol_MRIHTol(
   double dsm,
 );
 
+/// Creates a new `SUNAdjointCheckpointScheme` object that checkpoints at a
+/// fixed interval.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_Create_Fixed).
 @ffi.Native<
   SUNErrCode Function(
     ffi.UnsignedInt,
@@ -11419,6 +18200,10 @@ external int SUNAdjointCheckpointScheme_Create_Fixed(
   ffi.Pointer<SUNAdjointCheckpointScheme> check_scheme_ptr,
 );
 
+/// Destroys (deallocates) the SUNAdjointCheckpointScheme object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_Destroy).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNAdjointCheckpointScheme>)>()
 external int SUNAdjointCheckpointScheme_Destroy(
   ffi.Pointer<SUNAdjointCheckpointScheme> arg0,
@@ -11429,6 +18214,12 @@ external int SUNAdjointCheckpointScheme_Destroy_Fixed(
   ffi.Pointer<SUNAdjointCheckpointScheme> check_scheme_ptr,
 );
 
+/// Enables or disables dense checkpointing (checkpointing every step/stage).
+/// When dense checkpointing is disabled, the checkpointing interval that was
+/// set when the object was created is restored.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_EnableDense).
 @ffi.Native<SUNErrCode Function(SUNAdjointCheckpointScheme, ffi.Int)>()
 external int SUNAdjointCheckpointScheme_EnableDense(
   SUNAdjointCheckpointScheme check_scheme,
@@ -11441,6 +18232,11 @@ external int SUNAdjointCheckpointScheme_EnableDense_Fixed(
   int on_or_off,
 );
 
+/// This function retrieves the member data (content) pointer from a
+/// `SUNAdjointCheckpointScheme` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_GetContent).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11452,6 +18248,10 @@ external int SUNAdjointCheckpointScheme_GetContent(
   ffi.Pointer<ffi.Pointer<ffi.Void>> content,
 );
 
+/// Inserts the vector as the checkpoint for (step_num, stage_num).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_InsertVector).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11486,6 +18286,10 @@ external int SUNAdjointCheckpointScheme_InsertVector_Fixed(
   N_Vector state,
 );
 
+/// Loads the checkpointed vector for (step_num, stage_num).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_LoadVector).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11524,6 +18328,10 @@ external int SUNAdjointCheckpointScheme_LoadVector_Fixed(
   ffi.Pointer<sunrealtype> tout,
 );
 
+/// Determines if the (step_num, stage_num) should be checkpointed or not.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_NeedsSaving).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11558,6 +18366,10 @@ external int SUNAdjointCheckpointScheme_NeedsSaving_Fixed(
   ffi.Pointer<ffi.Int> yes_or_no,
 );
 
+/// sunctx – The SUNDIALS simulation context
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_NewEmpty).
 @ffi.Native<
   SUNErrCode Function(SUNContext, ffi.Pointer<SUNAdjointCheckpointScheme>)
 >()
@@ -11566,6 +18378,11 @@ external int SUNAdjointCheckpointScheme_NewEmpty(
   ffi.Pointer<SUNAdjointCheckpointScheme> arg1,
 );
 
+/// This function attaches a member data (content) pointer to a
+/// `SUNAdjointCheckpointScheme` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetContent).
 @ffi.Native<
   SUNErrCode Function(SUNAdjointCheckpointScheme, ffi.Pointer<ffi.Void>)
 >()
@@ -11574,6 +18391,11 @@ external int SUNAdjointCheckpointScheme_SetContent(
   ffi.Pointer<ffi.Void> content,
 );
 
+/// This function attaches a `SUNAdjointCheckpointSchemeDestroyFn` function to a
+/// `SUNAdjointCheckpointScheme` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetDestroyFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11585,6 +18407,11 @@ external int SUNAdjointCheckpointScheme_SetDestroyFn(
   SUNAdjointCheckpointSchemeDestroyFn arg1,
 );
 
+/// This function attaches a `SUNAdjointCheckpointSchemeEnableDenseFn` function
+/// to a `SUNAdjointCheckpointScheme` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetEnableDenseFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11596,6 +18423,11 @@ external int SUNAdjointCheckpointScheme_SetEnableDenseFn(
   SUNAdjointCheckpointSchemeEnableDenseFn arg1,
 );
 
+/// This function attaches a `SUNAdjointCheckpointSchemeInsertVectorFn` function
+/// to a `SUNAdjointCheckpointScheme` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetInsertVectorFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11607,6 +18439,11 @@ external int SUNAdjointCheckpointScheme_SetInsertVectorFn(
   SUNAdjointCheckpointSchemeInsertVectorFn arg1,
 );
 
+/// This function attaches a `SUNAdjointCheckpointSchemeLoadVectorFn` function
+/// to a `SUNAdjointCheckpointScheme` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetLoadVectorFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11618,6 +18455,11 @@ external int SUNAdjointCheckpointScheme_SetLoadVectorFn(
   SUNAdjointCheckpointSchemeLoadVectorFn arg1,
 );
 
+/// This function attaches a `SUNAdjointCheckpointSchemeNeedsSavingFn` function
+/// to a `SUNAdjointCheckpointScheme` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetNeedsSavingFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -11629,6 +18471,10 @@ external int SUNAdjointCheckpointScheme_SetNeedsSavingFn(
   SUNAdjointCheckpointSchemeNeedsSavingFn arg1,
 );
 
+/// Creates the `SUNAdjointStepper` object needed to solve the adjoint problem.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_Create).
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -11659,6 +18505,10 @@ external int SUNAdjointStepper_Create(
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNAdjointStepper>)>()
 external int SUNAdjointStepper_Destroy(ffi.Pointer<SUNAdjointStepper> arg0);
 
+/// Integrates the adjoint system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_Evolve).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -11674,6 +18524,11 @@ external int SUNAdjointStepper_Evolve(
   ffi.Pointer<sunrealtype> tret,
 );
 
+/// Retrieves the number of recomputation steps (in the forward direction)
+/// performed by the adjoint stepper.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_GetNumRecompute).
 @ffi.Native<
   SUNErrCode Function(SUNAdjointStepper, ffi.Pointer<suncountertype>)
 >()
@@ -11682,6 +18537,10 @@ external int SUNAdjointStepper_GetNumRecompute(
   ffi.Pointer<suncountertype> num_recompute,
 );
 
+/// Retrieves the number of steps taken by the adjoint stepper.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_GetNumSteps).
 @ffi.Native<
   SUNErrCode Function(SUNAdjointStepper, ffi.Pointer<suncountertype>)
 >()
@@ -11690,6 +18549,10 @@ external int SUNAdjointStepper_GetNumSteps(
   ffi.Pointer<suncountertype> num_steps,
 );
 
+/// Evolves the adjoint system backwards one step.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_OneStep).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -11705,6 +18568,10 @@ external int SUNAdjointStepper_OneStep(
   ffi.Pointer<sunrealtype> tret,
 );
 
+/// Reinitializes the adjoint stepper to solve a new problem of the same size.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_ReInit).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -11722,6 +18589,11 @@ external int SUNAdjointStepper_ReInit(
   N_Vector sf,
 );
 
+/// Evolves the forward system in time from (`start_idx`, `t0`) to (`stop_idx`,
+/// `tf`) with dense checkpointing.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_RecomputeFwd).
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -11739,17 +18611,36 @@ external int SUNAdjointStepper_RecomputeFwd(
   double tf,
 );
 
+/// Sets the user data pointer.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_SetUserData).
 @ffi.Native<SUNErrCode Function(SUNAdjointStepper, ffi.Pointer<ffi.Void>)>()
 external int SUNAdjointStepper_SetUserData(
   SUNAdjointStepper arg0,
   ffi.Pointer<ffi.Void> user_data,
 );
 
+/// This constructor function creates and allocates memory for a banded
+/// `SUNMatrix`. Its arguments are the matrix size, `N`, and the upper and lower
+/// half-bandwidths of the matrix, `mu` and `ml`. The stored upper bandwidth is
+/// set to `mu+ml` to accommodate subsequent factorization in the SUNLINSOL_BAND
+/// and SUNLINSOL_LAPACKBAND modules.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix).
 @ffi.Native<
   SUNMatrix Function(sunindextype, sunindextype, sunindextype, SUNContext)
 >()
 external SUNMatrix SUNBandMatrix(int N, int mu, int ml, SUNContext sunctx);
 
+/// This constructor function creates and allocates memory for a banded
+/// `SUNMatrix`. Its arguments are the matrix size, `N`, the upper and lower
+/// half-bandwidths of the matrix, `mu` and `ml`, and the stored upper
+/// bandwidth, `smu`. When creating a band `SUNMatrix`, this value should be
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrixStorage).
 @ffi.Native<
   SUNMatrix Function(
     sunindextype,
@@ -11767,33 +18658,79 @@ external SUNMatrix SUNBandMatrixStorage(
   SUNContext sunctx,
 );
 
+/// This function returns a pointer to the cols array for the band `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Cols).
 @ffi.Native<ffi.Pointer<ffi.Pointer<sunrealtype>> Function(SUNMatrix)>()
 external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNBandMatrix_Cols(SUNMatrix A);
 
+/// This function returns a pointer to the diagonal entry of the j-th column of
+/// the banded `SUNMatrix`. The resulting pointer should be indexed over the
+/// range `-mu` to `ml`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Column).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix, sunindextype)>()
 external ffi.Pointer<sunrealtype> SUNBandMatrix_Column(SUNMatrix A, int j);
 
+/// This function returns the number of columns in the banded `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Columns).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_Columns(SUNMatrix A);
 
+/// This function returns a pointer to the data array for the banded
+/// `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Data).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix)>()
 external ffi.Pointer<sunrealtype> SUNBandMatrix_Data(SUNMatrix A);
 
+/// This function returns the length of the data array for the banded
+/// `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_LData).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_LData(SUNMatrix A);
 
+/// This function returns the length of the leading dimension of the banded
+/// `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_LDim).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_LDim(SUNMatrix A);
 
+/// This function returns the lower half-bandwidth for the banded `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_LowerBandwidth).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_LowerBandwidth(SUNMatrix A);
 
+/// This function returns the number of rows in the banded `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Rows).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_Rows(SUNMatrix A);
 
+/// This function returns the stored upper half-bandwidth of the banded
+/// `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_StoredUpperBandwidth).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_StoredUpperBandwidth(SUNMatrix A);
 
+/// This function returns the upper half-bandwidth of the banded `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_UpperBandwidth).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_UpperBandwidth(SUNMatrix A);
 
@@ -11818,36 +18755,78 @@ external int SUNClassicalGS(
   ffi.Pointer<N_Vector> vtemp_1d,
 );
 
+/// Clears the entire error handler stack. After doing this it is important to
+/// push an error handler onto the stack with `SUNContext_PushErrHandler`
+/// otherwise errors will be ignored.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_ClearErrHandlers).
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_ClearErrHandlers(SUNContext sunctx);
 
+/// Creates a `SUNContext` object associated with the thread of execution. The
+/// data of the `SUNContext` class is private.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_Create).
 @ffi.Native<SUNErrCode Function(SUNComm, ffi.Pointer<SUNContext>)>()
 external int SUNContext_Create(int comm, ffi.Pointer<SUNContext> sunctx_out);
 
+/// Frees the `SUNContext` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_Free).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNContext>)>()
 external int SUNContext_Free(ffi.Pointer<SUNContext> ctx);
 
+/// Gets the last error code set by a SUNDIALS function call. The function then
+/// resets the last error code to SUN_SUCCESS.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_GetLastError).
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_GetLastError(SUNContext sunctx);
 
+/// Gets the `SUNLogger` object associated with the `SUNContext` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_GetLogger).
 @ffi.Native<SUNErrCode Function(SUNContext, ffi.Pointer<SUNLogger>)>()
 external int SUNContext_GetLogger(
   SUNContext sunctx,
   ffi.Pointer<SUNLogger> logger,
 );
 
+/// Gets the `SUNProfiler` object associated with the `SUNContext` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_GetProfiler).
 @ffi.Native<SUNErrCode Function(SUNContext, ffi.Pointer<SUNProfiler>)>()
 external int SUNContext_GetProfiler(
   SUNContext sunctx,
   ffi.Pointer<SUNProfiler> profiler,
 );
 
+/// Gets the last error code set by a SUNDIALS function call. The function does
+/// not reset the last error code to SUN_SUCCESS.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_PeekLastError).
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_PeekLastError(SUNContext sunctx);
 
+/// Pops the last `SUNErrHandlerFn` off of the error handler stack.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_PopErrHandler).
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_PopErrHandler(SUNContext sunctx);
 
+/// Pushes a new `SUNErrHandlerFn` onto the error handler stack so that it is
+/// called when an error occurs inside of SUNDIALS.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_PushErrHandler).
 @ffi.Native<
   SUNErrCode Function(SUNContext, SUNErrHandlerFn, ffi.Pointer<ffi.Void>)
 >()
@@ -11857,15 +18836,32 @@ external int SUNContext_PushErrHandler(
   ffi.Pointer<ffi.Void> err_user_data,
 );
 
+/// Sets the `SUNLogger` object associated with the `SUNContext` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_SetLogger).
 @ffi.Native<SUNErrCode Function(SUNContext, SUNLogger)>()
 external int SUNContext_SetLogger(SUNContext sunctx, SUNLogger logger);
 
+/// Sets the `SUNProfiler` object associated with the `SUNContext` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_SetProfiler).
 @ffi.Native<SUNErrCode Function(SUNContext, SUNProfiler)>()
 external int SUNContext_SetProfiler(SUNContext sunctx, SUNProfiler profiler);
 
+/// This routine fills a string with SUNDIALS version information.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/version_information_link.html#c.SUNDIALSGetVersion).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<ffi.Char>, ffi.Int)>()
 external int SUNDIALSGetVersion(ffi.Pointer<ffi.Char> version, int len);
 
+/// This routine sets integers for the SUNDIALS major, minor, and patch release
+/// numbers and fills a string with the release label if applicable.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/version_information_link.html#c.SUNDIALSGetVersionNumber).
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<ffi.Int>,
@@ -11883,24 +18879,57 @@ external int SUNDIALSGetVersionNumber(
   int len,
 );
 
+/// This constructor function creates and allocates memory for a dense
+/// `SUNMatrix`. Its arguments are the number of rows, `M`, and columns, `N`,
+/// for the dense matrix.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix).
 @ffi.Native<SUNMatrix Function(sunindextype, sunindextype, SUNContext)>()
 external SUNMatrix SUNDenseMatrix(int M, int N, SUNContext sunctx);
 
+/// This function returns a pointer to the cols array for the dense `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Cols).
 @ffi.Native<ffi.Pointer<ffi.Pointer<sunrealtype>> Function(SUNMatrix)>()
 external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNDenseMatrix_Cols(SUNMatrix A);
 
+/// This function returns a pointer to the first entry of the jth column of the
+/// dense `SUNMatrix`. The resulting pointer should be indexed over the range
+/// `0` to `M-1`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Column).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix, sunindextype)>()
 external ffi.Pointer<sunrealtype> SUNDenseMatrix_Column(SUNMatrix A, int j);
 
+/// This function returns the number of columns in the dense `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Columns).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNDenseMatrix_Columns(SUNMatrix A);
 
+/// This function returns a pointer to the data array for the dense `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Data).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix)>()
 external ffi.Pointer<sunrealtype> SUNDenseMatrix_Data(SUNMatrix A);
 
+/// This function returns the length of the data array for the dense
+/// `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_LData).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNDenseMatrix_LData(SUNMatrix A);
 
+/// This function returns the number of rows in the dense `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Rows).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNDenseMatrix_Rows(SUNMatrix A);
 
@@ -12350,14 +19379,28 @@ external ffi.Pointer<ffi.Int> SUNDlsMat_newIntArray(int n);
 @ffi.Native<ffi.Pointer<sunrealtype> Function(sunindextype)>()
 external ffi.Pointer<sunrealtype> SUNDlsMat_newRealArray(int m);
 
+/// Frees memory allocated by the dominant eigenvalue estimator.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Destroy).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNDomEigEstimator>)>()
 external int SUNDomEigEstimator_Destroy(ffi.Pointer<SUNDomEigEstimator> DEEptr);
 
+/// The Power implementation of [SUNDomEigEstimator_Destroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Destroy).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNDomEigEstimator>)>()
 external int SUNDomEigEstimator_Destroy_Power(
   ffi.Pointer<SUNDomEigEstimator> DEEptr,
 );
 
+/// This required function estimates the dominant eigenvalue, `\lambda_{\max} =
+/// \lambda_{R} + \lambda_{I}i` such that `|\lambda| = \max\{|\lambda_i| : A
+/// \vec{v_i} = \lambda_i \vec{v_i}, \ \vec{v_i} \neq \vec{0} \}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Estimate).
 @ffi.Native<
   SUNErrCode Function(
     SUNDomEigEstimator,
@@ -12371,6 +19414,10 @@ external int SUNDomEigEstimator_Estimate(
   ffi.Pointer<sunrealtype> lambdaI,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_Estimate].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Estimate).
 @ffi.Native<
   SUNErrCode Function(
     SUNDomEigEstimator,
@@ -12384,66 +19431,130 @@ external int SUNDomEigEstimator_Estimate_Power(
   ffi.Pointer<sunrealtype> lambdaI,
 );
 
+/// This routine frees the `SUNDomEigEstimator` object, under the assumption
+/// that any implementation-specific data that was allocated within the
+/// underlying content structure has already been freed. It will additionally
+/// test whether the ops pointer is `NULL`, and, if it is not, it will free it
+/// as well.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_FreeEmpty).
 @ffi.Native<ffi.Void Function(SUNDomEigEstimator)>()
 external void SUNDomEigEstimator_FreeEmpty(SUNDomEigEstimator DEE);
 
+/// This optional routine should return the number of calls to the `SUNATimesFn`
+/// function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumATimesCalls).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumATimesCalls(
   SUNDomEigEstimator DEE,
   ffi.Pointer<ffi.Long> num_ATimes,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_GetNumATimesCalls].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumATimesCalls).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumATimesCalls_Power(
   SUNDomEigEstimator DEE,
   ffi.Pointer<ffi.Long> num_ATimes,
 );
 
+/// This optional routine should return the number of estimator iterations
+/// performed in the most-recent call to `SUNDomEigEstimator_Estimate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumIters).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumIters(
   SUNDomEigEstimator DEE,
   ffi.Pointer<ffi.Long> num_iters,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_GetNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumIters).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumIters_Power(
   SUNDomEigEstimator DEE,
   ffi.Pointer<ffi.Long> num_iters,
 );
 
+/// This optional routine should return the number of calls to the `SUNRhsFn`
+/// function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumRhsEvals).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumRhsEvals(
   SUNDomEigEstimator DEE,
   ffi.Pointer<ffi.Long> num_rhs_evals,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_GetNumRhsEvals].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumRhsEvals).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumRhsEvals_Power(
   SUNDomEigEstimator DEE,
   ffi.Pointer<ffi.Long> num_rhs_evals,
 );
 
+/// This optional routine should return the final residual from the most-recent
+/// call to `SUNDomEigEstimator_Estimate()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetRes).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<sunrealtype>)>()
 external int SUNDomEigEstimator_GetRes(
   SUNDomEigEstimator DEE,
   ffi.Pointer<sunrealtype> res,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_GetRes].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetRes).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<sunrealtype>)>()
 external int SUNDomEigEstimator_GetRes_Power(
   SUNDomEigEstimator DEE,
   ffi.Pointer<sunrealtype> res,
 );
 
+/// This optional function performs dominant eigenvalue estimator initialization
+/// (assuming that all estimator-specific options have been set).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Initialize).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator)>()
 external int SUNDomEigEstimator_Initialize(SUNDomEigEstimator DEE);
 
+/// The Power implementation of [SUNDomEigEstimator_Initialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Initialize).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator)>()
 external int SUNDomEigEstimator_Initialize_Power(SUNDomEigEstimator DEE);
 
+/// This function allocates a new `SUNDomEigEstimator` object and initializes
+/// its content pointer and the function pointers in the operations structure to
+/// `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_NewEmpty).
 @ffi.Native<SUNDomEigEstimator Function(SUNContext)>()
 external SUNDomEigEstimator SUNDomEigEstimator_NewEmpty(SUNContext sunctx);
 
+/// This constructor function creates and allocates memory for the Power
+/// iteration implementation of a `SUNDomEigEstimator`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Power).
 @ffi.Native<
   SUNDomEigEstimator Function(N_Vector, ffi.Long, sunrealtype, SUNContext)
 >()
@@ -12454,6 +19565,12 @@ external SUNDomEigEstimator SUNDomEigEstimator_Power(
   SUNContext sunctx,
 );
 
+/// This optional function provides a `SUNATimesFn` function for performing
+/// matrix-vector products, as well as a `void*` pointer to a data structure
+/// used by this routine, to the dominant eigenvalue estimator.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12463,6 +19580,10 @@ external int SUNDomEigEstimator_SetATimes(
   SUNATimesFn ATimes,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_SetATimes].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12472,48 +19593,84 @@ external int SUNDomEigEstimator_SetATimes_Power(
   SUNATimesFn ATimes,
 );
 
+/// This optional routine sets the initial vector guess to start with.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetInitialGuess).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, N_Vector)>()
 external int SUNDomEigEstimator_SetInitialGuess(
   SUNDomEigEstimator DEE,
   N_Vector q,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_SetInitialGuess].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetInitialGuess).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, N_Vector)>()
 external int SUNDomEigEstimator_SetInitialGuess_Power(
   SUNDomEigEstimator DEE,
   N_Vector q,
 );
 
+/// This routine informs the Power iteration that the dominant eigenvalue is
+/// real-valued, so that the complex projection described in Section §12.4 can
+/// be omitted.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetIsReal_Power).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Int)>()
 external int SUNDomEigEstimator_SetIsReal_Power(
   SUNDomEigEstimator DEE,
   int real,
 );
 
+/// This optional routine sets the maximum number of iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetMaxIters).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Long)>()
 external int SUNDomEigEstimator_SetMaxIters(
   SUNDomEigEstimator DEE,
   int max_iters,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_SetMaxIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetMaxIters).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Long)>()
 external int SUNDomEigEstimator_SetMaxIters_Power(
   SUNDomEigEstimator DEE,
   int max_iters,
 );
 
+/// This optional routine sets the number of preprocessing matrix-vector
+/// multiplications, performed at the beginning of each
+/// `SUNDomEigEstimator_Estimate()` evaluation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetNumPreprocessIters).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Int)>()
 external int SUNDomEigEstimator_SetNumPreprocessIters(
   SUNDomEigEstimator DEE,
   int num_iters,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_SetNumPreprocessIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetNumPreprocessIters).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Int)>()
 external int SUNDomEigEstimator_SetNumPreprocessIters_Power(
   SUNDomEigEstimator DEE,
   int num_iters,
 );
 
+/// Sets SUNDomEigEstimator options from an array of strings or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetOptions).
 @ffi.Native<
   SUNErrCode Function(
     SUNDomEigEstimator,
@@ -12531,15 +19688,32 @@ external int SUNDomEigEstimator_SetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// This optional routine sets the estimator’s relative tolerance.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRelTol).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype)>()
 external int SUNDomEigEstimator_SetRelTol(SUNDomEigEstimator DEE, double tol);
 
+/// This routine sets the relative tolerance used by the Power iteration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRelTol_Power).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype)>()
 external int SUNDomEigEstimator_SetRelTol_Power(
   SUNDomEigEstimator DEE,
   double tol,
 );
 
+/// For applications that do not provide a `SUNATimesFn` function to
+/// `SUNDomEigEstimator_SetATimes()`, the action of this matrix-vector product
+/// may be approximated internally. If the matrix corresponds with the Jacobian
+/// of a vector-valued function, `A = \frac{\partial f_{RHS}}{\partial y}(t,y)`,
+/// then the function `f_{RHS}` may optionally be input via this routine, and
+/// the Jacobian-vector products will be approximated as
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhs).
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNRhsFn)
 >()
@@ -12549,6 +19723,11 @@ external int SUNDomEigEstimator_SetRhs(
   SUNRhsFn RHSfn,
 );
 
+/// This optional function sets the linearization point for the right-hand side
+/// function when using `SUNDomEigEstimator_SetRhs()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhsLinearizationPoint).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype, N_Vector)>()
 external int SUNDomEigEstimator_SetRhsLinearizationPoint(
   SUNDomEigEstimator DEE,
@@ -12556,6 +19735,10 @@ external int SUNDomEigEstimator_SetRhsLinearizationPoint(
   N_Vector v,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_SetRhsLinearizationPoint].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhsLinearizationPoint).
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype, N_Vector)>()
 external int SUNDomEigEstimator_SetRhsLinearizationPoint_Power(
   SUNDomEigEstimator DEE,
@@ -12563,6 +19746,10 @@ external int SUNDomEigEstimator_SetRhsLinearizationPoint_Power(
   N_Vector v,
 );
 
+/// The Power implementation of [SUNDomEigEstimator_SetRhs].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhs).
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNRhsFn)
 >()
@@ -12588,6 +19775,10 @@ external int SUNErrHandler_Create(
 @ffi.Native<ffi.Void Function(ffi.Pointer<SUNErrHandler>)>()
 external void SUNErrHandler_Destroy(ffi.Pointer<SUNErrHandler> eh);
 
+/// Returns a message describing the error code.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNGetErrMsg).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(SUNErrCode)>()
 external ffi.Pointer<ffi.Char> SUNGetErrMsg(int code);
 
@@ -12611,186 +19802,448 @@ external void SUNGlobalFallbackErrHandler(
 @ffi.Native<ffi.Int Function(ffi.Int, ffi.Int)>()
 external int SUNIpowerI(int base, int exponent);
 
+/// Frees memory allocated by the linear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree(SUNLinearSolver S);
 
+/// This routine frees the generic `SUNLinearSolver` object, under the
+/// assumption that any implementation-specific data that was allocated within
+/// the underlying content structure has already been freed. It will
+/// additionally test whether the ops pointer is `NULL`, and, if it is not, it
+/// will free it as well.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFreeEmpty).
 @ffi.Native<ffi.Void Function(SUNLinearSolver)>()
 external void SUNLinSolFreeEmpty(SUNLinearSolver S);
 
+/// The Band implementation of [SUNLinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_Band(SUNLinearSolver S);
 
+/// The Dense implementation of [SUNLinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_Dense(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPTFQMR(SUNLinearSolver S);
 
+/// Returns a non-negative linear solver identifier (of type `int`) for the
+/// linear solver LS.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID(SUNLinearSolver S);
 
+/// The Band implementation of [SUNLinSolGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_Band(SUNLinearSolver S);
 
+/// The Dense implementation of [SUNLinSolGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_Dense(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPTFQMR(SUNLinearSolver S);
 
+/// Returns the `SUNLinearSolver_Type` type identifier for the linear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType(SUNLinearSolver S);
 
+/// The Band implementation of [SUNLinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_Band(SUNLinearSolver S);
 
+/// The Dense implementation of [SUNLinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_Dense(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPTFQMR(SUNLinearSolver S);
 
+/// Performs linear solver initialization (assuming that all solver-specific
+/// options have been set).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize(SUNLinearSolver S);
 
+/// The Band implementation of [SUNLinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_Band(SUNLinearSolver S);
 
+/// The Dense implementation of [SUNLinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_Dense(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPTFQMR(SUNLinearSolver S);
 
+/// This optional routine should return the last error flag encountered within
+/// the linear solver. Although not called by the SUNDIALS packages directly,
+/// this may be called by the user to investigate linear solver issues after a
+/// failed solve.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag(SUNLinearSolver S);
 
+/// The Band implementation of [SUNLinSolLastFlag].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_Band(SUNLinearSolver S);
 
+/// The Dense implementation of [SUNLinSolLastFlag].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_Dense(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolLastFlag].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolLastFlag].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolLastFlag].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolLastFlag].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolLastFlag].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPTFQMR(SUNLinearSolver S);
 
+/// This function allocates a new generic `SUNLinearSolver` object and
+/// initializes its content pointer and the function pointers in the operations
+/// structure to `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNewEmpty).
 @ffi.Native<SUNLinearSolver Function(SUNContext)>()
 external SUNLinearSolver SUNLinSolNewEmpty(SUNContext sunctx);
 
+/// This optional routine should return the number of linear iterations
+/// performed in the most-recent “solve” call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPTFQMR(SUNLinearSolver S);
 
+/// This optional routine should return the final residual norm from the
+/// most-recent “solve” call.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolResNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolResNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolResNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolResNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolResNorm].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPTFQMR(SUNLinearSolver S);
 
+/// If an iterative method computes the preconditioned initial residual and
+/// returns with a successful solve without performing any iterations (i.e.,
+/// either the initial guess or the preconditioner is sufficiently accurate),
+/// then this optional routine may be called by the SUNDIALS package. This
+/// routine should return the `N_Vector` containing the preconditioned initial
+/// residual vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid(SUNLinearSolver S);
 
+/// The PCG implementation of [SUNLinSolResid].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_PCG(SUNLinearSolver S);
 
+/// The SPBCGS implementation of [SUNLinSolResid].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPBCGS(SUNLinearSolver S);
 
+/// The SPFGMR implementation of [SUNLinSolResid].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPFGMR(SUNLinearSolver S);
 
+/// The SPGMR implementation of [SUNLinSolResid].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPGMR(SUNLinearSolver S);
 
+/// The SPTFQMR implementation of [SUNLinSolResid].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPTFQMR(SUNLinearSolver S);
 
+/// Required for matrix-free linear solvers (otherwise optional).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12800,6 +20253,10 @@ external int SUNLinSolSetATimes(
   SUNATimesFn ATimes,
 );
 
+/// The PCG implementation of [SUNLinSolSetATimes].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12809,6 +20266,10 @@ external int SUNLinSolSetATimes_PCG(
   SUNATimesFn ATimes,
 );
 
+/// The SPBCGS implementation of [SUNLinSolSetATimes].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12818,6 +20279,10 @@ external int SUNLinSolSetATimes_SPBCGS(
   SUNATimesFn ATimes,
 );
 
+/// The SPFGMR implementation of [SUNLinSolSetATimes].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12827,6 +20292,10 @@ external int SUNLinSolSetATimes_SPFGMR(
   SUNATimesFn ATimes,
 );
 
+/// The SPGMR implementation of [SUNLinSolSetATimes].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12836,6 +20305,10 @@ external int SUNLinSolSetATimes_SPGMR(
   SUNATimesFn ATimes,
 );
 
+/// The SPTFQMR implementation of [SUNLinSolSetATimes].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -12845,6 +20318,11 @@ external int SUNLinSolSetATimes_SPTFQMR(
   SUNATimesFn ATimes,
 );
 
+/// This optional routine sets SUNLinearSolver options from an array of strings
+/// or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetOptions).
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -12862,6 +20340,14 @@ external int SUNLinSolSetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// This optional routine provides `SUNPSetupFn` and `SUNPSolveFn` function
+/// pointers that implement the preconditioner solves `P_1^{-1}` and `P_2^{-1}`
+/// from (10.2). This routine is called by a SUNDIALS package, which provides
+/// translation between the generic Pset and Psol calls and the package- or
+/// user-supplied routines.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -12877,6 +20363,10 @@ external int SUNLinSolSetPreconditioner(
   SUNPSolveFn Psol,
 );
 
+/// The PCG implementation of [SUNLinSolSetPreconditioner].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -12892,6 +20382,10 @@ external int SUNLinSolSetPreconditioner_PCG(
   SUNPSolveFn Psol,
 );
 
+/// The SPBCGS implementation of [SUNLinSolSetPreconditioner].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -12907,6 +20401,10 @@ external int SUNLinSolSetPreconditioner_SPBCGS(
   SUNPSolveFn Psol,
 );
 
+/// The SPFGMR implementation of [SUNLinSolSetPreconditioner].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -12922,6 +20420,10 @@ external int SUNLinSolSetPreconditioner_SPFGMR(
   SUNPSolveFn Psol,
 );
 
+/// The SPGMR implementation of [SUNLinSolSetPreconditioner].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -12937,6 +20439,10 @@ external int SUNLinSolSetPreconditioner_SPGMR(
   SUNPSolveFn Psol,
 );
 
+/// The SPTFQMR implementation of [SUNLinSolSetPreconditioner].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -12952,6 +20458,15 @@ external int SUNLinSolSetPreconditioner_SPTFQMR(
   SUNPSolveFn Psol,
 );
 
+/// This optional routine provides left/right scaling vectors for the linear
+/// system solve. Here, s1 and s2 are vectors of positive scale factors
+/// containing the diagonal of the matrices `S_1` and `S_2` from (10.2),
+/// respectively. Neither vector needs to be tested for positivity, and a `NULL`
+/// argument for either indicates that the corresponding scaling matrix is the
+/// identity.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors(
   SUNLinearSolver S,
@@ -12959,6 +20474,10 @@ external int SUNLinSolSetScalingVectors(
   N_Vector s2,
 );
 
+/// The PCG implementation of [SUNLinSolSetScalingVectors].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_PCG(
   SUNLinearSolver S,
@@ -12966,6 +20485,10 @@ external int SUNLinSolSetScalingVectors_PCG(
   N_Vector nul,
 );
 
+/// The SPBCGS implementation of [SUNLinSolSetScalingVectors].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPBCGS(
   SUNLinearSolver S,
@@ -12973,6 +20496,10 @@ external int SUNLinSolSetScalingVectors_SPBCGS(
   N_Vector s2,
 );
 
+/// The SPFGMR implementation of [SUNLinSolSetScalingVectors].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPFGMR(
   SUNLinearSolver S,
@@ -12980,6 +20507,10 @@ external int SUNLinSolSetScalingVectors_SPFGMR(
   N_Vector s2,
 );
 
+/// The SPGMR implementation of [SUNLinSolSetScalingVectors].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPGMR(
   SUNLinearSolver S,
@@ -12987,6 +20518,10 @@ external int SUNLinSolSetScalingVectors_SPGMR(
   N_Vector s2,
 );
 
+/// The SPTFQMR implementation of [SUNLinSolSetScalingVectors].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPTFQMR(
   SUNLinearSolver S,
@@ -12994,48 +20529,113 @@ external int SUNLinSolSetScalingVectors_SPTFQMR(
   N_Vector s2,
 );
 
+/// This optional routine indicates if the upcoming `SUNLinSolSolve()` call will
+/// be made with a zero initial guess (`SUNTRUE`) or a non-zero initial guess
+/// (`SUNFALSE`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess(SUNLinearSolver S, int onoff);
 
+/// The PCG implementation of [SUNLinSolSetZeroGuess].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_PCG(SUNLinearSolver S, int onoff);
 
+/// The SPBCGS implementation of [SUNLinSolSetZeroGuess].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPBCGS(SUNLinearSolver S, int onoff);
 
+/// The SPFGMR implementation of [SUNLinSolSetZeroGuess].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPFGMR(SUNLinearSolver S, int onoff);
 
+/// The SPGMR implementation of [SUNLinSolSetZeroGuess].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPGMR(SUNLinearSolver S, int onff);
 
+/// The SPTFQMR implementation of [SUNLinSolSetZeroGuess].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPTFQMR(SUNLinearSolver S, int onoff);
 
+/// Performs any linear solver setup needed, based on an updated system
+/// `SUNMatrix` A. This may be called frequently (e.g., with a full Newton
+/// method) or infrequently (for a modified Newton method), based on the type of
+/// integrator and/or nonlinear solver requesting the solves.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup(SUNLinearSolver S, SUNMatrix A);
 
+/// The Band implementation of [SUNLinSolSetup].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_Band(SUNLinearSolver S, SUNMatrix A);
 
+/// The Dense implementation of [SUNLinSolSetup].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_Dense(SUNLinearSolver S, SUNMatrix A);
 
+/// The PCG implementation of [SUNLinSolSetup].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_PCG(SUNLinearSolver S, SUNMatrix nul);
 
+/// The SPBCGS implementation of [SUNLinSolSetup].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPBCGS(SUNLinearSolver S, SUNMatrix A);
 
+/// The SPFGMR implementation of [SUNLinSolSetup].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPFGMR(SUNLinearSolver S, SUNMatrix A);
 
+/// The SPGMR implementation of [SUNLinSolSetup].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPGMR(SUNLinearSolver S, SUNMatrix A);
 
+/// The SPTFQMR implementation of [SUNLinSolSetup].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPTFQMR(SUNLinearSolver S, SUNMatrix A);
 
+/// This required function solves a linear system `Ax = b`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13047,6 +20647,10 @@ external int SUNLinSolSolve(
   double tol,
 );
 
+/// The Band implementation of [SUNLinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13058,6 +20662,10 @@ external int SUNLinSolSolve_Band(
   double tol,
 );
 
+/// The Dense implementation of [SUNLinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13069,6 +20677,10 @@ external int SUNLinSolSolve_Dense(
   double tol,
 );
 
+/// The PCG implementation of [SUNLinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13080,6 +20692,10 @@ external int SUNLinSolSolve_PCG(
   double tol,
 );
 
+/// The SPBCGS implementation of [SUNLinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13091,6 +20707,10 @@ external int SUNLinSolSolve_SPBCGS(
   double tol,
 );
 
+/// The SPFGMR implementation of [SUNLinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13102,6 +20722,10 @@ external int SUNLinSolSolve_SPFGMR(
   double tol,
 );
 
+/// The SPGMR implementation of [SUNLinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13113,6 +20737,10 @@ external int SUNLinSolSolve_SPGMR(
   double tol,
 );
 
+/// The SPTFQMR implementation of [SUNLinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -13124,6 +20752,11 @@ external int SUNLinSolSolve_SPTFQMR(
   double tol,
 );
 
+/// This optional routine should return the storage requirements for the linear
+/// solver LS:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13138,6 +20771,10 @@ external int SUNLinSolSpace(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The Band implementation of [SUNLinSolSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13152,6 +20789,10 @@ external int SUNLinSolSpace_Band(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The Dense implementation of [SUNLinSolSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13166,6 +20807,10 @@ external int SUNLinSolSpace_Dense(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The PCG implementation of [SUNLinSolSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13180,6 +20825,10 @@ external int SUNLinSolSpace_PCG(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The SPBCGS implementation of [SUNLinSolSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13194,6 +20843,10 @@ external int SUNLinSolSpace_SPBCGS(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The SPFGMR implementation of [SUNLinSolSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13208,6 +20861,10 @@ external int SUNLinSolSpace_SPFGMR(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The SPGMR implementation of [SUNLinSolSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13222,6 +20879,10 @@ external int SUNLinSolSpace_SPGMR(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// The SPTFQMR implementation of [SUNLinSolSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(
@@ -13236,6 +20897,10 @@ external int SUNLinSolSpace_SPTFQMR(
   ffi.Pointer<ffi.Long> leniwLS,
 );
 
+/// This function creates and allocates memory for a band `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_Band).
 @ffi.Native<SUNLinearSolver Function(N_Vector, SUNMatrix, SUNContext)>()
 external SUNLinearSolver SUNLinSol_Band(
   N_Vector y,
@@ -13243,6 +20908,10 @@ external SUNLinearSolver SUNLinSol_Band(
   SUNContext sunctx,
 );
 
+/// This function creates and allocates memory for a dense `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_Dense).
 @ffi.Native<SUNLinearSolver Function(N_Vector, SUNMatrix, SUNContext)>()
 external SUNLinearSolver SUNLinSol_Dense(
   N_Vector y,
@@ -13250,6 +20919,11 @@ external SUNLinearSolver SUNLinSol_Dense(
   SUNContext sunctx,
 );
 
+/// This constructor function creates and allocates memory for a PCG
+/// `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_PCG).
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_PCG(
   N_Vector y,
@@ -13258,12 +20932,25 @@ external SUNLinearSolver SUNLinSol_PCG(
   SUNContext sunctx,
 );
 
+/// This function updates the number of linear solver iterations to allow.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_PCGSetMaxl).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_PCGSetMaxl(SUNLinearSolver S, int maxl);
 
+/// This function updates the flag indicating use of preconditioning.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_PCGSetPrecType).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_PCGSetPrecType(SUNLinearSolver S, int pretype);
 
+/// This constructor function creates and allocates memory for a SPBCGS
+/// `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPBCGS).
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPBCGS(
   N_Vector y,
@@ -13272,12 +20959,25 @@ external SUNLinearSolver SUNLinSol_SPBCGS(
   SUNContext sunctx,
 );
 
+/// This function updates the number of linear solver iterations to allow.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPBCGSSetMaxl).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPBCGSSetMaxl(SUNLinearSolver S, int maxl);
 
+/// This function updates the flag indicating use of preconditioning.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPBCGSSetPrecType).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPBCGSSetPrecType(SUNLinearSolver S, int pretype);
 
+/// This constructor function creates and allocates memory for a SPFGMR
+/// `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMR).
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPFGMR(
   N_Vector y,
@@ -13286,15 +20986,32 @@ external SUNLinearSolver SUNLinSol_SPFGMR(
   SUNContext sunctx,
 );
 
+/// This function sets the type of Gram-Schmidt orthogonalization to use.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMRSetGSType).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPFGMRSetGSType(SUNLinearSolver S, int gstype);
 
+/// This function sets the number of FGMRES restarts to allow.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMRSetMaxRestarts).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPFGMRSetMaxRestarts(SUNLinearSolver S, int maxrs);
 
+/// This function updates the flag indicating use of preconditioning.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMRSetPrecType).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPFGMRSetPrecType(SUNLinearSolver S, int pretype);
 
+/// This constructor function creates and allocates memory for a SPGMR
+/// `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMR).
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPGMR(
   N_Vector y,
@@ -13303,15 +21020,32 @@ external SUNLinearSolver SUNLinSol_SPGMR(
   SUNContext sunctx,
 );
 
+/// This function sets the type of Gram-Schmidt orthogonalization to use.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMRSetGSType).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPGMRSetGSType(SUNLinearSolver S, int gstype);
 
+/// This function sets the number of GMRES restarts to allow.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMRSetMaxRestarts).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPGMRSetMaxRestarts(SUNLinearSolver S, int maxrs);
 
+/// This function updates the flag indicating use of preconditioning.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMRSetPrecType).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPGMRSetPrecType(SUNLinearSolver S, int pretype);
 
+/// This constructor function creates and allocates memory for a SPTFQMR
+/// `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPTFQMR).
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPTFQMR(
   N_Vector y,
@@ -13320,12 +21054,25 @@ external SUNLinearSolver SUNLinSol_SPTFQMR(
   SUNContext sunctx,
 );
 
+/// This function updates the number of linear solver iterations to allow.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPTFQMRSetMaxl).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPTFQMRSetMaxl(SUNLinearSolver S, int maxl);
 
+/// This function updates the flag indicating use of preconditioning.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPTFQMRSetPrecType).
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPTFQMRSetPrecType(SUNLinearSolver S, int pretype);
 
+/// Logs the error that occurred using the `SUNLogger` from `sunctx`. This is
+/// the default error handler.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNLogErrHandlerFn).
 @ffi.Native<
   ffi.Void Function(
     ffi.Int,
@@ -13347,6 +21094,10 @@ external void SUNLogErrHandlerFn(
   SUNContext sunctx,
 );
 
+/// Creates a new `SUNLogger` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_Create).
 @ffi.Native<SUNErrCode Function(SUNComm, ffi.Int, ffi.Pointer<SUNLogger>)>()
 external int SUNLogger_Create(
   int comm,
@@ -13354,39 +21105,72 @@ external int SUNLogger_Create(
   ffi.Pointer<SUNLogger> logger,
 );
 
+/// Creates a new `SUNLogger` object and opens the output streams/files from the
+/// environment variables:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_CreateFromEnv).
 @ffi.Native<SUNErrCode Function(SUNComm, ffi.Pointer<SUNLogger>)>()
 external int SUNLogger_CreateFromEnv(int comm, ffi.Pointer<SUNLogger> logger);
 
+/// Free the memory for the `SUNLogger` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_Destroy).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNLogger>)>()
 external int SUNLogger_Destroy(ffi.Pointer<SUNLogger> logger);
 
+/// Flush the message queue(s).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_Flush).
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Int)>()
 external int SUNLogger_Flush(SUNLogger logger, int lvl);
 
+/// Get the output MPI rank for the logger.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_GetOutputRank).
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Int>)>()
 external int SUNLogger_GetOutputRank(
   SUNLogger logger,
   ffi.Pointer<ffi.Int> output_rank,
 );
 
+/// Sets the filename for debug output.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetDebugFilename).
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetDebugFilename(
   SUNLogger logger,
   ffi.Pointer<ffi.Char> debug_filename,
 );
 
+/// Sets the filename for error output.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetErrorFilename).
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetErrorFilename(
   SUNLogger logger,
   ffi.Pointer<ffi.Char> error_filename,
 );
 
+/// Sets the filename for info output.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetInfoFilename).
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetInfoFilename(
   SUNLogger logger,
   ffi.Pointer<ffi.Char> info_filename,
 );
 
+/// Attaches user-defined functions to queue and flush log messages.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetQueueAndFlushMsgFns).
 @ffi.Native<
   SUNErrCode Function(
     SUNLogger,
@@ -13402,69 +21186,167 @@ external int SUNLogger_SetQueueAndFlushMsgFns(
   ffi.Pointer<ffi.Void> lptr,
 );
 
+/// Sets the filename for warning output.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetWarningFilename).
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetWarningFilename(
   SUNLogger logger,
   ffi.Pointer<ffi.Char> warning_filename,
 );
 
+/// Creates a new `SUNMatrix` of the same type as an existing matrix A and sets
+/// the ops field. It does not copy the matrix values, but rather allocates
+/// storage for the new matrix.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone(SUNMatrix A);
 
+/// The Band implementation of [SUNMatClone].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone_Band(SUNMatrix A);
 
+/// The Dense implementation of [SUNMatClone].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone_Dense(SUNMatrix A);
 
+/// The Sparse implementation of [SUNMatClone].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone_Sparse(SUNMatrix A);
 
+/// Performs the operation B gets A for all entries of the matrices A and B. The
+/// return value denotes the success/failure of the operation:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy(SUNMatrix A, SUNMatrix B);
 
+/// This function copies the function pointers in the `ops` structure of `A`
+/// into the `ops` structure of `B`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopyOps).
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopyOps(SUNMatrix A, SUNMatrix B);
 
+/// The Band implementation of [SUNMatCopy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy_Band(SUNMatrix A, SUNMatrix B);
 
+/// The Dense implementation of [SUNMatCopy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy_Dense(SUNMatrix A, SUNMatrix B);
 
+/// The Sparse implementation of [SUNMatCopy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy_Sparse(SUNMatrix A, SUNMatrix B);
 
+/// Destroys the `SUNMatrix` A and frees memory allocated for its internal data.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy(SUNMatrix A);
 
+/// The Band implementation of [SUNMatDestroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy_Band(SUNMatrix A);
 
+/// The Dense implementation of [SUNMatDestroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy_Dense(SUNMatrix A);
 
+/// The Sparse implementation of [SUNMatDestroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy_Sparse(SUNMatrix A);
 
+/// This routine frees the generic `SUNMatrix` object, under the assumption that
+/// any implementation-specific data that was allocated within the underlying
+/// content structure has already been freed. It will additionally test whether
+/// the ops pointer is `NULL`, and, if it is not, it will free it as well.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatFreeEmpty).
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatFreeEmpty(SUNMatrix A);
 
+/// Returns the type identifier for the matrix A. It is used to determine the
+/// matrix implementation type (e.g. dense, banded, sparse,…) from the abstract
+/// `SUNMatrix` interface. This is used to assess compatibility with
+/// SUNDIALS-provided linear solver implementations. Returned values are given
+/// in Table 9.1
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID(SUNMatrix A);
 
+/// The Band implementation of [SUNMatGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID_Band(SUNMatrix A);
 
+/// The Dense implementation of [SUNMatGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID_Dense(SUNMatrix A);
 
+/// The Sparse implementation of [SUNMatGetID].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID_Sparse(SUNMatrix A);
 
+/// Performs the matrix-vector product `y \gets A^*x` where `*` is the Hermitian
+/// (conjugate) transpose. It should only be called with vectors `x` and `y`
+/// that are compatible with the matrix `A^*` – both in storage type and
+/// dimensions. The return value denotes the success/failure of the operation:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec(SUNMatrix A, N_Vector x, N_Vector y);
 
+/// The Band implementation of [SUNMatHermitianTransposeVec].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec_Band(
   SUNMatrix A,
@@ -13472,6 +21354,10 @@ external int SUNMatHermitianTransposeVec_Band(
   N_Vector y,
 );
 
+/// The Dense implementation of [SUNMatHermitianTransposeVec].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec_Dense(
   SUNMatrix A,
@@ -13479,6 +21365,10 @@ external int SUNMatHermitianTransposeVec_Dense(
   N_Vector y,
 );
 
+/// The Sparse implementation of [SUNMatHermitianTransposeVec].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec_Sparse(
   SUNMatrix A,
@@ -13486,48 +21376,120 @@ external int SUNMatHermitianTransposeVec_Sparse(
   N_Vector y,
 );
 
+/// Performs the matrix-vector product `y \gets Ax`. It should only be called
+/// with vectors `x` and `y` that are compatible with the matrix `A` – both in
+/// storage type and dimensions. The return value denotes the success/failure of
+/// the operation:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec(SUNMatrix A, N_Vector x, N_Vector y);
 
+/// Performs any setup necessary to perform a matrix-vector product. The return
+/// value denotes the success/failure of the operation. It is useful for
+/// SUNMatrix implementations which need to prepare the matrix itself, or
+/// communication structures before performing the matrix-vector product.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvecSetup).
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatMatvecSetup(SUNMatrix A);
 
+/// The Band implementation of [SUNMatMatvec].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec_Band(SUNMatrix A, N_Vector x, N_Vector y);
 
+/// The Dense implementation of [SUNMatMatvec].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec_Dense(SUNMatrix A, N_Vector x, N_Vector y);
 
+/// The Sparse implementation of [SUNMatMatvec].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec_Sparse(SUNMatrix A, N_Vector x, N_Vector y);
 
+/// This function allocates a new generic `SUNMatrix` object and initializes its
+/// content pointer and the function pointers in the operations structure to
+/// `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatNewEmpty).
 @ffi.Native<SUNMatrix Function(SUNContext)>()
 external SUNMatrix SUNMatNewEmpty(SUNContext sunctx);
 
+/// Performs the operation A gets cA + B. The return value denotes the
+/// success/failure of the operation:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd(double c, SUNMatrix A, SUNMatrix B);
 
+/// Performs the operation A gets cA + I. The return value denotes the
+/// success/failure of the operation:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI(double c, SUNMatrix A);
 
+/// The Band implementation of [SUNMatScaleAddI].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI_Band(double c, SUNMatrix A);
 
+/// The Dense implementation of [SUNMatScaleAddI].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI_Dense(double c, SUNMatrix A);
 
+/// The Sparse implementation of [SUNMatScaleAddI].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI_Sparse(double c, SUNMatrix A);
 
+/// The Band implementation of [SUNMatScaleAdd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd_Band(double c, SUNMatrix A, SUNMatrix B);
 
+/// The Dense implementation of [SUNMatScaleAdd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd_Dense(double c, SUNMatrix A, SUNMatrix B);
 
+/// The Sparse implementation of [SUNMatScaleAdd].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd_Sparse(double c, SUNMatrix A, SUNMatrix B);
 
+/// Returns the storage requirements for the matrix A. lrw contains the number
+/// of sunrealtype words and liw contains the number of integer words. The
+/// return value denotes success/failure of the operation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
@@ -13538,6 +21500,10 @@ external int SUNMatSpace(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The Band implementation of [SUNMatSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
@@ -13548,6 +21514,10 @@ external int SUNMatSpace_Band(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The Dense implementation of [SUNMatSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
@@ -13558,6 +21528,10 @@ external int SUNMatSpace_Dense(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// The Sparse implementation of [SUNMatSpace].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
@@ -13568,21 +21542,50 @@ external int SUNMatSpace_Sparse(
   ffi.Pointer<ffi.Long> leniw,
 );
 
+/// Zeros all entries of the `SUNMatrix` A. The return value denotes the
+/// success/failure of the operation:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero(SUNMatrix A);
 
+/// The Band implementation of [SUNMatZero].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero_Band(SUNMatrix A);
 
+/// The Dense implementation of [SUNMatZero].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero_Dense(SUNMatrix A);
 
+/// The Sparse implementation of [SUNMatZero].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero_Sparse(SUNMatrix A);
 
+/// Returns a `SUNMemory` object whose `ptr` field points to the same address as
+/// `mem1`. The new object will not have ownership of `ptr`, therefore, it will
+/// not free `ptr` when `SUNMemoryHelper_Dealloc()` is called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Alias).
 @ffi.Native<SUNMemory Function(SUNMemoryHelper, SUNMemory)>()
 external SUNMemory SUNMemoryHelper_Alias(SUNMemoryHelper arg0, SUNMemory mem);
 
+/// Allocates a `SUNMemory` object whose `ptr` field is allocated for `mem_size`
+/// bytes and is of type `mem_type`. The new object will have ownership of `ptr`
+/// and will be deallocated when `SUNMemoryHelper_Dealloc()` is called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Alloc).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13600,6 +21603,13 @@ external int SUNMemoryHelper_Alloc(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// Allocates a `SUNMemory` object whose `ptr` field is allocated for `mem_size`
+/// bytes with the specified stride, and is of type `mem_type`. The new object
+/// will have ownership of `ptr` and will be deallocated when
+/// `SUNMemoryHelper_Dealloc()` is called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_AllocStrided).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13619,6 +21629,10 @@ external int SUNMemoryHelper_AllocStrided(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// The Sys implementation of [SUNMemoryHelper_AllocStrided].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_AllocStrided).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13638,6 +21652,10 @@ external int SUNMemoryHelper_AllocStrided_Sys(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// The Sys implementation of [SUNMemoryHelper_Alloc].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Alloc).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13655,12 +21673,28 @@ external int SUNMemoryHelper_Alloc_Sys(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// Clones the `SUNMemoryHelper` object itself.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Clone).
 @ffi.Native<SUNMemoryHelper Function(SUNMemoryHelper)>()
 external SUNMemoryHelper SUNMemoryHelper_Clone(SUNMemoryHelper arg0);
 
+/// The Sys implementation of [SUNMemoryHelper_Clone].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Clone).
 @ffi.Native<SUNMemoryHelper Function(SUNMemoryHelper)>()
 external SUNMemoryHelper SUNMemoryHelper_Clone_Sys(SUNMemoryHelper helper);
 
+/// Synchronously copies `mem_size` bytes from the the source memory to the
+/// destination memory. The copy can be across memory spaces, e.g. host to
+/// device, or within a memory space, e.g. host to host. The `helper` object
+/// should use the memory types of `dst` and `src` to determine the appropriate
+/// transfer type necessary.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Copy).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13678,6 +21712,16 @@ external int SUNMemoryHelper_Copy(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// Asynchronously copies `mem_size` bytes from the the source memory to the
+/// destination memory. The copy can be across memory spaces, e.g. host to
+/// device, or within a memory space, e.g. host to host. The `helper` object
+/// should use the memory types of `dst` and `src` to determine the appropriate
+/// transfer type necessary. The `ctx` argument is used when a different
+/// execution stream needs to be provided to perform the copy in, e.g. with
+/// `CUDA` this would be a `cudaStream_t`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_CopyAsync).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13695,9 +21739,18 @@ external int SUNMemoryHelper_CopyAsync(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// Copies the `ops` field of `src` to the `ops` field of `dst`. This is useful
+/// for building custom `SUNMemoryHelper` implementations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_CopyOps).
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper, SUNMemoryHelper)>()
 external int SUNMemoryHelper_CopyOps(SUNMemoryHelper src, SUNMemoryHelper dst);
 
+/// The Sys implementation of [SUNMemoryHelper_Copy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Copy).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13715,6 +21768,11 @@ external int SUNMemoryHelper_Copy_Sys(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// Deallocates the `mem->ptr` field if it is owned by `mem`, and then
+/// deallocates the `mem` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Dealloc).
 @ffi.Native<
   SUNErrCode Function(SUNMemoryHelper, SUNMemory, ffi.Pointer<ffi.Void>)
 >()
@@ -13724,6 +21782,10 @@ external int SUNMemoryHelper_Dealloc(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// The Sys implementation of [SUNMemoryHelper_Dealloc].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Dealloc).
 @ffi.Native<
   SUNErrCode Function(SUNMemoryHelper, SUNMemory, ffi.Pointer<ffi.Void>)
 >()
@@ -13733,12 +21795,24 @@ external int SUNMemoryHelper_Dealloc_Sys(
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// Destroys (frees) the `SUNMemoryHelper` object itself.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Destroy).
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper)>()
 external int SUNMemoryHelper_Destroy(SUNMemoryHelper arg0);
 
+/// The Sys implementation of [SUNMemoryHelper_Destroy].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Destroy).
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper)>()
 external int SUNMemoryHelper_Destroy_Sys(SUNMemoryHelper helper);
 
+/// Returns statistics about the allocations performed with the helper.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_GetAllocStats).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13758,6 +21832,10 @@ external int SUNMemoryHelper_GetAllocStats(
   ffi.Pointer<ffi.Size> bytes_high_watermark,
 );
 
+/// The Sys implementation of [SUNMemoryHelper_GetAllocStats].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_GetAllocStats).
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -13780,18 +21858,39 @@ external int SUNMemoryHelper_GetAllocStats_Sys(
 @ffi.Native<ffi.Int Function(SUNMemoryHelper)>()
 external int SUNMemoryHelper_ImplementsRequiredOps(SUNMemoryHelper arg0);
 
+/// Returns an empty `SUNMemoryHelper`. This is useful for building custom
+/// `SUNMemoryHelper` implementations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_NewEmpty).
 @ffi.Native<SUNMemoryHelper Function(SUNContext)>()
 external SUNMemoryHelper SUNMemoryHelper_NewEmpty(SUNContext sunctx);
 
+/// Sets the default queue for the helper.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_SetDefaultQueue).
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper, ffi.Pointer<ffi.Void>)>()
 external int SUNMemoryHelper_SetDefaultQueue(
   SUNMemoryHelper arg0,
   ffi.Pointer<ffi.Void> queue,
 );
 
+/// Allocates and returns a `SUNMemoryHelper` object for handling system memory
+/// if successful. Otherwise, it returns `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Sys).
 @ffi.Native<SUNMemoryHelper Function(SUNContext)>()
 external SUNMemoryHelper SUNMemoryHelper_Sys(SUNContext sunctx);
 
+/// Returns a `SUNMemory` object whose `ptr` field points to the `ptr` argument
+/// passed to the function. The new object will not have ownership of `ptr`,
+/// therefore, it will not free `ptr` when `SUNMemoryHelper_Dealloc()` is
+/// called.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Wrap).
 @ffi.Native<
   SUNMemory Function(SUNMemoryHelper, ffi.Pointer<ffi.Void>, ffi.UnsignedInt)
 >()
@@ -13801,6 +21900,10 @@ external SUNMemory SUNMemoryHelper_Wrap(
   int mem_type,
 );
 
+/// This function returns an empty `SUNMemory` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryNewEmpty).
 @ffi.Native<SUNMemory Function(SUNContext)>()
 external SUNMemory SUNMemoryNewEmpty(SUNContext sunctx);
 
@@ -13821,21 +21924,45 @@ external int SUNModifiedGS(
   ffi.Pointer<sunrealtype> new_vk_norm,
 );
 
+/// This optional function frees any memory allocated by the nonlinear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFree).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree(SUNNonlinearSolver NLS);
 
+/// This routine frees the generic `SUNNonlinearSolver` object, under the
+/// assumption that any implementation-specific data that was allocated within
+/// the underlying content structure has already been freed. It will
+/// additionally test whether the ops pointer is `NULL`, and, if it is not, it
+/// will free it as well.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFreeEmpty).
 @ffi.Native<ffi.Void Function(SUNNonlinearSolver)>()
 external void SUNNonlinSolFreeEmpty(SUNNonlinearSolver NLS);
 
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree_Auto(SUNNonlinearSolver NLS);
 
+/// The FixedPoint implementation of [SUNNonlinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFree).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree_FixedPoint(SUNNonlinearSolver NLS);
 
+/// The Newton implementation of [SUNNonlinSolFree].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFree).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree_Newton(SUNNonlinearSolver NLS);
 
+/// This function returns the currently active sub-solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetActiveSolverType_Auto).
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.UnsignedInt>)
 >()
@@ -13844,6 +21971,13 @@ external int SUNNonlinSolGetActiveSolverType_Auto(
   ffi.Pointer<ffi.UnsignedInt> active_solver_type,
 );
 
+/// This function returns the iteration index of the current nonlinear solve.
+/// This function is required when using SUNDIALS integrator-provided
+/// convergence tests or when using an iterative SUNLinSol linear solver module;
+/// otherwise it is optional.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetCurIter).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Int>)>()
 external int SUNNonlinSolGetCurIter(
   SUNNonlinearSolver NLS,
@@ -13856,18 +21990,32 @@ external int SUNNonlinSolGetCurIter_Auto(
   ffi.Pointer<ffi.Int> iter,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolGetCurIter].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetCurIter).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Int>)>()
 external int SUNNonlinSolGetCurIter_FixedPoint(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Int> iter,
 );
 
+/// The Newton implementation of [SUNNonlinSolGetCurIter].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetCurIter).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Int>)>()
 external int SUNNonlinSolGetCurIter_Newton(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Int> iter,
 );
 
+/// This function returns the underlying fixed-point solver so that users may
+/// configure fixed-point-specific options directly, e.g.,
+/// `SUNNonlinSolSetMaxIters()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetFixedPointSolver_Auto).
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinearSolver>)
 >()
@@ -13876,6 +22024,12 @@ external int SUNNonlinSolGetFixedPointSolver_Auto(
   ffi.Pointer<SUNNonlinearSolver> fp_nls,
 );
 
+/// This function returns the underlying Newton solver so that users may
+/// configure Newton-specific options directly, e.g.,
+/// `SUNNonlinSolSetMaxIters()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetNewtonSolver_Auto).
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinearSolver>)
 >()
@@ -13884,6 +22038,13 @@ external int SUNNonlinSolGetNewtonSolver_Auto(
   ffi.Pointer<SUNNonlinearSolver> newton_nls,
 );
 
+/// This optional function returns the number of nonlinear solver convergence
+/// failures in the most recent solve. This is typically called by the SUNDIALS
+/// integrator to store the nonlinear solver statistics, but may also be called
+/// by the user.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumConvFails).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumConvFails(
   SUNNonlinearSolver NLS,
@@ -13896,18 +22057,33 @@ external int SUNNonlinSolGetNumConvFails_Auto(
   ffi.Pointer<ffi.Long> nconvfails,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolGetNumConvFails].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumConvFails).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumConvFails_FixedPoint(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Long> nconvfails,
 );
 
+/// The Newton implementation of [SUNNonlinSolGetNumConvFails].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumConvFails).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumConvFails_Newton(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Long> nconvfails,
 );
 
+/// This optional function returns the number of nonlinear solver iterations in
+/// the most recent solve. This is typically called by the SUNDIALS integrator
+/// to store the nonlinear solver statistics, but may also be called by the
+/// user.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumIters).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumIters(
   SUNNonlinearSolver NLS,
@@ -13920,30 +22096,51 @@ external int SUNNonlinSolGetNumIters_Auto(
   ffi.Pointer<ffi.Long> niters,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolGetNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumIters).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumIters_FixedPoint(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Long> niters,
 );
 
+/// The Newton implementation of [SUNNonlinSolGetNumIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumIters).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumIters_Newton(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Long> niters,
 );
 
+/// This returns the most recently computed stiffness ratio.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetStiffnessRatio_Newton).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<sunrealtype>)>()
 external int SUNNonlinSolGetStiffnessRatio_Newton(
   SUNNonlinearSolver NLS,
   ffi.Pointer<sunrealtype> stiffr,
 );
 
+/// This function returns the number of automatic switches between the
+/// fixed-point and Newton sub-solvers over the life of the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetSwitchCount_Auto).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetSwitchCount_Auto(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Long> switch_count,
 );
 
+/// This returns the fixed-point function that defines the nonlinear system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetSysFn_FixedPoint).
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinSolSysFn>)
 >()
@@ -13952,6 +22149,10 @@ external int SUNNonlinSolGetSysFn_FixedPoint(
   ffi.Pointer<SUNNonlinSolSysFn> SysFn,
 );
 
+/// This returns the residual function that defines the nonlinear system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetSysFn_Newton).
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinSolSysFn>)
 >()
@@ -13960,6 +22161,11 @@ external int SUNNonlinSolGetSysFn_Newton(
   ffi.Pointer<SUNNonlinSolSysFn> SysFn,
 );
 
+/// This function returns the total nonlinear convergence failures accumulated
+/// by the fixed-point and Newton sub-solvers over the life of the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetTotalNumConvFailsByType_Auto).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -13973,6 +22179,11 @@ external int SUNNonlinSolGetTotalNumConvFailsByType_Auto(
   ffi.Pointer<ffi.Long> newt_nconvfails,
 );
 
+/// This function returns the total nonlinear iteration counts accumulated by
+/// the fixed-point and Newton sub-solvers over the life of the solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetTotalNumItersByType_Auto).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -13986,39 +22197,82 @@ external int SUNNonlinSolGetTotalNumItersByType_Auto(
   ffi.Pointer<ffi.Long> newt_iters,
 );
 
+/// This required function returns the nonlinear solver type.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType(SUNNonlinearSolver NLS);
 
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType_Auto(SUNNonlinearSolver NLS);
 
+/// The FixedPoint implementation of [SUNNonlinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType_FixedPoint(SUNNonlinearSolver NLS);
 
+/// The Newton implementation of [SUNNonlinSolGetType].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetType).
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType_Newton(SUNNonlinearSolver NLS);
 
+/// This optional function handles nonlinear solver initialization and may
+/// perform any necessary memory allocations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize(SUNNonlinearSolver NLS);
 
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize_Auto(SUNNonlinearSolver NLS);
 
+/// The FixedPoint implementation of [SUNNonlinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize_FixedPoint(SUNNonlinearSolver NLS);
 
+/// The Newton implementation of [SUNNonlinSolInitialize].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolInitialize).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize_Newton(SUNNonlinearSolver NLS);
 
+/// This function allocates a new generic `SUNNonlinearSolver` object and
+/// initializes its content pointer and the function pointers in the operations
+/// structure to `NULL`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolNewEmpty).
 @ffi.Native<SUNNonlinearSolver Function(SUNContext)>()
 external SUNNonlinearSolver SUNNonlinSolNewEmpty(SUNContext sunctx);
 
+/// This enables or disables the additional residual norm evaluation used to
+/// compute the stiffness ratio `stiffr` from \[114\].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolSetComputeStiffnessRatio_Newton).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetComputeStiffnessRatio_Newton(
   SUNNonlinearSolver NLS,
   int onoff,
 );
 
+/// This optional function is used to provide the nonlinear solver with a
+/// function for determining if the nonlinear solver iteration has converged.
+/// This is typically called by SUNDIALS integrators to define their nonlinear
+/// convergence criteria, but may be replaced by the user.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetConvTestFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14045,6 +22299,10 @@ external int SUNNonlinSolSetConvTestFn_Auto(
   ffi.Pointer<ffi.Void> ctest_data,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolSetConvTestFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetConvTestFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14058,6 +22316,10 @@ external int SUNNonlinSolSetConvTestFn_FixedPoint(
   ffi.Pointer<ffi.Void> ctest_data,
 );
 
+/// The Newton implementation of [SUNNonlinSolSetConvTestFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetConvTestFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14071,12 +22333,25 @@ external int SUNNonlinSolSetConvTestFn_Newton(
   ffi.Pointer<ffi.Void> ctest_data,
 );
 
+/// This sets the damping parameter `\beta` to use with Anderson acceleration.
+/// By default damping is disabled i.e., `\beta = 1.0`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolSetDamping_FixedPoint).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, sunrealtype)>()
 external int SUNNonlinSolSetDamping_FixedPoint(
   SUNNonlinearSolver NLS,
   double beta,
 );
 
+/// This optional function attaches an integrator-provided callback for
+/// retrieving the current nonlinear convergence-rate estimate `crate` from the
+/// integrator’s convergence test. Hybrid nonlinear solvers can use this to base
+/// fixed-point switching decisions on the same rate estimate that the
+/// integrator is already maintaining.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetConvRateFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14103,6 +22378,13 @@ external int SUNNonlinSolSetGetConvRateFn_Auto(
   ffi.Pointer<ffi.Void> getconvrate_data,
 );
 
+/// This optional function attaches an integrator-provided callback for
+/// retrieving the nonlinear update norm `\|\delta\|` currently used by the
+/// integrator’s convergence test. Nonlinear solvers can use this when they need
+/// the same update norm after the convergence test has run.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetUpdateNormFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14129,6 +22411,10 @@ external int SUNNonlinSolSetGetUpdateNormFn_Auto(
   ffi.Pointer<ffi.Void> getupdatenorm_data,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolSetGetUpdateNormFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetUpdateNormFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14142,6 +22428,10 @@ external int SUNNonlinSolSetGetUpdateNormFn_FixedPoint(
   ffi.Pointer<ffi.Void> getupdatenorm_data,
 );
 
+/// The Newton implementation of [SUNNonlinSolSetGetUpdateNormFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetUpdateNormFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14155,6 +22445,11 @@ external int SUNNonlinSolSetGetUpdateNormFn_Newton(
   ffi.Pointer<ffi.Void> getupdatenorm_data,
 );
 
+/// This optional function is called by SUNDIALS integrators to provide the
+/// nonlinear solver with access to its linear solver setup function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSetupFn).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSetupFn)>()
 external int SUNNonlinSolSetLSetupFn(
   SUNNonlinearSolver NLS,
@@ -14167,12 +22462,21 @@ external int SUNNonlinSolSetLSetupFn_Auto(
   SUNNonlinSolLSetupFn LSetupFn,
 );
 
+/// The Newton implementation of [SUNNonlinSolSetLSetupFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSetupFn).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSetupFn)>()
 external int SUNNonlinSolSetLSetupFn_Newton(
   SUNNonlinearSolver NLS,
   SUNNonlinSolLSetupFn LSetupFn,
 );
 
+/// This optional function is called by SUNDIALS integrators to provide the
+/// nonlinear solver with access to its linear solver solve function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSolveFn).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSolveFn)>()
 external int SUNNonlinSolSetLSolveFn(
   SUNNonlinearSolver NLS,
@@ -14185,30 +22489,57 @@ external int SUNNonlinSolSetLSolveFn_Auto(
   SUNNonlinSolLSolveFn LSolveFn,
 );
 
+/// The Newton implementation of [SUNNonlinSolSetLSolveFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSolveFn).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSolveFn)>()
 external int SUNNonlinSolSetLSolveFn_Newton(
   SUNNonlinearSolver NLS,
   SUNNonlinSolLSolveFn LSolveFn,
 );
 
+/// This optional function sets the maximum number of nonlinear solver
+/// iterations. This is typically called by SUNDIALS integrators to define their
+/// default iteration limit, but may be adjusted by the user.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetMaxIters).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters(SUNNonlinearSolver NLS, int maxiters);
 
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters_Auto(SUNNonlinearSolver NLS, int maxiters);
 
+/// The FixedPoint implementation of [SUNNonlinSolSetMaxIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetMaxIters).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters_FixedPoint(
   SUNNonlinearSolver NLS,
   int maxiters,
 );
 
+/// The Newton implementation of [SUNNonlinSolSetMaxIters].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetMaxIters).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters_Newton(
   SUNNonlinearSolver NLS,
   int maxiters,
 );
 
+/// This optional function attaches an integrator-provided callback for
+/// computing the nonlinear update norm `\|\delta\|` or nonlinear residual
+/// `\|F(y)\|`. Integrators may attach a norm function when the nonlinear solver
+/// should utilize a norm that matches the integrator’s own convergence-test
+/// norm, such as for sensitivity solves that use wrapped vectors or combined
+/// correction norms.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetNormFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14235,6 +22566,10 @@ external int SUNNonlinSolSetNormFn_Auto(
   ffi.Pointer<ffi.Void> norm_fn_data,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolSetNormFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetNormFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14248,6 +22583,10 @@ external int SUNNonlinSolSetNormFn_FixedPoint(
   ffi.Pointer<ffi.Void> norm_fn_data,
 );
 
+/// The Newton implementation of [SUNNonlinSolSetNormFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetNormFn).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14261,6 +22600,11 @@ external int SUNNonlinSolSetNormFn_Newton(
   ffi.Pointer<ffi.Void> norm_fn_data,
 );
 
+/// This optional routine sets SUNNonlinearSolver options from an array of
+/// strings or a file.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetOptions).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14295,6 +22639,10 @@ external int SUNNonlinSolSetOptions_Auto(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolSetOptions].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetOptions).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14312,6 +22660,11 @@ external int SUNNonlinSolSetOptions_FixedPoint(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+/// This function sets the parameters that control the switching behavior of the
+/// `SUNNonlinearSolver_Auto` module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolSetSwitchingParameters_Auto).
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -14329,24 +22682,46 @@ external int SUNNonlinSolSetSwitchingParameters_Auto(
   int fp_to_newt_delay,
 );
 
+/// This required function is used to provide the nonlinear solver with the
+/// function defining the nonlinear system. This is the function `F(y)` in
+/// `F(y)=0` for `SUNNONLINEARSOLVER_ROOTFIND` modules or `G(y)` in `G(y)=y` for
+/// `SUNNONLINEARSOLVER_FIXEDPOINT` modules.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFn).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn)>()
 external int SUNNonlinSolSetSysFn(
   SUNNonlinearSolver NLS,
   SUNNonlinSolSysFn SysFn,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolSetSysFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFn).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn)>()
 external int SUNNonlinSolSetSysFn_FixedPoint(
   SUNNonlinearSolver NLS,
   SUNNonlinSolSysFn SysFn,
 );
 
+/// The Newton implementation of [SUNNonlinSolSetSysFn].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFn).
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn)>()
 external int SUNNonlinSolSetSysFn_Newton(
   SUNNonlinearSolver NLS,
   SUNNonlinSolSysFn SysFn,
 );
 
+/// This optional function is used by hybrid nonlinear solvers to receive both
+/// the root-finding residual `F(y)` and the fixed-point map `G(y)`. Integrators
+/// will prefer this routine over `SUNNonlinSolSetSysFn()` when configuring a
+/// `SUNNONLINEARSOLVER_HYBRID` module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFns).
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn, SUNNonlinSolSysFn)
 >()
@@ -14365,6 +22740,11 @@ external int SUNNonlinSolSetSysFns_Auto(
   SUNNonlinSolSysFn fixed_point_fn,
 );
 
+/// This optional function performs any solver setup needed for a nonlinear
+/// solve.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetup).
 @ffi.Native<
   ffi.Int Function(SUNNonlinearSolver, N_Vector, ffi.Pointer<ffi.Void>)
 >()
@@ -14374,6 +22754,10 @@ external int SUNNonlinSolSetup(
   ffi.Pointer<ffi.Void> mem,
 );
 
+/// This required function solves the nonlinear system `F(y)=0` or `G(y)=y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSolve).
 @ffi.Native<
   ffi.Int Function(
     SUNNonlinearSolver,
@@ -14416,6 +22800,10 @@ external int SUNNonlinSolSolve_Auto(
   ffi.Pointer<ffi.Void> mem,
 );
 
+/// The FixedPoint implementation of [SUNNonlinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSolve).
 @ffi.Native<
   ffi.Int Function(
     SUNNonlinearSolver,
@@ -14437,6 +22825,10 @@ external int SUNNonlinSolSolve_FixedPoint(
   ffi.Pointer<ffi.Void> mem,
 );
 
+/// The Newton implementation of [SUNNonlinSolSolve].
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSolve).
 @ffi.Native<
   ffi.Int Function(
     SUNNonlinearSolver,
@@ -14458,6 +22850,11 @@ external int SUNNonlinSolSolve_Newton(
   ffi.Pointer<ffi.Void> mem,
 );
 
+/// This creates a `SUNNonlinearSolver` object for use with SUNDIALS
+/// integrators.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSol_Auto).
 @ffi.Native<
   SUNNonlinearSolver Function(N_Vector, ffi.Int, ffi.UnsignedInt, SUNContext)
 >()
@@ -14468,6 +22865,11 @@ external SUNNonlinearSolver SUNNonlinSol_Auto(
   SUNContext sunctx,
 );
 
+/// This creates a `SUNNonlinearSolver` object for use with SUNDIALS integrators
+/// to solve nonlinear systems of the form `G(y) = y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSol_FixedPoint).
 @ffi.Native<SUNNonlinearSolver Function(N_Vector, ffi.Int, SUNContext)>()
 external SUNNonlinearSolver SUNNonlinSol_FixedPoint(
   N_Vector y,
@@ -14485,6 +22887,11 @@ external SUNNonlinearSolver SUNNonlinSol_FixedPointSens(
   SUNContext sunctx,
 );
 
+/// This creates a `SUNNonlinearSolver` object for use with SUNDIALS integrators
+/// to solve nonlinear systems of the form `F(y) = 0` using Newton’s method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSol_Newton).
 @ffi.Native<SUNNonlinearSolver Function(N_Vector, SUNContext)>()
 external SUNNonlinearSolver SUNNonlinSol_Newton(N_Vector y, SUNContext sunctx);
 
@@ -14495,9 +22902,17 @@ external SUNNonlinearSolver SUNNonlinSol_NewtonSens(
   SUNContext sunctx,
 );
 
+/// Starts timing the region indicated by the `name`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Begin).
 @ffi.Native<SUNErrCode Function(SUNProfiler, ffi.Pointer<ffi.Char>)>()
 external int SUNProfiler_Begin(SUNProfiler p, ffi.Pointer<ffi.Char> name);
 
+/// Creates a new `SUNProfiler` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Create).
 @ffi.Native<
   SUNErrCode Function(SUNComm, ffi.Pointer<ffi.Char>, ffi.Pointer<SUNProfiler>)
 >()
@@ -14507,12 +22922,24 @@ external int SUNProfiler_Create(
   ffi.Pointer<SUNProfiler> p,
 );
 
+/// Ends the timing of a region indicated by the `name`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_End).
 @ffi.Native<SUNErrCode Function(SUNProfiler, ffi.Pointer<ffi.Char>)>()
 external int SUNProfiler_End(SUNProfiler p, ffi.Pointer<ffi.Char> name);
 
+/// Frees a `SUNProfiler` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Free).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNProfiler>)>()
 external int SUNProfiler_Free(ffi.Pointer<SUNProfiler> p);
 
+/// Get the elapsed time for the timer “name” in seconds.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_GetElapsedTime).
 @ffi.Native<
   SUNErrCode Function(
     SUNProfiler,
@@ -14526,12 +22953,20 @@ external int SUNProfiler_GetElapsedTime(
   ffi.Pointer<ffi.Double> time,
 );
 
+/// Get the timer resolution in seconds.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_GetTimerResolution).
 @ffi.Native<SUNErrCode Function(SUNProfiler, ffi.Pointer<ffi.Double>)>()
 external int SUNProfiler_GetTimerResolution(
   SUNProfiler p,
   ffi.Pointer<ffi.Double> resolution,
 );
 
+/// Resets the region timings and counters to zero.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Reset).
 @ffi.Native<SUNErrCode Function(SUNProfiler)>()
 external int SUNProfiler_Reset(SUNProfiler p);
 
@@ -14688,6 +23123,12 @@ external int SUNRCompareTol(double a, double b, double tol);
 @ffi.Native<sunrealtype Function(sunrealtype, ffi.Int)>()
 external double SUNRpowerI(double base, int exponent);
 
+/// This constructor function creates a new sparse matrix from an existing
+/// SUNMATRIX_BAND object by copying all values with magnitude larger than
+/// droptol into the sparse matrix structure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseFromBandMatrix).
 @ffi.Native<SUNMatrix Function(SUNMatrix, sunrealtype, ffi.Int)>()
 external SUNMatrix SUNSparseFromBandMatrix(
   SUNMatrix A,
@@ -14695,6 +23136,12 @@ external SUNMatrix SUNSparseFromBandMatrix(
   int sparsetype,
 );
 
+/// This constructor function creates a new sparse matrix from an existing
+/// SUNMATRIX_DENSE object by copying all values with magnitude larger than
+/// droptol into the sparse matrix structure.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseFromDenseMatrix).
 @ffi.Native<SUNMatrix Function(SUNMatrix, sunrealtype, ffi.Int)>()
 external SUNMatrix SUNSparseFromDenseMatrix(
   SUNMatrix A,
@@ -14702,6 +23149,14 @@ external SUNMatrix SUNSparseFromDenseMatrix(
   int sparsetype,
 );
 
+/// This constructor function creates and allocates memory for a sparse
+/// `SUNMatrix`. Its arguments are the number of rows and columns of the matrix,
+/// M and N, the maximum number of nonzeros to be stored in the matrix, NNZ, and
+/// a flag sparsetype indicating whether to use CSR or CSC format (valid choices
+/// are `SUN_CSR_MAT` or `SUN_CSC_MAT`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix).
 @ffi.Native<
   SUNMatrix Function(
     sunindextype,
@@ -14719,33 +23174,87 @@ external SUNMatrix SUNSparseMatrix(
   SUNContext sunctx,
 );
 
+/// This function returns the number of columns in the sparse `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Columns).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_Columns(SUNMatrix A);
 
+/// This function returns a pointer to the data array for the sparse
+/// `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Data).
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix)>()
 external ffi.Pointer<sunrealtype> SUNSparseMatrix_Data(SUNMatrix A);
 
+/// This function returns a pointer to the index pointer array for the sparse
+/// `SUNMatrix` – for CSR format this is the location of the first entry of each
+/// row in the `data` and `indexvalues` arrays, for CSC format this is the
+/// location of the first entry of each column.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_IndexPointers).
 @ffi.Native<ffi.Pointer<sunindextype> Function(SUNMatrix)>()
 external ffi.Pointer<sunindextype> SUNSparseMatrix_IndexPointers(SUNMatrix A);
 
+/// This function returns a pointer to index value array for the sparse
+/// `SUNMatrix` – for CSR format this is the column index for each nonzero
+/// entry, for CSC format this is the row index for each nonzero entry.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_IndexValues).
 @ffi.Native<ffi.Pointer<sunindextype> Function(SUNMatrix)>()
 external ffi.Pointer<sunindextype> SUNSparseMatrix_IndexValues(SUNMatrix A);
 
+/// This function returns the number of entries allocated for nonzero storage
+/// for the sparse `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_NNZ).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_NNZ(SUNMatrix A);
 
+/// This function returns the number of index pointers for the sparse
+/// `SUNMatrix` (the `indexptrs` array has `NP+1` entries).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_NP).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_NP(SUNMatrix A);
 
+/// This function reallocates internal storage arrays in a sparse matrix so that
+/// the resulting sparse matrix has no wasted space (i.e. the space allocated
+/// for nonzero entries equals the actual number of nonzeros, `indexptrs[NP]`).
+/// Returns a `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Realloc).
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNSparseMatrix_Realloc(SUNMatrix A);
 
+/// Function to reallocate internal sparse matrix storage arrays so that the
+/// resulting sparse matrix has storage for a specified number of nonzeros.
+/// Returns a `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Reallocate).
 @ffi.Native<SUNErrCode Function(SUNMatrix, sunindextype)>()
 external int SUNSparseMatrix_Reallocate(SUNMatrix A, int NNZ);
 
+/// This function returns the number of rows in the sparse `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Rows).
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_Rows(SUNMatrix A);
 
+/// This function returns the storage type (`SUN_CSR_MAT` or `SUN_CSC_MAT`) for
+/// the sparse `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_SparseType).
 @ffi.Native<ffi.Int Function(SUNMatrix)>()
 external int SUNSparseMatrix_SparseType(SUNMatrix A);
 
@@ -14755,15 +23264,31 @@ external int SUNSparseMatrix_ToCSC(SUNMatrix A, ffi.Pointer<SUNMatrix> Bout);
 @ffi.Native<SUNErrCode Function(SUNMatrix, ffi.Pointer<SUNMatrix>)>()
 external int SUNSparseMatrix_ToCSR(SUNMatrix A, ffi.Pointer<SUNMatrix> Bout);
 
+/// This function creates a `SUNStepper` object to which a user should attach
+/// the member data (content) pointer and method function pointers.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Create).
 @ffi.Native<SUNErrCode Function(SUNContext, ffi.Pointer<SUNStepper>)>()
 external int SUNStepper_Create(
   SUNContext sunctx,
   ffi.Pointer<SUNStepper> stepper,
 );
 
+/// This function frees memory allocated by the `SUNStepper` base class and uses
+/// the function pointer optionally specified with `SUNStepper_SetDestroyFn()`
+/// to free the content.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Destroy).
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNStepper>)>()
 external int SUNStepper_Destroy(ffi.Pointer<SUNStepper> stepper);
 
+/// This function evolves the ODE (14.1) towards the time `tout` and stores the
+/// solution at time `tret` in `vret`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Evolve).
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -14779,6 +23304,12 @@ external int SUNStepper_Evolve(
   ffi.Pointer<sunrealtype> tret,
 );
 
+/// This function computes the full right-hand side function of the ODE, `f(t,
+/// v) + r(t)` in (14.1) for a given value of the independent variable `t` and
+/// state vector `v`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_FullRhs).
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -14796,6 +23327,11 @@ external int SUNStepper_FullRhs(
   int mode,
 );
 
+/// This function retrieves the member data (content) pointer from a
+/// `SUNStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_GetContent).
 @ffi.Native<
   SUNErrCode Function(SUNStepper, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -14804,18 +23340,34 @@ external int SUNStepper_GetContent(
   ffi.Pointer<ffi.Pointer<ffi.Void>> content,
 );
 
+/// This function provides the last value of the flag used by the `SUNStepper`
+/// implementation to indicate warnings or errors that occurred during an
+/// operation, e.g., `SUNStepper_Evolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_GetLastFlag).
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Pointer<ffi.Int>)>()
 external int SUNStepper_GetLastFlag(
   SUNStepper stepper,
   ffi.Pointer<ffi.Int> last_flag,
 );
 
+/// This function gets the number of successful time steps taken by the stepper
+/// since it was last initialized.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_GetNumSteps).
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Pointer<suncountertype>)>()
 external int SUNStepper_GetNumSteps(
   SUNStepper stepper,
   ffi.Pointer<suncountertype> nst,
 );
 
+/// This function evolves the ODE (14.1) one timestep towards the time `tout`
+/// and stores the solution at time `tret` in `vret`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_OneStep).
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -14831,30 +23383,68 @@ external int SUNStepper_OneStep(
   ffi.Pointer<sunrealtype> tret,
 );
 
+/// This function reinitalizes the stepper to solve a new problem with the given
+/// initial condition and clears all counters.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_ReInit).
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype, N_Vector)>()
 external int SUNStepper_ReInit(SUNStepper stepper, double t0, N_Vector v0);
 
+/// This function resets the stepper state to the provided independent variable
+/// value and dependent variable vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Reset).
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype, N_Vector)>()
 external int SUNStepper_Reset(SUNStepper stepper, double tR, N_Vector vR);
 
+/// This function resets the index at which new checkpoints will be inserted to
+/// ckptIdxR.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_ResetCheckpointIndex).
 @ffi.Native<SUNErrCode Function(SUNStepper, suncountertype)>()
 external int SUNStepper_ResetCheckpointIndex(SUNStepper stepper, int ckptIdxR);
 
+/// This function attaches a member data (content) pointer to a `SUNStepper`
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetContent).
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Pointer<ffi.Void>)>()
 external int SUNStepper_SetContent(
   SUNStepper stepper,
   ffi.Pointer<ffi.Void> content,
 );
 
+/// This function attaches a `SUNStepperDestroyFn` function to a `SUNStepper`.
+/// The provided function is responsible for freeing any memory allocated for
+/// the `SUNStepper` content.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetDestroyFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperDestroyFn)>()
 external int SUNStepper_SetDestroyFn(
   SUNStepper stepper,
   SUNStepperDestroyFn fn,
 );
 
+/// This function attaches a `SUNStepperEvolveFn` function to a `SUNStepper`
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetEvolveFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperEvolveFn)>()
 external int SUNStepper_SetEvolveFn(SUNStepper stepper, SUNStepperEvolveFn fn);
 
+/// This function sets the data necessary to compute the forcing term (14.2).
+/// This includes the shift and scaling factors for the normalized time `\frac{t -
+/// t_{\text{shift}}}{t_{\text{scale}}}` and the array of polynomial coefficient
+/// vectors `\widehat{f}_k`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetForcing).
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -14872,57 +23462,117 @@ external int SUNStepper_SetForcing(
   int nforcing,
 );
 
+/// This function attaches a `SUNStepperSetForcingFn` function to a `SUNStepper`
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetForcingFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperSetForcingFn)>()
 external int SUNStepper_SetForcingFn(
   SUNStepper stepper,
   SUNStepperSetForcingFn fn,
 );
 
+/// This function attaches a `SUNStepperFullRhsFn` function to a `SUNStepper`
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetFullRhsFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperFullRhsFn)>()
 external int SUNStepper_SetFullRhsFn(
   SUNStepper stepper,
   SUNStepperFullRhsFn fn,
 );
 
+/// This function attaches a `SUNStepperGetNumStepsFn` function to a
+/// `SUNStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetGetNumStepsFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperGetNumStepsFn)>()
 external int SUNStepper_SetGetNumStepsFn(
   SUNStepper stepper,
   SUNStepperGetNumStepsFn fn,
 );
 
+/// This function sets a flag that can be used by `SUNStepper` implementations
+/// to indicate warnings or errors that occurred during an operation, e.g.,
+/// `SUNStepper_Evolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetLastFlag).
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Int)>()
 external int SUNStepper_SetLastFlag(SUNStepper stepper, int last_flag);
 
+/// This function attaches a `SUNStepperOneStepFn` function to a `SUNStepper`
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetOneStepFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperOneStepFn)>()
 external int SUNStepper_SetOneStepFn(
   SUNStepper stepper,
   SUNStepperOneStepFn fn,
 );
 
+/// This function attaches a `SUNStepperReInitFn` function to a `SUNStepper`
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetReInitFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperReInitFn)>()
 external int SUNStepper_SetReInitFn(SUNStepper stepper, SUNStepperReInitFn fn);
 
+/// This function attaches a `SUNStepperResetCheckpointIndexFn` function to a
+/// `SUNStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetResetCheckpointIndexFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperResetCheckpointIndexFn)>()
 external int SUNStepper_SetResetCheckpointIndexFn(
   SUNStepper stepper,
   SUNStepperResetCheckpointIndexFn fn,
 );
 
+/// This function attaches a `SUNStepperResetFn` function to a `SUNStepper`
+/// object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetResetFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperResetFn)>()
 external int SUNStepper_SetResetFn(SUNStepper stepper, SUNStepperResetFn fn);
 
+/// This function specifies the direction of integration (forward or backward).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStepDirection).
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype)>()
 external int SUNStepper_SetStepDirection(SUNStepper stepper, double stepdir);
 
+/// This function attaches a `SUNStepperSetStepDirectionFn` function to a
+/// `SUNStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStepDirectionFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperSetStepDirectionFn)>()
 external int SUNStepper_SetStepDirectionFn(
   SUNStepper stepper,
   SUNStepperSetStepDirectionFn fn,
 );
 
+/// This function specifies the value of the independent variable `t` past which
+/// the solution is not to proceed.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStopTime).
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype)>()
 external int SUNStepper_SetStopTime(SUNStepper stepper, double tstop);
 
+/// This function attaches a `SUNStepperSetStopTimeFn` function to a
+/// `SUNStepper` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStopTimeFn).
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperSetStopTimeFn)>()
 external int SUNStepper_SetStopTimeFn(
   SUNStepper stepper,
@@ -14932,6 +23582,10 @@ external int SUNStepper_SetStopTimeFn(
 @ffi.Native<sunrealtype Function(ffi.Pointer<ffi.Char>)>()
 external double SUNStrToReal(ffi.Pointer<ffi.Char> str);
 
+/// Allocates an empty `SplittingStepCoefficients` object.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Alloc).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int, ffi.Int, ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Alloc(
   int sequential_methods,
@@ -14939,11 +23593,20 @@ external SplittingStepCoefficients SplittingStepCoefficients_Alloc(
   int partitions,
 );
 
+/// Creates copy of the given splitting coefficients.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Copy).
 @ffi.Native<SplittingStepCoefficients Function(SplittingStepCoefficients)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Copy(
   SplittingStepCoefficients coefficients,
 );
 
+/// Allocates a `SplittingStepCoefficients` object and fills it with the given
+/// values.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Create).
 @ffi.Native<
   SplittingStepCoefficients Function(
     ffi.Int,
@@ -14963,19 +23626,40 @@ external SplittingStepCoefficients SplittingStepCoefficients_Create(
   ffi.Pointer<sunrealtype> beta_1d,
 );
 
+/// Deallocate the splitting coefficients memory.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Destroy).
 @ffi.Native<ffi.Void Function(ffi.Pointer<SplittingStepCoefficients>)>()
 external void SplittingStepCoefficients_Destroy(
   ffi.Pointer<SplittingStepCoefficients> coefficients,
 );
 
+/// Converts specified splitting coefficients ID to a string of the same name.
+/// For further information on the current set of splitting coefficients and
+/// their corresponding name, see §2.4.12.3.4.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_IDToName).
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Char> SplittingStepCoefficients_IDToName(int id);
 
+/// Create the coefficients for the first order Lie–Trotter splitting, see
+/// (2.25).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_LieTrotter).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_LieTrotter(
   int partitions,
 );
 
+/// Retrieves specified splitting coefficients. For further information on the
+/// current set of splitting coefficients and their corresponding identifiers,
+/// see §2.4.12.3.4.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_LoadCoefficients).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_LoadCoefficients(
   int id,
@@ -14985,38 +23669,69 @@ external SplittingStepCoefficients SplittingStepCoefficients_LoadCoefficients(
 external SplittingStepCoefficients
 SplittingStepCoefficients_LoadCoefficientsByName(ffi.Pointer<ffi.Char> name);
 
+/// Create the coefficients for the first order parallel splitting method
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Parallel).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Parallel(
   int partitions,
 );
 
+/// Create the coefficients for the second order Strang splitting \[154\], see
+/// (2.27).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Strang).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Strang(
   int partitions,
 );
 
+/// Create the coefficients for the quintuple jump splitting method \[157\]
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_SuzukiFractal).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int, ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_SuzukiFractal(
   int partitions,
   int order,
 );
 
+/// Create the coefficients for the second order, symmetrized Lie–Trotter
+/// splitting \[153\]
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_SymmetricParallel).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_SymmetricParallel(
   int partitions,
 );
 
+/// Create the coefficients for a splitting method of Suzuki \[158\]
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_ThirdOrderSuzuki).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_ThirdOrderSuzuki(
   int partitions,
 );
 
+/// Create the coefficients for the triple jump splitting method \[44\]
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_TripleJump).
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int, ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_TripleJump(
   int partitions,
   int order,
 );
 
+/// This function allocates and initializes memory for a problem to be solved
+/// using the SplittingStep time-stepping module in ARKODE.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepCreate).
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ffi.Pointer<SUNStepper>,
@@ -15034,6 +23749,11 @@ external ffi.Pointer<ffi.Void> SplittingStepCreate(
   SUNContext sunctx,
 );
 
+/// Returns the number of times the `SUNStepper` for the given partition index
+/// has been evolved (so far).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepGetNumEvolves).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Long>)
 >()
@@ -15043,6 +23763,11 @@ external int SplittingStepGetNumEvolves(
   ffi.Pointer<ffi.Long> evolves,
 );
 
+/// Provides required problem specifications and re-initializes the
+/// SplittingStep time-stepper module.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepReInit).
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -15060,6 +23785,10 @@ external int SplittingStepReInit(
   N_Vector y0,
 );
 
+/// Specifies a set of coefficients for the operator splitting method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepSetCoefficients).
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SplittingStepCoefficients)
 >()
@@ -15068,13 +23797,46 @@ external int SplittingStepSetCoefficients(
   SplittingStepCoefficients coefficients,
 );
 
+/// The type of error accumulation that ARKODE should use.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKAccumError).
 sealed class ARKAccumError {
+  /// No accumulation should be performed
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKAccumError.ARK_ACCUMERROR_NONE).
   static const ARK_ACCUMERROR_NONE = 0;
+
+  /// Computes `\text{reltol} \max\limits_{i \in \mathcal{S}} \|y_i -
+  /// \tilde{y}_i\|_{\text{WRMS}}`
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKAccumError.ARK_ACCUMERROR_MAX).
   static const ARK_ACCUMERROR_MAX = 1;
+
+  /// Computes `\text{reltol} \sum\limits_{i \in \mathcal{S}} \|y_i -
+  /// \tilde{y}_i\|_{\text{WRMS}}`
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKAccumError.ARK_ACCUMERROR_SUM).
   static const ARK_ACCUMERROR_SUM = 2;
+
+  /// Computes `\frac{\text{reltol}}{\Delta t_{\mathcal{S}}} \sum\limits_{i \in
+  /// \mathcal{S}} h_i \|y_i - \tilde{y}_i\|_{\text{WRMS}}`, where `h_i` is the
+  /// step size used when computing `y_i`, and `\Delta t_{\mathcal{S}}` denotes
+  /// the elapsed time over which `\mathcal{S}` is taken.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKAccumError.ARK_ACCUMERROR_AVG).
   static const ARK_ACCUMERROR_AVG = 3;
 }
 
+/// This function implements a time step adaptivity algorithm that chooses `h`
+/// to satisfy the error tolerances.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKAdaptFn).
 typedef ARKAdaptFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15094,6 +23856,12 @@ typedef ARKAdaptFn =
         )
       >
     >;
+
+/// This cfn function performs all inter-process communication necessary for the
+/// execution of the gloc function above, using the input vector y.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKCommFn).
 typedef ARKCommFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15105,6 +23873,13 @@ typedef ARKCommFn =
         )
       >
     >;
+
+/// These functions compute the dominant eigenvalue of the Jacobian of the ODE
+/// right-hand side for a given value of the independent variable `t` and state
+/// vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_supplied.html#c.ARKDomEigFn).
 typedef ARKDomEigFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15121,6 +23896,11 @@ typedef ARKDomEigFn =
         )
       >
     >;
+
+/// This function computes the WRMS error weights for the vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKEwtFn).
 typedef ARKEwtFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15131,6 +23911,12 @@ typedef ARKEwtFn =
         )
       >
     >;
+
+/// This function predicts the maximum stable step size for the explicit portion
+/// of the ODE system.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKExpStabFn).
 typedef ARKExpStabFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15142,6 +23928,12 @@ typedef ARKExpStabFn =
         )
       >
     >;
+
+/// This gloc function computes `g(t,y)`. It fills the vector glocal as a
+/// function of t and y.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKLocalFn).
 typedef ARKLocalFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15154,6 +23946,12 @@ typedef ARKLocalFn =
         )
       >
     >;
+
+/// This function computes the Jacobian matrix `J(t,y) = \dfrac{\partial
+/// f^I}{\partial y}(t,y)` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsJacFn).
 typedef ARKLsJacFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15169,6 +23967,12 @@ typedef ARKLsJacFn =
         )
       >
     >;
+
+/// This function preprocesses and/or evaluates any Jacobian-related data needed
+/// by the Jacobian-times-vector routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsJacTimesSetupFn).
 typedef ARKLsJacTimesSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15180,6 +23984,12 @@ typedef ARKLsJacTimesSetupFn =
         )
       >
     >;
+
+/// This function computes the product `Jv` where `J(t,y) \approx
+/// \dfrac{\partial f^I}{\partial y}(t,y)` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsJacTimesVecFn).
 typedef ARKLsJacTimesVecFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15194,6 +24004,12 @@ typedef ARKLsJacTimesVecFn =
         )
       >
     >;
+
+/// This function computes the linear system matrix `\mathcal{A}(t,y) = M(t) -
+/// \gamma J(t,y)` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsLinSysFn).
 typedef ARKLsLinSysFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15213,6 +24029,11 @@ typedef ARKLsLinSysFn =
         )
       >
     >;
+
+/// This function computes the mass matrix `M(t)` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsMassFn).
 typedef ARKLsMassFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15226,12 +24047,23 @@ typedef ARKLsMassFn =
         )
       >
     >;
+
+/// This function preprocesses and/or evaluates mass-matrix-related data needed
+/// by the preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsMassPrecSetupFn).
 typedef ARKLsMassPrecSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
         ffi.Int Function(sunrealtype t, ffi.Pointer<ffi.Void> user_data)
       >
     >;
+
+/// This function solves the preconditioner system `Pz=r`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsMassPrecSolveFn).
 typedef ARKLsMassPrecSolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15245,12 +24077,23 @@ typedef ARKLsMassPrecSolveFn =
         )
       >
     >;
+
+/// This function preprocesses and/or evaluates any mass-matrix-related data
+/// needed by the mass-matrix-times-vector routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsMassTimesSetupFn).
 typedef ARKLsMassTimesSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
         ffi.Int Function(sunrealtype t, ffi.Pointer<ffi.Void> mtimes_data)
       >
     >;
+
+/// This function computes the product `M(t)\, v` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsMassTimesVecFn).
 typedef ARKLsMassTimesVecFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15262,6 +24105,12 @@ typedef ARKLsMassTimesVecFn =
         )
       >
     >;
+
+/// This function preprocesses and/or evaluates Jacobian-related data needed by
+/// the preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsPrecSetupFn).
 typedef ARKLsPrecSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15276,6 +24125,11 @@ typedef ARKLsPrecSetupFn =
         )
       >
     >;
+
+/// This function solves the preconditioner system `Pz=r`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKLsPrecSolveFn).
 typedef ARKLsPrecSolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15293,92 +24147,462 @@ typedef ARKLsPrecSolveFn =
       >
     >;
 
+/// Binds the SUNDIALS C declaration `ARKODE_DIRKTableID`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_DIRKTableID).
 sealed class ARKODE_DIRKTableID {
   static const ARKODE_DIRK_NONE = -1;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SDIRK_2_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SDIRK_2_1_2).
   static const ARKODE_SDIRK_2_1_2 = 100;
   static const ARKODE_MIN_DIRK_NUM = 100;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_BILLINGTON_3_3_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_BILLINGTON_3_3_2).
   static const ARKODE_BILLINGTON_3_3_2 = 101;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_TRBDF2_3_3_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_TRBDF2_3_3_2).
   static const ARKODE_TRBDF2_3_3_2 = 102;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_KVAERNO_4_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_KVAERNO_4_2_3).
   static const ARKODE_KVAERNO_4_2_3 = 103;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK324L2SA_DIRK_4_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK324L2SA_DIRK_4_2_3).
   static const ARKODE_ARK324L2SA_DIRK_4_2_3 = 104;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_CASH_5_2_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_CASH_5_2_4).
   static const ARKODE_CASH_5_2_4 = 105;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_CASH_5_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_CASH_5_3_4).
   static const ARKODE_CASH_5_3_4 = 106;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SDIRK_5_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SDIRK_5_3_4).
   static const ARKODE_SDIRK_5_3_4 = 107;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_KVAERNO_5_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_KVAERNO_5_3_4).
   static const ARKODE_KVAERNO_5_3_4 = 108;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK436L2SA_DIRK_6_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK436L2SA_DIRK_6_3_4).
   static const ARKODE_ARK436L2SA_DIRK_6_3_4 = 109;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_KVAERNO_7_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_KVAERNO_7_4_5).
   static const ARKODE_KVAERNO_7_4_5 = 110;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK548L2SA_DIRK_8_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK548L2SA_DIRK_8_4_5).
   static const ARKODE_ARK548L2SA_DIRK_8_4_5 = 111;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK437L2SA_DIRK_7_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK437L2SA_DIRK_7_3_4).
   static const ARKODE_ARK437L2SA_DIRK_7_3_4 = 112;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK548L2SAb_DIRK_8_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK548L2SAb_DIRK_8_4_5).
   static const ARKODE_ARK548L2SAb_DIRK_8_4_5 = 113;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK324L2SA_4_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK324L2SA_4_2_3).
   static const ARKODE_ESDIRK324L2SA_4_2_3 = 114;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK325L2SA_5_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK325L2SA_5_2_3).
   static const ARKODE_ESDIRK325L2SA_5_2_3 = 115;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK32I5L2SA_5_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK32I5L2SA_5_2_3).
   static const ARKODE_ESDIRK32I5L2SA_5_2_3 = 116;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK436L2SA_6_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK436L2SA_6_3_4).
   static const ARKODE_ESDIRK436L2SA_6_3_4 = 117;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK43I6L2SA_6_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK43I6L2SA_6_3_4).
   static const ARKODE_ESDIRK43I6L2SA_6_3_4 = 118;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_QESDIRK436L2SA_6_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_QESDIRK436L2SA_6_3_4).
   static const ARKODE_QESDIRK436L2SA_6_3_4 = 119;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK437L2SA_7_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK437L2SA_7_3_4).
   static const ARKODE_ESDIRK437L2SA_7_3_4 = 120;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK547L2SA_7_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK547L2SA_7_4_5).
   static const ARKODE_ESDIRK547L2SA_7_4_5 = 121;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK547L2SA2_7_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK547L2SA2_7_4_5).
   static const ARKODE_ESDIRK547L2SA2_7_4_5 = 122;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_GKC21_ESDIRK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_GKC21_ESDIRK_3_1_2).
   static const ARKODE_GKC21_ESDIRK_3_1_2 = 123;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_BACKWARD_EULER_1_1`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_BACKWARD_EULER_1_1).
   static const ARKODE_BACKWARD_EULER_1_1 = 124;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_IMPLICIT_MIDPOINT_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_IMPLICIT_MIDPOINT_1_2).
   static const ARKODE_IMPLICIT_MIDPOINT_1_2 = 125;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_IMPLICIT_TRAPEZOIDAL_2_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_IMPLICIT_TRAPEZOIDAL_2_2).
   static const ARKODE_IMPLICIT_TRAPEZOIDAL_2_2 = 126;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SSP_DIRK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SSP_DIRK_3_1_2).
   static const ARKODE_SSP_DIRK_3_1_2 = 127;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SSP_LSPUM_SDIRK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SSP_LSPUM_SDIRK_3_1_2).
   static const ARKODE_SSP_LSPUM_SDIRK_3_1_2 = 128;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ESDIRK_4_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ESDIRK_4_2_3).
   static const ARKODE_ESDIRK_4_2_3 = 129;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARS222_ESDIRK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARS222_ESDIRK_3_1_2).
   static const ARKODE_ARS222_ESDIRK_3_1_2 = 130;
   static const ARKODE_MAX_DIRK_NUM = 130;
 }
 
+/// Binds the SUNDIALS C declaration `ARKODE_ERKTableID`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ERKTableID).
 sealed class ARKODE_ERKTableID {
   static const ARKODE_ERK_NONE = -1;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_HEUN_EULER_2_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_HEUN_EULER_2_1_2).
   static const ARKODE_HEUN_EULER_2_1_2 = 0;
   static const ARKODE_MIN_ERK_NUM = 0;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_BOGACKI_SHAMPINE_4_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_BOGACKI_SHAMPINE_4_2_3).
   static const ARKODE_BOGACKI_SHAMPINE_4_2_3 = 1;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK324L2SA_ERK_4_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK324L2SA_ERK_4_2_3).
   static const ARKODE_ARK324L2SA_ERK_4_2_3 = 2;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ZONNEVELD_5_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ZONNEVELD_5_3_4).
   static const ARKODE_ZONNEVELD_5_3_4 = 3;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK436L2SA_ERK_6_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK436L2SA_ERK_6_3_4).
   static const ARKODE_ARK436L2SA_ERK_6_3_4 = 4;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SAYFY_ABURUB_6_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SAYFY_ABURUB_6_3_4).
   static const ARKODE_SAYFY_ABURUB_6_3_4 = 5;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_CASH_KARP_6_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_CASH_KARP_6_4_5).
   static const ARKODE_CASH_KARP_6_4_5 = 6;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_FEHLBERG_6_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_FEHLBERG_6_4_5).
   static const ARKODE_FEHLBERG_6_4_5 = 7;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_DORMAND_PRINCE_7_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_DORMAND_PRINCE_7_4_5).
   static const ARKODE_DORMAND_PRINCE_7_4_5 = 8;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK548L2SA_ERK_8_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK548L2SA_ERK_8_4_5).
   static const ARKODE_ARK548L2SA_ERK_8_4_5 = 9;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_VERNER_8_5_6`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_VERNER_8_5_6).
   static const ARKODE_VERNER_8_5_6 = 10;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_FEHLBERG_13_7_8`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_FEHLBERG_13_7_8).
   static const ARKODE_FEHLBERG_13_7_8 = 11;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_KNOTH_WOLKE_3_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_KNOTH_WOLKE_3_3).
   static const ARKODE_KNOTH_WOLKE_3_3 = 12;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK437L2SA_ERK_7_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK437L2SA_ERK_7_3_4).
   static const ARKODE_ARK437L2SA_ERK_7_3_4 = 13;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARK548L2SAb_ERK_8_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARK548L2SAb_ERK_8_4_5).
   static const ARKODE_ARK548L2SAb_ERK_8_4_5 = 14;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_GKC21_ERK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_GKC21_ERK_3_1_2).
   static const ARKODE_GKC21_ERK_3_1_2 = 15;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SOFRONIOU_SPALETTA_5_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SOFRONIOU_SPALETTA_5_3_4).
   static const ARKODE_SOFRONIOU_SPALETTA_5_3_4 = 16;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SHU_OSHER_3_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SHU_OSHER_3_2_3).
   static const ARKODE_SHU_OSHER_3_2_3 = 17;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_VERNER_9_5_6`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_VERNER_9_5_6).
   static const ARKODE_VERNER_9_5_6 = 18;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_VERNER_10_6_7`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_VERNER_10_6_7).
   static const ARKODE_VERNER_10_6_7 = 19;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_VERNER_13_7_8`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_VERNER_13_7_8).
   static const ARKODE_VERNER_13_7_8 = 20;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_VERNER_16_8_9`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_VERNER_16_8_9).
   static const ARKODE_VERNER_16_8_9 = 21;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_FORWARD_EULER_1_1`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_FORWARD_EULER_1_1).
   static const ARKODE_FORWARD_EULER_1_1 = 22;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_RALSTON_EULER_2_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_RALSTON_EULER_2_1_2).
   static const ARKODE_RALSTON_EULER_2_1_2 = 23;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_EXPLICIT_MIDPOINT_EULER_2_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_EXPLICIT_MIDPOINT_EULER_2_1_2).
   static const ARKODE_EXPLICIT_MIDPOINT_EULER_2_1_2 = 24;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_RALSTON_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_RALSTON_3_1_2).
   static const ARKODE_RALSTON_3_1_2 = 25;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_TSITOURAS_7_4_5`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_TSITOURAS_7_4_5).
   static const ARKODE_TSITOURAS_7_4_5 = 26;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SSP_ERK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SSP_ERK_3_1_2).
   static const ARKODE_SSP_ERK_3_1_2 = 27;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SSP_ERK_4_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SSP_ERK_4_1_2).
   static const ARKODE_SSP_ERK_4_1_2 = 28;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SSP_ERK_4_2_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SSP_ERK_4_2_3).
   static const ARKODE_SSP_ERK_4_2_3 = 29;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SSP_ERK_10_3_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SSP_ERK_10_3_4).
   static const ARKODE_SSP_ERK_10_3_4 = 30;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SSP_LSPUM_ERK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SSP_LSPUM_ERK_3_1_2).
   static const ARKODE_SSP_LSPUM_ERK_3_1_2 = 31;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_ARS222_ERK_3_1_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_ARS222_ERK_3_1_2).
   static const ARKODE_ARS222_ERK_3_1_2 = 32;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_KUTTA_RK4a_4_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_KUTTA_RK4a_4_4).
   static const ARKODE_KUTTA_RK4a_4_4 = 33;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_KUTTA_RK4b_4_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_KUTTA_RK4b_4_4).
   static const ARKODE_KUTTA_RK4b_4_4 = 34;
   static const ARKODE_MAX_ERK_NUM = 34;
 }
 
+/// Second order Runge–Kutta–Chebyshev method
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.ARKODE_LSRKMethodType).
 sealed class ARKODE_LSRKMethodType {
+  /// Second order Runge–Kutta–Chebyshev method
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.ARKODE_LSRKMethodType.ARKODE_LSRK_RKC_2).
   static const ARKODE_LSRK_RKC_2 = 0;
+
+  /// Second order Runge–Kutta–Legendre method
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.ARKODE_LSRKMethodType.ARKODE_LSRK_RKL_2).
   static const ARKODE_LSRK_RKL_2 = 1;
+
+  /// Second order, s-stage SSP(s,2) method
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.ARKODE_LSRKMethodType.ARKODE_LSRK_SSP_S_2).
   static const ARKODE_LSRK_SSP_S_2 = 2;
+
+  /// Third order, s-stage SSP(s,3) method
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.ARKODE_LSRKMethodType.ARKODE_LSRK_SSP_S_3).
   static const ARKODE_LSRK_SSP_S_3 = 3;
+
+  /// Fourth order, 10-stage SSP(10,4) method
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.ARKODE_LSRKMethodType.ARKODE_LSRK_SSP_10_4).
   static const ARKODE_LSRK_SSP_10_4 = 4;
 }
 
+/// Binds the SUNDIALS C declaration `ARKODE_MRITableID`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.ARKODE_MRITableID).
 sealed class ARKODE_MRITableID {
   static const ARKODE_MRI_NONE = -1;
   static const ARKODE_MIS_KW3 = 200;
@@ -15415,24 +24639,92 @@ sealed class ARKODE_MRITableID {
   static const ARKODE_MAX_MRI_NUM = 229;
 }
 
+/// Binds the SUNDIALS C declaration `ARKODE_SPRKMethodID`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRKMethodID).
 sealed class ARKODE_SPRKMethodID {
   static const ARKODE_SPRK_NONE = -1;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_EULER_1_1`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_EULER_1_1).
   static const ARKODE_SPRK_EULER_1_1 = 0;
   static const ARKODE_MIN_SPRK_NUM = 0;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_LEAPFROG_2_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_LEAPFROG_2_2).
   static const ARKODE_SPRK_LEAPFROG_2_2 = 1;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_PSEUDO_LEAPFROG_2_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_PSEUDO_LEAPFROG_2_2).
   static const ARKODE_SPRK_PSEUDO_LEAPFROG_2_2 = 2;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_RUTH_3_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_RUTH_3_3).
   static const ARKODE_SPRK_RUTH_3_3 = 3;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_MCLACHLAN_2_2`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_MCLACHLAN_2_2).
   static const ARKODE_SPRK_MCLACHLAN_2_2 = 4;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_MCLACHLAN_3_3`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_MCLACHLAN_3_3).
   static const ARKODE_SPRK_MCLACHLAN_3_3 = 5;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_CANDY_ROZMUS_4_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_CANDY_ROZMUS_4_4).
   static const ARKODE_SPRK_CANDY_ROZMUS_4_4 = 6;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_MCLACHLAN_4_4`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_MCLACHLAN_4_4).
   static const ARKODE_SPRK_MCLACHLAN_4_4 = 7;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_MCLACHLAN_5_6`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_MCLACHLAN_5_6).
   static const ARKODE_SPRK_MCLACHLAN_5_6 = 8;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_YOSHIDA_6_8`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_YOSHIDA_6_8).
   static const ARKODE_SPRK_YOSHIDA_6_8 = 9;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_SUZUKI_UMENO_8_16`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_SUZUKI_UMENO_8_16).
   static const ARKODE_SPRK_SUZUKI_UMENO_8_16 = 10;
+
+  /// Binds the SUNDIALS C declaration `ARKODE_SPRK_SOFRONIOU_10_36`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Butcher_link.html#c.ARKODE_SPRK_SOFRONIOU_10_36).
   static const ARKODE_SPRK_SOFRONIOU_10_36 = 11;
   static const ARKODE_MAX_SPRK_NUM = 11;
 }
 
+/// Binds the SUNDIALS C declaration `ARKODE_SplittingCoefficientsID`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.ARKODE_SplittingCoefficientsID).
 sealed class ARKODE_SplittingCoefficientsID {
   static const ARKODE_SPLITTING_NONE = -1;
   static const ARKODE_SPLITTING_LIE_TROTTER_1_1_2 = 0;
@@ -15446,6 +24738,10 @@ sealed class ARKODE_SplittingCoefficientsID {
   static const ARKODE_MAX_SPLITTING_NUM = 6;
 }
 
+/// A function to postprocess step or stage data.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKPostProcessFn).
 typedef ARKPostProcessFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15456,6 +24752,11 @@ typedef ARKPostProcessFn =
         )
       >
     >;
+
+/// A function to be called after each successful step attempt.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKPostStepFn).
 typedef ARKPostStepFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15467,6 +24768,11 @@ typedef ARKPostStepFn =
         )
       >
     >;
+
+/// A function to be called before right-hand side (RHS) evaluations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKPreRhsFn).
 typedef ARKPreRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15477,6 +24783,11 @@ typedef ARKPreRhsFn =
         )
       >
     >;
+
+/// A function to be called before each internal step attempt.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKPreStepFn).
 typedef ARKPreStepFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15489,6 +24800,12 @@ typedef ARKPreStepFn =
         )
       >
     >;
+
+/// When applying relaxation, an `ARKRelaxFn()` function is required to compute
+/// the conservative or dissipative function `\xi(y)`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKRelaxFn).
 typedef ARKRelaxFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15499,6 +24816,12 @@ typedef ARKRelaxFn =
         )
       >
     >;
+
+/// When applying relaxation, an `ARKRelaxJacFn()` function is required to
+/// compute the Jacobian `\xi'(y)` of the `ARKRelaxFn()` `\xi(y)`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKRelaxJacFn).
 typedef ARKRelaxJacFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15510,11 +24833,30 @@ typedef ARKRelaxJacFn =
       >
     >;
 
+/// Nonlinear solver identifiers used to specify the method for solving (2.68)
+/// when relaxation is enabled.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Constants_link.html#c.ARKRelaxSolver).
 sealed class ARKRelaxSolver {
+  /// Brent’s method
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Constants_link.html#c.ARKRelaxSolver.ARK_RELAX_BRENT).
   static const ARK_RELAX_BRENT = 0;
+
+  /// Newton’s method
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Constants_link.html#c.ARKRelaxSolver.ARK_RELAX_NEWTON).
   static const ARK_RELAX_NEWTON = 1;
 }
 
+/// These functions compute the ODE right-hand side for a given value of the
+/// independent variable `t` and state vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKRhsFn).
 typedef ARKRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15526,6 +24868,12 @@ typedef ARKRhsFn =
         )
       >
     >;
+
+/// This function implements a vector-valued function `g(t,y)` such that roots
+/// are sought for the components `g_i(t,y)`, `i=0,\ldots,` nrtfn-1.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKRootFn).
 typedef ARKRootFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15537,6 +24885,11 @@ typedef ARKRootFn =
         )
       >
     >;
+
+/// This function computes the WRMS residual weights for the vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKRwtFn).
 typedef ARKRwtFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15547,6 +24900,11 @@ typedef ARKRwtFn =
         )
       >
     >;
+
+/// This function updates the prediction for the implicit stage solution.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKStagePredictFn).
 typedef ARKStagePredictFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15557,6 +24915,12 @@ typedef ARKStagePredictFn =
         )
       >
     >;
+
+/// This function resizes the vector y to match the dimensions of the supplied
+/// vector, ytemplate.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.ARKVecResizeFn).
 typedef ARKVecResizeFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15732,8 +25096,16 @@ const int ARK_VECTOROP_ERR = -28;
 
 const int ARK_WARNING = 99;
 
+/// Binds the SUNDIALS C declaration `ARKodeButcherTable`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable).
 typedef ARKodeButcherTable = ffi.Pointer<ARKodeButcherTableMem>;
 
+/// Structure for storing a Butcher table
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTableMem).
 final class ARKodeButcherTableMem extends ffi.Struct {
   @ffi.Int()
   external int q;
@@ -15771,8 +25143,16 @@ final class ARKodeButcherTableMem extends ffi.Struct {
     ..ref.d = d;
 }
 
+/// Binds the SUNDIALS C declaration `ARKodeSPRKTable`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable).
 typedef ARKodeSPRKTable = ffi.Pointer<ARKodeSPRKTableMem>;
 
+/// Structure representing the SPRK method that holds the method coefficients.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTableMem).
 final class ARKodeSPRKTableMem extends ffi.Struct {
   @ffi.Int()
   external int q;
@@ -15801,6 +25181,11 @@ const int CSC_MAT = 0;
 
 const int CSR_MAT = 1;
 
+/// This `cfn` function performs all interprocess communication necessary for
+/// the execution of the `gloc` function above, using the input vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVCommFn).
 typedef CVCommFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15812,6 +25197,11 @@ typedef CVCommFn =
         )
       >
     >;
+
+/// This function computes the WRMS error weights for the vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVEwtFn).
 typedef CVEwtFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15822,6 +25212,12 @@ typedef CVEwtFn =
         )
       >
     >;
+
+/// This `gloc` function computes `g(t,y)`. It loads the vector `glocal` as a
+/// function of `t` and `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVLocalFn).
 typedef CVLocalFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15834,6 +25230,12 @@ typedef CVLocalFn =
         )
       >
     >;
+
+/// This function computes the Jacobian matrix `J = \dfrac{\partial f}{\partial
+/// y}` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVLsJacFn).
 typedef CVLsJacFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15849,6 +25251,12 @@ typedef CVLsJacFn =
         )
       >
     >;
+
+/// This function preprocesses and/or evaluates Jacobian-related data needed by
+/// the Jacobian-times-vector routine.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVLsJacTimesSetupFn).
 typedef CVLsJacTimesSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15860,6 +25268,12 @@ typedef CVLsJacTimesSetupFn =
         )
       >
     >;
+
+/// This function computes the product `Jv = \dfrac{\partial f(t,y)}{\partial y}
+/// v` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVLsJacTimesVecFn).
 typedef CVLsJacTimesVecFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15874,6 +25288,12 @@ typedef CVLsJacTimesVecFn =
         )
       >
     >;
+
+/// This function computes the linear system matrix `M = I - \gamma J` (or an
+/// approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVLsLinSysFn).
 typedef CVLsLinSysFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15892,6 +25312,12 @@ typedef CVLsLinSysFn =
         )
       >
     >;
+
+/// This function preprocesses and/or evaluates Jacobian-related data needed by
+/// the preconditioner.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVLsPrecSetupFn).
 typedef CVLsPrecSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15906,6 +25332,11 @@ typedef CVLsPrecSetupFn =
         )
       >
     >;
+
+/// This function solves the preconditioned system `Pz = r`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVLsPrecSolveFn).
 typedef CVLsPrecSolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15922,6 +25353,12 @@ typedef CVLsPrecSolveFn =
         )
       >
     >;
+
+/// This function is used to monitor the CVODE integrator throughout a
+/// simulation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVMonitorFn).
 typedef CVMonitorFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15931,6 +25368,12 @@ typedef CVMonitorFn =
         )
       >
     >;
+
+/// This function computes the projection of the solution and, if enabled, the
+/// error on to the constraint manifold.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVProjFn).
 typedef CVProjFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15944,6 +25387,12 @@ typedef CVProjFn =
         )
       >
     >;
+
+/// This function computes the quadrature equation right-hand side for a given
+/// value of the independent variable `t` and state vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVQuadRhsFn).
 typedef CVQuadRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15955,6 +25404,12 @@ typedef CVQuadRhsFn =
         )
       >
     >;
+
+/// This function computes the sensitivity quadrature equation right-hand side
+/// for a given value of the independent variable `` t` `` and state vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVQuadSensRhsFn).
 typedef CVQuadSensRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15971,6 +25426,12 @@ typedef CVQuadSensRhsFn =
         )
       >
     >;
+
+/// This function computes the ODE right-hand side for a given value of the
+/// independent variable `t` and state vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVRhsFn).
 typedef CVRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15982,6 +25443,12 @@ typedef CVRhsFn =
         )
       >
     >;
+
+/// This function implements a vector-valued function `g(t,y)` such that the
+/// roots of the `nrtfn` components `g_i(t,y)` are sought.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVRootFn).
 typedef CVRootFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -15993,6 +25460,14 @@ typedef CVRootFn =
         )
       >
     >;
+
+/// This function computes the sensitivity right-hand side for one sensitivity
+/// equation at a time. It must compute the vector `(\frac{\partial f}{\partial
+/// y}) s_i(t) + (\frac{\partial f}{\partial p_i})` for `i` = `iS` and store it
+/// in `ySdot`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVSensRhs1Fn).
 typedef CVSensRhs1Fn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16010,6 +25485,13 @@ typedef CVSensRhs1Fn =
         )
       >
     >;
+
+/// This function computes the sensitivity right-hand side for all sensitivity
+/// equations at once. It must compute the vectors `\dfrac{\partial f}{\partial
+/// y} s_i(t) + \dfrac{\partial f}{\partial p_i}` and store them in `ySdot[i]`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVSensRhsFn).
 typedef CVSensRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16179,6 +25661,12 @@ final class GenericSUNMatrix extends ffi.Opaque {}
 
 final class GenericSUNNonlinearSolver extends ffi.Opaque {}
 
+/// This `Gcomm` function performs all inter-processor communications necessary
+/// for the execution of the `Gres` function above, using the input vectors `yy`
+/// and `yp`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDCommFn).
 typedef IDABBDCommFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16191,6 +25679,12 @@ typedef IDABBDCommFn =
         )
       >
     >;
+
+/// This `Gres` function computes `G(t,y,\dot{y})`. It loads the vector `gval`
+/// as a function of `tt`, `yy`, and `yp`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDLocalFn).
 typedef IDABBDLocalFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16204,6 +25698,11 @@ typedef IDABBDLocalFn =
         )
       >
     >;
+
+/// This function computes the WRMS error weights for the vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAEwtFn).
 typedef IDAEwtFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16214,6 +25713,12 @@ typedef IDAEwtFn =
         )
       >
     >;
+
+/// This function computes the Jacobian matrix `J` of the DAE system (or an
+/// approximation to it), defined by (5.6).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDALsJacFn).
 typedef IDALsJacFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16231,6 +25736,12 @@ typedef IDALsJacFn =
         )
       >
     >;
+
+/// This function setups any data needed by `Jv` product function (see
+/// `IDALsJacTimesVecFn`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDALsJacTimesSetupFn).
 typedef IDALsJacTimesSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16244,6 +25755,13 @@ typedef IDALsJacTimesSetupFn =
         )
       >
     >;
+
+/// This function computes the product `Jv` of the DAE system Jacobian `J` (or
+/// an approximation to it) and a given vector `v`, where `J` is defined by
+/// (5.6).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDALsJacTimesVecFn).
 typedef IDALsJacTimesVecFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16261,6 +25779,11 @@ typedef IDALsJacTimesVecFn =
         )
       >
     >;
+
+/// This function solves the preconditioning system `Pz = r`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDALsPrecSetupFn).
 typedef IDALsPrecSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16274,6 +25797,11 @@ typedef IDALsPrecSetupFn =
         )
       >
     >;
+
+/// This function solves the preconditioning system `Pz = r`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDALsPrecSolveFn).
 typedef IDALsPrecSolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16290,6 +25818,12 @@ typedef IDALsPrecSolveFn =
         )
       >
     >;
+
+/// This function computes the quadrature equation right-hand side for a given
+/// value of the independent variable `t` and state vectors `y` and `\dot{y}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadRhsFn).
 typedef IDAQuadRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16302,6 +25836,12 @@ typedef IDAQuadRhsFn =
         )
       >
     >;
+
+/// This function computes the sensitivity quadrature equation right-hand side
+/// for a given value of the independent variable `t` and state vector `y`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensRhsFn).
 typedef IDAQuadSensRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16321,6 +25861,12 @@ typedef IDAQuadSensRhsFn =
         )
       >
     >;
+
+/// This function computes the problem residual for given values of the
+/// independent variable `t`, state vector `y`, and derivative `\dot{y}`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAResFn).
 typedef IDAResFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16333,6 +25879,13 @@ typedef IDAResFn =
         )
       >
     >;
+
+/// This function computes a vector-valued function `g(t,y,\dot{y})` such that
+/// the roots of the `nrtfn` components `g_i(t,y,\dot{y})` are to be found
+/// during the integration.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDARootFn).
 typedef IDARootFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16345,6 +25898,14 @@ typedef IDARootFn =
         )
       >
     >;
+
+/// This function computes the sensitivity residual for all sensitivity
+/// equations. It must compute the vectors `\left({\partial F}/{\partial
+/// y_i}\right)s_i(t) + \left({\partial F}/{\partial \dot y}\right) \dot{s}_i(t) +
+/// \left({\partial F}/{\partial p_i}\right)` and store them in `resvalS[i]`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensResFn).
 typedef IDASensResFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16491,6 +26052,11 @@ const int IDA_Y_INIT = 2;
 
 final class IDAadjCheckPointRec extends ffi.Opaque {}
 
+/// This `Gcomm` function performs all inter-processor communications necessary
+/// for the execution of the `Gloc` function above, using the input vectors `u`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDCommFn).
 typedef KINBBDCommFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16501,6 +26067,12 @@ typedef KINBBDCommFn =
         )
       >
     >;
+
+/// This `Gloc` function computes `G(u)`, and outputs the resulting vector as
+/// `gval`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDLocalFn).
 typedef KINBBDLocalFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16512,6 +26084,12 @@ typedef KINBBDLocalFn =
         )
       >
     >;
+
+/// This function computes the damping factor, `0 < \beta_n \leq 1`, for
+/// fixed-point and Picard iterations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINDampingFn).
 typedef KINDampingFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16526,6 +26104,14 @@ typedef KINDampingFn =
         )
       >
     >;
+
+/// This function computes an Anderson acceleration depth parameter, `0 \leq
+/// \hat{m}_n \leq \min\{m_n, m_\textrm{max}\}` to replace the current depth,
+/// `m_n`, where `m_\textrm{max}` is the maximum acceleration space size (see
+/// `KINSetMAA()`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINDepthFn).
 typedef KINDepthFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16543,6 +26129,12 @@ typedef KINDepthFn =
         )
       >
     >;
+
+/// This function computes the Jacobian matrix `J(u)` (or an approximation to
+/// it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINLsJacFn).
 typedef KINLsJacFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16556,6 +26148,11 @@ typedef KINLsJacFn =
         )
       >
     >;
+
+/// This function computes the product `J v` (or an approximation to it).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINLsJacTimesVecFn).
 typedef KINLsJacTimesVecFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16568,6 +26165,12 @@ typedef KINLsJacTimesVecFn =
         )
       >
     >;
+
+/// This function evaluates and/or preprocesses Jacobian-related data needed by
+/// the preconditioner solve function.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINLsPrecSetupFn).
 typedef KINLsPrecSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16580,6 +26183,11 @@ typedef KINLsPrecSetupFn =
         )
       >
     >;
+
+/// This function solves the preconditioning system `Pz = r`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINLsPrecSolveFn).
 typedef KINLsPrecSolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16593,6 +26201,12 @@ typedef KINLsPrecSolveFn =
         )
       >
     >;
+
+/// This function computes the `F(u)` (or `G(u)` for fixed-point iteration and
+/// Anderson acceleration) for a given value of the vector `u`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSysFn).
 typedef KINSysFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16672,16 +26286,55 @@ const int KIN_VECTOROP_ERR = -16;
 
 const int KIN_WARNING = 99;
 
+/// The MRI method family encoded by a `MRIStepCoupling` table
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRISTEP_METHOD_TYPE).
 sealed class MRISTEP_METHOD_TYPE {
+  /// An explicit MRI-GARK method (does not support a slow implicit operator,
+  /// `f^I`).
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRISTEP_METHOD_TYPE.MRISTEP_EXPLICIT).
   static const MRISTEP_EXPLICIT = 0;
+
+  /// An implicit MRI-GARK method (does not support a slow explicit operator,
+  /// `f^E`).
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRISTEP_METHOD_TYPE.MRISTEP_IMPLICIT).
   static const MRISTEP_IMPLICIT = 1;
+
+  /// An IMEX-MRK-GARK method.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRISTEP_METHOD_TYPE.MRISTEP_IMEX).
   static const MRISTEP_IMEX = 2;
+
+  /// A explicit MERK method (does not support a slow implicit operator, `f^I`).
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRISTEP_METHOD_TYPE.MRISTEP_MERK).
   static const MRISTEP_MERK = 3;
+
+  /// An IMEX-MRI-SR method.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRISTEP_METHOD_TYPE.MRISTEP_SR).
   static const MRISTEP_SR = 4;
 }
 
+/// Binds the SUNDIALS C declaration `MRIStepCoupling`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling).
 typedef MRIStepCoupling = ffi.Pointer<MRIStepCouplingMem>;
 
+/// Structure for storing the coupling coefficients defining an MIS, MRI-GARK,
+/// or IMEX-MRI-GARK method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCouplingMem).
 final class MRIStepCouplingMem extends ffi.Struct {
   @ffi.UnsignedInt()
   external int type;
@@ -16734,6 +26387,11 @@ final class MRIStepCouplingMem extends ffi.Struct {
     ..ref.group = group;
 }
 
+/// This function advances the state vector v for the inner (fast) ODE system
+/// from time t0 to time tout.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerEvolveFn).
 typedef MRIStepInnerEvolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16745,6 +26403,14 @@ typedef MRIStepInnerEvolveFn =
         )
       >
     >;
+
+/// This function computes the full right-hand side function of the inner (fast)
+/// ODE, `f^F(t,v)` in (2.77) for a given value of the independent variable t
+/// and state vector y. We note that this routine should not include
+/// contributions from the forcing term (2.78).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerFullRhsFn).
 typedef MRIStepInnerFullRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16757,6 +26423,12 @@ typedef MRIStepInnerFullRhsFn =
         )
       >
     >;
+
+/// This function resets the inner (fast) stepper state to the provided
+/// independent variable value and dependent variable vector.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerResetFn).
 typedef MRIStepInnerResetFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16767,10 +26439,23 @@ typedef MRIStepInnerResetFn =
         )
       >
     >;
+
+/// An object for solving the fast (inner) ODE in an MRI method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper).
 typedef MRIStepInnerStepper = ffi.Pointer<MRIStepInnerStepper_>;
 
+/// An object for solving the fast (inner) ODE in an MRI method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper).
 final class MRIStepInnerStepper_ extends ffi.Opaque {}
 
+/// Parameters:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.MRIStepPostInnerFn).
 typedef MRIStepPostInnerFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16781,6 +26466,11 @@ typedef MRIStepPostInnerFn =
         )
       >
     >;
+
+/// Parameters:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_supplied.html#c.MRIStepPreInnerFn).
 typedef MRIStepPreInnerFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16792,8 +26482,20 @@ typedef MRIStepPreInnerFn =
         )
       >
     >;
+
+/// Binds the SUNDIALS C declaration `N_Vector`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_Vector).
 typedef N_Vector = ffi.Pointer<GenericNVector>;
 
+/// Each `N_Vector` implementation included in SUNDIALS has a unique identifier
+/// specified in enumeration and shown in Table 8.1. It is recommended that a
+/// user supplied NVECTOR implementation use the `SUNDIALS_NVEC_CUSTOM`
+/// identifier.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_Vector_ID).
 sealed class N_Vector_ID {
   static const SUNDIALS_NVEC_SERIAL = 0;
   static const SUNDIALS_NVEC_PARALLEL = 1;
@@ -16814,20 +26516,58 @@ sealed class N_Vector_ID {
   static const SUNDIALS_NVEC_CUSTOM = 16;
 }
 
+/// Computes the action of a matrix on a vector, performing the operation `z
+/// \gets Av`. Memory for z will already be allocated prior to calling this
+/// function. The parameter A_data is a pointer to any information about `A`
+/// which the function needs in order to do its job. The vector `v` should be
+/// left unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNATimesFn).
 typedef SUNATimesFn =
     ffi.Pointer<
       ffi.NativeFunction<
         ffi.Int Function(ffi.Pointer<ffi.Void> A_data, N_Vector v, N_Vector z)
       >
     >;
+
+/// Binds the SUNDIALS C declaration `SUNAdaptController`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController).
 typedef SUNAdaptController = ffi.Pointer<GenericSUNAdaptController>;
 
+/// The enumerated type `SUNAdaptController_Type` defines the enumeration
+/// constants for SUNDIALS error controller types
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Type).
 sealed class SUNAdaptController_Type {
+  /// Empty object that performs no control.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUN_ADAPTCONTROLLER_NONE).
   static const SUN_ADAPTCONTROLLER_NONE = 0;
+
+  /// Controls a single-rate step size.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUN_ADAPTCONTROLLER_H).
   static const SUN_ADAPTCONTROLLER_H = 1;
+
+  /// Controls both a slow time step and a tolerance factor to apply on the
+  /// next-faster time scale within a multirate simulation that has an arbitrary
+  /// number of time scales.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUN_ADAPTCONTROLLER_MRI_H_TOL).
   static const SUN_ADAPTCONTROLLER_MRI_H_TOL = 2;
 }
 
+/// These functions compute the adjoint ODE right-hand side.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjRhsFn).
 typedef SUNAdjRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -16840,7 +26580,20 @@ typedef SUNAdjRhsFn =
         )
       >
     >;
+
+/// A class that provides an interface for checkpointing states during forward
+/// integration and accessing them as needed during the backwards integration of
+/// the adjoint model.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme).
 typedef SUNAdjointCheckpointScheme = ffi.Pointer<SUNAdjointCheckpointScheme_>;
+
+/// This type represents a function with the signature of
+/// `SUNAdjointCheckpointScheme_Destroy()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointSchemeDestroyFn).
 typedef SUNAdjointCheckpointSchemeDestroyFn =
     ffi.Pointer<
       ffi.NativeFunction<SUNAdjointCheckpointSchemeDestroyFnFunction>
@@ -16851,6 +26604,12 @@ typedef DartSUNAdjointCheckpointSchemeDestroyFnFunction =
     DartSUNErrCode Function(
       ffi.Pointer<SUNAdjointCheckpointScheme> check_scheme,
     );
+
+/// This type represents a function with the signature of
+/// `SUNAdjointCheckpointScheme_EnableDense()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointSchemeEnableDenseFn).
 typedef SUNAdjointCheckpointSchemeEnableDenseFn =
     ffi.Pointer<
       ffi.NativeFunction<SUNAdjointCheckpointSchemeEnableDenseFnFunction>
@@ -16865,6 +26624,12 @@ typedef DartSUNAdjointCheckpointSchemeEnableDenseFnFunction =
       SUNAdjointCheckpointScheme check_scheme,
       int on_or_off,
     );
+
+/// This type represents a function with the signature of
+/// `SUNAdjointCheckpointScheme_InsertVector()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointSchemeInsertVectorFn).
 typedef SUNAdjointCheckpointSchemeInsertVectorFn =
     ffi.Pointer<
       ffi.NativeFunction<SUNAdjointCheckpointSchemeInsertVectorFnFunction>
@@ -16885,6 +26650,12 @@ typedef DartSUNAdjointCheckpointSchemeInsertVectorFnFunction =
       Dartsunrealtype t,
       N_Vector y,
     );
+
+/// This type represents a function with the signature of
+/// `SUNAdjointCheckpointScheme_LoadVector()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointSchemeLoadVectorFn).
 typedef SUNAdjointCheckpointSchemeLoadVectorFn =
     ffi.Pointer<
       ffi.NativeFunction<SUNAdjointCheckpointSchemeLoadVectorFnFunction>
@@ -16907,6 +26678,12 @@ typedef DartSUNAdjointCheckpointSchemeLoadVectorFnFunction =
       ffi.Pointer<N_Vector> yout,
       ffi.Pointer<sunrealtype> tout,
     );
+
+/// This type represents a function with the signature of
+/// `SUNAdjointCheckpointScheme_NeedsSaving()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointSchemeNeedsSavingFn).
 typedef SUNAdjointCheckpointSchemeNeedsSavingFn =
     ffi.Pointer<
       ffi.NativeFunction<SUNAdjointCheckpointSchemeNeedsSavingFnFunction>
@@ -16928,16 +26705,53 @@ typedef DartSUNAdjointCheckpointSchemeNeedsSavingFnFunction =
       ffi.Pointer<ffi.Int> yes_or_no,
     );
 
+/// A class that provides an interface for checkpointing states during forward
+/// integration and accessing them as needed during the backwards integration of
+/// the adjoint model.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme).
 final class SUNAdjointCheckpointScheme_ extends ffi.Opaque {}
 
+/// The `SUNAdjointStepper` class provides a package-agnostic interface to
+/// SUNDIALS ASA capabilities. It currently only supports the discrete ASA
+/// capabilities in the ARKODE package, but in the future this support may be
+/// expanded.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper).
 typedef SUNAdjointStepper = ffi.Pointer<SUNAdjointStepper_>;
 
+/// The `SUNAdjointStepper` class provides a package-agnostic interface to
+/// SUNDIALS ASA capabilities. It currently only supports the discrete ASA
+/// capabilities in the ARKODE package, but in the future this support may be
+/// expanded.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper).
 final class SUNAdjointStepper_ extends ffi.Opaque {}
 
+/// A simple typedef to an int when SUNDIALS is built without MPI, or a
+/// `MPI_Comm` when built with MPI. This type exists solely to ensure SUNDIALS
+/// can support MPI and non-MPI builds.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.SUNComm).
 typedef SUNComm = ffi.Int;
 typedef DartSUNComm = int;
+
+/// An opaque pointer used by SUNDIALS objects for error handling, logging,
+/// profiling, etc.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext).
 typedef SUNContext = ffi.Pointer<SUNContext_>;
 
+/// An opaque pointer used by SUNDIALS objects for error handling, logging,
+/// profiling, etc.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext).
 final class SUNContext_ extends ffi.Opaque {}
 
 const int SUNDIALS_DOUBLE_PRECISION = 1;
@@ -16952,17 +26766,44 @@ const int SUNDIALS_VERSION_MINOR = 9;
 
 const int SUNDIALS_VERSION_PATCH = 0;
 
+/// The IO mode for data that is stored in addressable random access memory. The
+/// location of the memory (e.g., CPU or GPU) is not specified by this mode.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNDataIOMode).
 sealed class SUNDataIOMode {
+  /// The IO mode for data that is stored in addressable random access memory.
+  /// The location of the memory (e.g., CPU or GPU) is not specified by this
+  /// mode.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNDataIOMode.SUNDATAIOMODE_INMEM).
   static const SUNDATAIOMODE_INMEM = 0;
 }
 
+/// Binds the SUNDIALS C declaration `SUNDomEigEstimator`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator).
 typedef SUNDomEigEstimator = ffi.Pointer<SUNDomEigEstimator_>;
 
+/// The structure defining the SUNDIALS dominant eigenvalue estimator class.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_).
 final class SUNDomEigEstimator_ extends ffi.Opaque {}
 
+/// Binds the SUNDIALS C declaration `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNErrCode).
 typedef SUNErrCode = ffi.Int;
 typedef DartSUNErrCode = int;
 
+/// Binds the SUNDIALS C declaration `SUNErrCode`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNErrCode).
 sealed class SUNErrCode_ {
   static const SUN_ERR_MINIMUM = -10000;
   static const SUN_ERR_ARG_CORRUPT = -9999;
@@ -17001,6 +26842,11 @@ sealed class SUNErrCode_ {
 
 typedef SUNErrHandler = ffi.Pointer<SUNErrHandler_>;
 typedef SUNErrHandler$1 = ffi.Pointer<SUNErrHandler_>;
+
+/// Binds the SUNDIALS C declaration `SUNErrHandlerFn`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNErrHandlerFn).
 typedef SUNErrHandlerFn =
     ffi.Pointer<ffi.NativeFunction<SUNErrHandlerFnFunction>>;
 typedef SUNErrHandlerFnFunction =
@@ -17026,11 +26872,33 @@ typedef DartSUNErrHandlerFnFunction =
 
 final class SUNErrHandler_ extends ffi.Opaque {}
 
+/// False (`0`)
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.SUNFALSE).
 const int SUNFALSE = 0;
 
+/// A flag indicating the purpose of a right-hand side function evaluation.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNFullRhsMode).
 sealed class SUNFullRhsMode {
+  /// Evaluate at the beginning of the simulation.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNFullRhsMode.SUN_FULLRHS_START).
   static const SUN_FULLRHS_START = 0;
+
+  /// Evaluate at the end of a successful step.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNFullRhsMode.SUN_FULLRHS_END).
   static const SUN_FULLRHS_END = 1;
+
+  /// Evaluate elsewhere, e.g., for dense output.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNFullRhsMode.SUN_FULLRHS_OTHER).
   static const SUN_FULLRHS_OTHER = 2;
 }
 
@@ -17039,8 +26907,19 @@ sealed class SUNGramSchmidtType {
   static const SUN_CLASSICAL_GS = 2;
 }
 
+/// Binds the SUNDIALS C declaration `SUNLinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinearSolver).
 typedef SUNLinearSolver = ffi.Pointer<GenericSUNLinearSolver>;
 
+/// Each SUNLinSol implementation included in SUNDIALS has a unique identifier
+/// specified in enumeration and shown in Table 10.2. It is recommended that a
+/// user-supplied SUNLinSol implementation use the `SUNLINEARSOLVER_CUSTOM`
+/// identifier.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinearSolver_ID).
 sealed class SUNLinearSolver_ID {
   static const SUNLINEARSOLVER_BAND = 0;
   static const SUNLINEARSOLVER_DENSE = 1;
@@ -17063,23 +26942,104 @@ sealed class SUNLinearSolver_ID {
   static const SUNLINEARSOLVER_CUSTOM = 18;
 }
 
+/// An identifier indicating the type of linear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinearSolver_Type).
 sealed class SUNLinearSolver_Type {
+  /// The linear solver requires a matrix, and computes an “exact” solution to
+  /// the linear system defined by that matrix.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinearSolver_Type.SUNLINEARSOLVER_DIRECT).
   static const SUNLINEARSOLVER_DIRECT = 0;
+
+  /// The linear solver does not require a matrix (though one may be provided),
+  /// and computes an inexact solution to the linear system using a matrix-free
+  /// iterative algorithm. That is it solves the linear system defined by the
+  /// package-supplied `ATimes` routine (see `SUNLinSolSetATimes()` below), even
+  /// if that linear system differs from the one encoded in the matrix object
+  /// (if one is provided). As the solver computes the solution only inexactly
+  /// (or may diverge), the linear solver should check for solution
+  /// convergence/accuracy as appropriate.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinearSolver_Type.SUNLINEARSOLVER_ITERATIVE).
   static const SUNLINEARSOLVER_ITERATIVE = 1;
+
+  /// The linear solver module requires a matrix, and computes an inexact
+  /// solution to the linear system defined by that matrix using an iterative
+  /// algorithm. That is it solves the linear system defined by the matrix
+  /// object even if that linear system differs from that encoded by the
+  /// package-supplied `ATimes` routine. As the solver computes the solution
+  /// only inexactly (or may diverge), the linear solver should check for
+  /// solution convergence/accuracy as appropriate.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinearSolver_Type.SUNLINEARSOLVER_MATRIX_ITERATIVE).
   static const SUNLINEARSOLVER_MATRIX_ITERATIVE = 2;
+
+  /// The linear solver sets up and solves the specified linear system at each
+  /// linear solve call. Any matrix-related data structures are held internally
+  /// to the linear solver itself, and are not provided by the SUNDIALS package.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinearSolver_Type.SUNLINEARSOLVER_MATRIX_EMBEDDED).
   static const SUNLINEARSOLVER_MATRIX_EMBEDDED = 3;
 }
 
+/// The SUNDIALS logging level
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogLevel).
 sealed class SUNLogLevel {
+  /// Represents all output levels
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogLevel.SUN_LOGLEVEL_ALL).
   static const SUN_LOGLEVEL_ALL = -1;
+
+  /// Represents none of the output levels
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogLevel.SUN_LOGLEVEL_NONE).
   static const SUN_LOGLEVEL_NONE = 0;
+
+  /// Represents error-level logging messages
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogLevel.SUN_LOGLEVEL_ERROR).
   static const SUN_LOGLEVEL_ERROR = 1;
+
+  /// Represents warning-level logging messages
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogLevel.SUN_LOGLEVEL_WARNING).
   static const SUN_LOGLEVEL_WARNING = 2;
+
+  /// Represents info-level logging messages
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogLevel.SUN_LOGLEVEL_INFO).
   static const SUN_LOGLEVEL_INFO = 3;
+
+  /// Represents deubg-level logging messages
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogLevel.SUN_LOGLEVEL_DEBUG).
   static const SUN_LOGLEVEL_DEBUG = 4;
 }
 
+/// An opaque pointer containing logging information.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger).
 typedef SUNLogger = ffi.Pointer<SUNLogger_>;
+
+/// Function pointer type for custom message flushing implementations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLoggerFlushMsgFn).
 typedef SUNLoggerFlushMsgFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17090,6 +27050,11 @@ typedef SUNLoggerFlushMsgFn =
         )
       >
     >;
+
+/// Function pointer type for custom message queueing implementations.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLoggerQueueMsgFn).
 typedef SUNLoggerQueueMsgFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17106,10 +27071,25 @@ typedef SUNLoggerQueueMsgFn =
       >
     >;
 
+/// An opaque pointer containing logging information.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger).
 final class SUNLogger_ extends ffi.Opaque {}
 
+/// Binds the SUNDIALS C declaration `SUNMatrix`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatrix).
 typedef SUNMatrix = ffi.Pointer<GenericSUNMatrix>;
 
+/// Each SUNMATRIX implementation included in SUNDIALS has a unique identifier
+/// specified in enumeration and shown in Table 9.1. It is recommended that a
+/// user-supplied SUNMATRIX implementation use the `SUNMATRIX_CUSTOM`
+/// identifier.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatrix_ID).
 sealed class SUNMatrix_ID {
   static const SUNMATRIX_DENSE = 0;
   static const SUNMATRIX_MAGMADENSE = 1;
@@ -17124,29 +27104,101 @@ sealed class SUNMatrix_ID {
   static const SUNMATRIX_CUSTOM = 10;
 }
 
+/// The `SUNMemory` type is a pointer the structure
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemory).
 typedef SUNMemory = ffi.Pointer<SUNMemory_>;
+
+/// The `SUNMemoryHelper` type is a pointer to the structure
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper).
 typedef SUNMemoryHelper = ffi.Pointer<SUNMemoryHelper_>;
 
+/// The `SUNMemoryHelper` type is a pointer to the structure
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper).
 final class SUNMemoryHelper_ extends ffi.Opaque {}
 
+/// The `SUNMemoryHelper_Ops` type is defined as a pointer to the structure
+/// containing the function pointers to the member function implementations.
+/// This structure is define as
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Ops).
 typedef SUNMemoryHelper_Ops = ffi.Pointer<SUNMemoryHelper_Ops_>;
 
+/// The `SUNMemoryHelper_Ops` type is defined as a pointer to the structure
+/// containing the function pointers to the member function implementations.
+/// This structure is define as
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Ops).
 final class SUNMemoryHelper_Ops_ extends ffi.Opaque {}
 
+/// The `SUNMemoryType` type is an enumeration that defines the supported memory
+/// types:
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryType).
 sealed class SUNMemoryType {
+  /// Pageable memory accessible on the host
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryType.SUNMEMTYPE_HOST).
   static const SUNMEMTYPE_HOST = 0;
+
+  /// Page-locked memory accessible on the host
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryType.SUNMEMTYPE_PINNED).
   static const SUNMEMTYPE_PINNED = 1;
+
+  /// Memory accessible from the device
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryType.SUNMEMTYPE_DEVICE).
   static const SUNMEMTYPE_DEVICE = 2;
+
+  /// Memory accessible from the host or device
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryType.SUNMEMTYPE_UVM).
   static const SUNMEMTYPE_UVM = 3;
 }
 
+/// The `SUNMemory` type is a pointer the structure
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemory).
 final class SUNMemory_ extends ffi.Opaque {}
 
+/// An identifier indicating which underlying solver is used initially.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolAutoType).
 sealed class SUNNonlinSolAutoType {
+  /// Use the fixed-point solver.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolAutoType.SUNNONLINSOL_AUTO_FIXEDPOINT).
   static const SUNNONLINSOL_AUTO_FIXEDPOINT = 0;
+
+  /// Use the Newton solver.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolAutoType.SUNNONLINSOL_AUTO_NEWTON).
   static const SUNNONLINSOL_AUTO_NEWTON = 1;
 }
 
+/// These functions are SUNDIALS integrator-specific convergence tests for
+/// nonlinear solvers and are typically supplied by each SUNDIALS integrator,
+/// but users may supply custom problem-specific versions as desired.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolConvTestFn).
 typedef SUNNonlinSolConvTestFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17160,6 +27212,13 @@ typedef SUNNonlinSolConvTestFn =
         )
       >
     >;
+
+/// These functions retrieve an integrator-defined nonlinear convergence-rate
+/// estimate for use by nonlinear solvers that need the same `crate` quantity
+/// maintained by the integrator’s convergence test.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetConvRateFn).
 typedef SUNNonlinSolGetConvRateFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17169,6 +27228,13 @@ typedef SUNNonlinSolGetConvRateFn =
         )
       >
     >;
+
+/// These functions retrieve the update norm currently maintained by the
+/// integrator’s convergence test for use by nonlinear solvers that need that
+/// same value after the convergence test has been evaluated.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetUpdateNormFn).
 typedef SUNNonlinSolGetUpdateNormFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17178,6 +27244,12 @@ typedef SUNNonlinSolGetUpdateNormFn =
         )
       >
     >;
+
+/// These functions are wrappers to the SUNDIALS integrator’s function for
+/// setting up linear solves with SUNLinSol modules.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolLSetupFn).
 typedef SUNNonlinSolLSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17188,12 +27260,25 @@ typedef SUNNonlinSolLSetupFn =
         )
       >
     >;
+
+/// These functions are wrappers to the SUNDIALS integrator’s function for
+/// solving linear systems with SUNLinSol modules.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolLSolveFn).
 typedef SUNNonlinSolLSolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
         ffi.Int Function(N_Vector b, ffi.Pointer<ffi.Void> mem)
       >
     >;
+
+/// These functions compute an integrator-defined norm for use by nonlinear
+/// solvers that must match the norm used by the integrator’s convergence test
+/// or related residual-based logic.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolNormFn).
 typedef SUNNonlinSolNormFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17205,29 +27290,96 @@ typedef SUNNonlinSolNormFn =
         )
       >
     >;
+
+/// These functions evaluate the nonlinear system `F(y)` for
+/// `SUNNONLINEARSOLVER_ROOTFIND` type modules or `G(y)` for
+/// `SUNNONLINEARSOLVER_FIXEDPOINT` type modules. Memory for F must by be
+/// allocated prior to calling this function. The vector ycor will be left
+/// unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSysFn).
 typedef SUNNonlinSolSysFn =
     ffi.Pointer<
       ffi.NativeFunction<
         ffi.Int Function(N_Vector y, N_Vector F, ffi.Pointer<ffi.Void> mem)
       >
     >;
+
+/// Binds the SUNDIALS C declaration `SUNNonlinearSolver`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinearSolver).
 typedef SUNNonlinearSolver = ffi.Pointer<GenericSUNNonlinearSolver>;
 
+/// An identifier indicating the form of the nonlinear system expected by the
+/// nonlinear solver.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinearSolver_Type).
 sealed class SUNNonlinearSolver_Type {
+  /// The nonlinear solver expects systems in rootfinding form `F(y) = 0`
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinearSolver_Type.SUNNONLINEARSOLVER_ROOTFIND).
   static const SUNNONLINEARSOLVER_ROOTFIND = 0;
+
+  /// The nonlinear solver expects systems in fixed-point form `G(y) = y`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinearSolver_Type.SUNNONLINEARSOLVER_FIXEDPOINT).
   static const SUNNONLINEARSOLVER_FIXEDPOINT = 1;
+
+  /// The nonlinear solver may use both rootfinding and fixed-point forms and
+  /// can receive both `F(y)` and `G(y)`.
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinearSolver_Type.SUNNONLINEARSOLVER_HYBRID).
   static const SUNNONLINEARSOLVER_HYBRID = 2;
 }
 
+/// The enumerated type `SUNOutputFormat` defines the enumeration constants for
+/// SUNDIALS output formats
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.SUNOutputFormat).
 sealed class SUNOutputFormat {
+  /// The output will be a table of values
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.SUN_OUTPUTFORMAT_TABLE).
   static const SUN_OUTPUTFORMAT_TABLE = 0;
+
+  /// The output will be a comma-separated list of key and value pairs e.g.,
+  /// `key1,value1,key2,value2,...`
+  ///
+  /// See the SUNDIALS
+  /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.SUN_OUTPUTFORMAT_CSV).
   static const SUN_OUTPUTFORMAT_CSV = 1;
 }
 
+/// Sets up any requisite problem data in preparation for calls to the
+/// corresponding `SUNPSolveFn`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNPSetupFn).
 typedef SUNPSetupFn =
     ffi.Pointer<
       ffi.NativeFunction<ffi.Int Function(ffi.Pointer<ffi.Void> P_data)>
     >;
+
+/// Solves the preconditioner equation `Pz = r` for the vector `z`. Memory for z
+/// will already be allocated prior to calling this function. The parameter
+/// P_data is a pointer to any information about `P` which the function needs in
+/// order to do its job (set up by the corresponding `SUNPSetupFn`). The
+/// parameter lr is input, and indicates whether `P` is to be taken as the left
+/// or right preconditioner: lr = 1 for left and lr = 2 for right. If
+/// preconditioning is on one side only, lr can be ignored. If the
+/// preconditioner is iterative, then it should strive to solve the
+/// preconditioner equation so that
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNPSolveFn).
 typedef SUNPSolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17248,8 +27400,16 @@ sealed class SUNPrecType {
   static const SUN_PREC_BOTH = 3;
 }
 
+/// An opaque pointer containing profiling information.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler).
 typedef SUNProfiler = ffi.Pointer<SUNProfiler_>;
 
+/// An opaque pointer containing profiling information.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler).
 final class SUNProfiler_ extends ffi.Opaque {}
 
 typedef SUNQRAddFn =
@@ -17265,6 +27425,16 @@ typedef SUNQRAddFn =
         )
       >
     >;
+
+/// Used to compute the right-hand side of an ODE system. This function is used
+/// when the dominant eigenvalue estimator is configured to perform a discrete
+/// Jacobian-vector product using quotient approximations of the Jacobian. The
+/// parameter rhs_data is a pointer to any information about RHS which the
+/// function needs in order to do its job. The time parameter `t` and the vector
+/// `y` should be left unchanged.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNRhsFn).
 typedef SUNRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17305,9 +27475,26 @@ typedef SUNRhsJacTimesFn =
         )
       >
     >;
+
+/// An object for solving the IVP (14.1).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper).
 typedef SUNStepper = ffi.Pointer<SUNStepper_>;
+
+/// This type represents a function with the signature similar to
+/// `SUNStepper_Destroy()` for freeing the content associated with a
+/// `SUNStepper`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperDestroyFn).
 typedef SUNStepperDestroyFn =
     ffi.Pointer<ffi.NativeFunction<SUNErrCode Function(SUNStepper stepper)>>;
+
+/// This type represents a function with the signature of `SUNStepper_Evolve()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperEvolveFn).
 typedef SUNStepperEvolveFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17319,6 +27506,12 @@ typedef SUNStepperEvolveFn =
         )
       >
     >;
+
+/// This type represents a function with the signature of
+/// `SUNStepper_FullRhs()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperFullRhsFn).
 typedef SUNStepperFullRhsFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17331,12 +27524,24 @@ typedef SUNStepperFullRhsFn =
         )
       >
     >;
+
+/// This type represents a function with the signature of
+/// `SUNStepper_GetNumSteps()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperGetNumStepsFn).
 typedef SUNStepperGetNumStepsFn =
     ffi.Pointer<
       ffi.NativeFunction<
         SUNErrCode Function(SUNStepper stepper, ffi.Pointer<suncountertype> nst)
       >
     >;
+
+/// This type represents a function with the signature of
+/// `SUNStepper_OneStep()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperOneStepFn).
 typedef SUNStepperOneStepFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17348,24 +27553,46 @@ typedef SUNStepperOneStepFn =
         )
       >
     >;
+
+/// This type represents a function with the signature of `SUNStepper_ReInit()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperReInitFn).
 typedef SUNStepperReInitFn =
     ffi.Pointer<
       ffi.NativeFunction<
         SUNErrCode Function(SUNStepper stepper, sunrealtype t0, N_Vector v0)
       >
     >;
+
+/// This type represents a function with the signature of
+/// `SUNStepper_ResetCheckpointIndex()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperResetCheckpointIndexFn).
 typedef SUNStepperResetCheckpointIndexFn =
     ffi.Pointer<
       ffi.NativeFunction<
         SUNErrCode Function(SUNStepper stepper, suncountertype ckptIdxR)
       >
     >;
+
+/// This type represents a function with the signature of `SUNStepper_Reset()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperResetFn).
 typedef SUNStepperResetFn =
     ffi.Pointer<
       ffi.NativeFunction<
         SUNErrCode Function(SUNStepper stepper, sunrealtype tR, N_Vector vR)
       >
     >;
+
+/// This type represents a function with the signature of
+/// `SUNStepper_SetForcing()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperSetForcingFn).
 typedef SUNStepperSetForcingFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17378,12 +27605,24 @@ typedef SUNStepperSetForcingFn =
         )
       >
     >;
+
+/// This type represents a function with the signature of
+/// `SUNStepper_SetStepDirection()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperSetStepDirectionFn).
 typedef SUNStepperSetStepDirectionFn =
     ffi.Pointer<
       ffi.NativeFunction<
         SUNErrCode Function(SUNStepper stepper, sunrealtype stepdir)
       >
     >;
+
+/// This type represents a function with the signature of
+/// `SUNStepper_SetStopTime()`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepperSetStopTimeFn).
 typedef SUNStepperSetStopTimeFn =
     ffi.Pointer<
       ffi.NativeFunction<
@@ -17391,10 +27630,23 @@ typedef SUNStepperSetStopTimeFn =
       >
     >;
 
+/// An object for solving the IVP (14.1).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper).
 final class SUNStepper_ extends ffi.Opaque {}
 
+/// True (`1`)
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.SUNTRUE).
 const int SUNTRUE = 1;
 
+/// A macro defined as `0` when SUNDIALS is built without MPI, or as
+/// `MPI_COMM_NULL` when built with MPI.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.SUN_COMM_NULL).
 const int SUN_COMM_NULL = 0;
 
 const int SUN_CSC_MAT = 0;
@@ -17407,13 +27659,44 @@ const int SUN_NLS_CONV_RECVR = 902;
 
 const int SUN_NLS_SWITCH = 903;
 
+/// Binds the SUNDIALS C declaration `SplittingStepCoefficients`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients).
 typedef SplittingStepCoefficients = ffi.Pointer<SplittingStepCoefficientsMem>;
 
+/// Structure for storing the coefficients defining an operator splitting
+/// method.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficientsMem).
 final class SplittingStepCoefficientsMem extends ffi.Opaque {}
 
+/// The type `suncountertype` is used for counter variables in SUNDIALS (e.g.,
+/// number of stpes) and is the same as `long int`.
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.suncountertype).
 typedef suncountertype = ffi.Long;
 typedef Dartsuncountertype = int;
+
+/// The type `sunindextype` is used for indexing array entries in SUNDIALS
+/// modules as well as for storing the total problem size (e.g., vector lengths
+/// and matrix sizes). During configuration `sunindextype` may be selected to be
+/// either a 32- or 64-bit signed integer with the default being 64-bit (see
+/// `SUNDIALS_INDEX_SIZE`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.sunindextype).
 typedef sunindextype = ffi.Int64;
 typedef Dartsunindextype = int;
+
+/// The type `sunrealtype` can be `float`, `double`, or `long double`, with the
+/// default being `double`. The user can change the precision of the arithmetic
+/// used in the SUNDIALS solvers at the configuration stage (see
+/// `SUNDIALS_PRECISION`).
+///
+/// See the SUNDIALS
+/// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Types_link.html#c.sunrealtype).
 typedef sunrealtype = ffi.Double;
 typedef Dartsunrealtype = double;
