@@ -91,6 +91,28 @@ hooks:
 `buildMode: local` bundles your own build instead, from `localLibraryPath` or
 from a `localPath` directory.
 
+## Tree-shaking
+
+When linking is enabled (`dart build cli`, and Flutter profile and release
+builds), the package links its SUNDIALS library from a static library with
+only the functions your app uses. The Dart compiler records which bindings the
+app calls, and the link hook keeps those plus what they need internally. As
+SUNDIALS is modular, this leaves out the solvers your app does not use. For an
+app which only uses `solveOde` with CVODE, the bundled library shrinks from
+1.5 MB to 160 KB on Linux x64.
+
+- Linking needs a C toolchain for the target (Clang or GCC, Xcode, MSVC, or
+  the Android NDK). Without one, for example when cross-compiling, the package
+  bundles the prebuilt dynamic library instead and prints a warning.
+- Only the default `fetch` build mode is tree-shaken, `system` and `local`
+  always use the given dynamic library.
+- Without recorded uses, for example with `flutter config
+  --no-enable-record-use`, all functions are kept.
+- To pass the address of `N_VDestroy` or `SUNMatDestroy` to a
+  `NativeFinalizer`, use `sundialsAddresses` from
+  `package:sundials_solvers/ffi.dart` rather than `Native.addressOf`, which is
+  not recorded, so the function might be missing from the library.
+
 ## License
 
 BSD-3-Clause, same as SUNDIALS.

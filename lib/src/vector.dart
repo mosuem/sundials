@@ -66,9 +66,8 @@ final class SundialsVector implements ffi.Finalizable {
   }
 
   static final ffi.NativeFinalizer _finalizer = ffi.NativeFinalizer(
-    ffi.Native.addressOf<ffi.NativeFunction<ffi.Void Function(raw.N_Vector)>>(
-      raw.N_VDestroy,
-    ).cast<ffi.NativeFinalizerFunction>(),
+    // Recorded, unlike `Native.addressOf`, so the link hook keeps it.
+    raw.sundialsAddresses.N_VDestroy.cast<ffi.NativeFinalizerFunction>(),
   );
 
   // Kept alive so the underlying SUNContext outlives this N_Vector.

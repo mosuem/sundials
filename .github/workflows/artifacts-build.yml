@@ -1,8 +1,12 @@
 name: Build and Release SUNDIALS Prebuilt Artifacts
 
-# Builds the 11 prebuilt release artifacts (11 targets x 1 unified shared
-# library) consumed by the default `fetch` build mode of hook/build.dart, from
-# a pinned, checksum-verified upstream SUNDIALS source release.
+# Builds the 22 prebuilt release artifacts (11 targets x a unified shared and
+# a unified static library) consumed by the default `fetch` build mode of
+# hook/build.dart, from a pinned, checksum-verified upstream SUNDIALS source
+# release. The build hook bundles the shared library, unless linking is
+# enabled (`dart build`, and Flutter's profile and release builds): then
+# hook/link.dart links the static library, built position-independent, into a
+# shared library with only the functions the application uses.
 #
 # Modeled on boring_binaries.yaml of package:boring (dart-lang/tools):
 # - Pull requests that change the native build (for example the automated
@@ -19,9 +23,9 @@ name: Build and Release SUNDIALS Prebuilt Artifacts
 # merge the pin pull request before releasing the package.
 #
 # Per target, a single unified shared library (`libsundials.{so,dylib}` /
-# `sundials.dll`) is produced, bundling core + NVECTOR + SUNMatrix +
-# SUNLinearSolver + SUNNonlinearSolver + CVODE + CVODES + IDA + IDAS +
-# ARKODE + KINSOL.
+# `sundials.dll`) and static library (`libsundials.a` / `sundials.lib`) are
+# produced, bundling core + NVECTOR + SUNMatrix + SUNLinearSolver +
+# SUNNonlinearSolver + CVODE + CVODES + IDA + IDAS + ARKODE + KINSOL.
 
 on:
   push:
@@ -102,7 +106,7 @@ jobs:
       - name: Download and verify SUNDIALS sources
         run: bash .github/scripts/fetch_sundials.sh sundials-src
 
-      - name: Build unified SUNDIALS shared library (manylinux_2_28 container)
+      - name: Build unified SUNDIALS shared and static libraries (manylinux_2_28 container)
         run: |
           docker run --rm -v "$PWD:/work" -w /work "${{ matrix.image }}" \
             bash .github/scripts/build_sundials.sh sundials-src artifacts \
@@ -120,6 +124,18 @@ jobs:
         run: |
           gcc -O1 -o smoke_test .github/scripts/smoke_test.c -ldl -lm
           ./smoke_test "$PWD/artifacts/${{ matrix.lib_out }}"
+
+      # Links the static library like hook/link.dart does when it keeps all
+      # functions. The result is linked against the glibc of the runner, so
+      # MAX_GLIBC does not apply.
+      - name: Link and smoke-test the static library
+        run: |
+          set -euxo pipefail
+          mkdir -p static-check
+          bash .github/scripts/link_static.sh \
+            "artifacts/libsundials-${{ matrix.target_key }}.a" elf static-check/libsundials.so
+          bash .github/scripts/check_artifacts.sh elf static-check/libsundials.so
+          ./smoke_test "$PWD/static-check/libsundials.so"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -156,7 +172,7 @@ jobs:
       - name: Download and verify SUNDIALS sources
         run: bash .github/scripts/fetch_sundials.sh sundials-src
 
-      - name: Build unified SUNDIALS dynamic library
+      - name: Build unified SUNDIALS dynamic and static libraries
         run: |
           bash .github/scripts/build_sundials.sh sundials-src artifacts \
             "${{ matrix.target_key }}" \
@@ -176,6 +192,15 @@ jobs:
               -- ./smoke_test "$PWD/artifacts/${{ matrix.lib_out }}" || true
             exit 1
           fi
+
+      - name: Link and smoke-test the static library
+        run: |
+          set -euxo pipefail
+          mkdir -p static-check
+          bash .github/scripts/link_static.sh \
+            "artifacts/libsundials-${{ matrix.target_key }}.a" macho static-check/libsundials.dylib
+          bash .github/scripts/check_artifacts.sh macho static-check/libsundials.dylib
+          ./smoke_test "$PWD/static-check/libsundials.dylib"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -247,6 +272,16 @@ jobs:
           otool -l "artifacts/${{ matrix.lib_out }}" | grep -A4 LC_BUILD_VERSION | tee /dev/stderr \
             | grep -qE "platform (${{ matrix.build_platform }}|${{ matrix.build_platform_name }})$"
 
+      - name: Link the static library
+        run: |
+          set -euxo pipefail
+          SDK="$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-path)"
+          export CC="$(xcrun --sdk ${{ matrix.sdk }} -f clang) -target ${{ matrix.clang_target }} -isysroot ${SDK}"
+          mkdir -p static-check
+          bash .github/scripts/link_static.sh \
+            "artifacts/libsundials-${{ matrix.target_key }}.a" macho static-check/libsundials.dylib
+          bash .github/scripts/check_artifacts.sh macho static-check/libsundials.dylib
+
       - name: Smoke test in the iOS simulator
         # Device builds cannot run on the runner; each simulator build runs on
         # a runner of its own architecture.
@@ -267,6 +302,7 @@ jobs:
           xcrun simctl boot "${UDID}" || true
           xcrun simctl bootstatus "${UDID}" -b
           xcrun simctl spawn "${UDID}" "$PWD/smoke_test" "$PWD/artifacts/${{ matrix.lib_out }}"
+          xcrun simctl spawn "${UDID}" "$PWD/smoke_test" "$PWD/static-check/libsundials.dylib"
           xcrun simctl shutdown "${UDID}" || true
 
       - name: Upload artifacts
@@ -288,10 +324,12 @@ jobs:
           - arch: arm64
             target_key: android-arm64
             abi: arm64-v8a
+            host: aarch64-linux-android
             lib_out: libsundials-android-arm64.so
           - arch: x64
             target_key: android-x64
             abi: x86_64
+            host: x86_64-linux-android
             lib_out: libsundials-android-x64.so
     steps:
       - name: Checkout repository
@@ -331,6 +369,21 @@ jobs:
           NM="${TC}/llvm-nm" READELF="${TC}/llvm-readelf" \
             bash .github/scripts/check_artifacts.sh elf \
             "artifacts/${{ matrix.lib_out }}"
+
+      - name: Link the static library
+        env:
+          NDK: ${{ steps.setup-ndk.outputs.ndk-path }}
+          PAGE_ALIGN: '16384'
+        run: |
+          set -euxo pipefail
+          TC="${NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          mkdir -p static-check
+          CC="${TC}/${{ matrix.host }}24-clang" \
+            LDFLAGS="-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384" \
+            bash .github/scripts/link_static.sh \
+            "artifacts/libsundials-${{ matrix.target_key }}.a" elf static-check/libsundials.so
+          NM="${TC}/llvm-nm" READELF="${TC}/llvm-readelf" \
+            bash .github/scripts/check_artifacts.sh elf static-check/libsundials.so
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -373,7 +426,7 @@ jobs:
       - name: Download and verify SUNDIALS sources
         run: bash .github/scripts/fetch_sundials.sh sundials-src
 
-      - name: Build unified SUNDIALS DLL via CMake and Ninja
+      - name: Build unified SUNDIALS DLL and static library via CMake and Ninja
         run: |
           set -euxo pipefail
           if ! command -v ninja >/dev/null 2>&1; then
@@ -404,6 +457,15 @@ jobs:
           set -euxo pipefail
           cl -nologo -O2 -Fe:smoke_test.exe .github/scripts/smoke_test.c
           ./smoke_test.exe "artifacts/${{ matrix.lib_out }}"
+
+      - name: Link and smoke-test the static library
+        run: |
+          set -euxo pipefail
+          mkdir -p static-check
+          bash .github/scripts/link_static.sh \
+            "artifacts/sundials-${{ matrix.target_key }}.lib" pe static-check/sundials.dll
+          bash .github/scripts/check_artifacts.sh pe static-check/sundials.dll
+          ./smoke_test.exe static-check/sundials.dll
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -482,6 +544,13 @@ jobs:
           dart run bin/main.dart | tee output.txt
           test -s output.txt
 
+      # Serves the artifacts as a release and runs `dart build cli`, so that
+      # hook/link.dart links a tree-shaken library from the static library.
+      - name: Tree-shake through the link hook (fetch mode, dart build cli)
+        if: runner.os != 'Windows'
+        run: |
+          bash sundials/.github/scripts/tree_shaking_smoke.sh sundials prebuilt tree-shaking
+
   release:
     name: Verify checksums and publish GitHub Release
     runs-on: ubuntu-24.04
@@ -499,21 +568,32 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      - name: Verify all 11 artifacts and generate SHA256SUMS.txt
+      - name: Verify all 22 artifacts and generate SHA256SUMS.txt
         working-directory: release-assets
         run: |
           EXPECTED=(
             libsundials-linux-x64.so
+            libsundials-linux-x64.a
             libsundials-linux-arm64.so
+            libsundials-linux-arm64.a
             libsundials-macos-arm64.dylib
+            libsundials-macos-arm64.a
             libsundials-macos-x64.dylib
+            libsundials-macos-x64.a
             sundials-windows-x64.dll
+            sundials-windows-x64.lib
             sundials-windows-arm64.dll
+            sundials-windows-arm64.lib
             libsundials-android-arm64.so
+            libsundials-android-arm64.a
             libsundials-android-x64.so
+            libsundials-android-x64.a
             libsundials-ios-arm64.dylib
+            libsundials-ios-arm64.a
             libsundials-ios-arm64-sim.dylib
+            libsundials-ios-arm64-sim.a
             libsundials-ios-x64-sim.dylib
+            libsundials-ios-x64-sim.a
           )
           for artifact in "${EXPECTED[@]}"; do
             test -s "${artifact}" || { echo "missing ${artifact}"; exit 1; }
@@ -578,7 +658,7 @@ jobs:
           COMMIT: ${{ github.sha }}
           RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          notes="Prebuilt SUNDIALS ${SUNDIALS_VERSION} unified shared libraries (CVODE, CVODES, IDA, IDAS, ARKODE, KINSOL) for the sundials Dart package, built from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${COMMIT} by ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (upstream tarball SHA-256 ${SUNDIALS_SHA256}). Verify downloads against SHA256SUMS.txt."
+          notes="Prebuilt SUNDIALS ${SUNDIALS_VERSION} unified shared and static libraries (CVODE, CVODES, IDA, IDAS, ARKODE, KINSOL) for the sundials Dart package, whose link hook links the static libraries into shared libraries with only the functions an application uses, built from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${COMMIT} by ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (upstream tarball SHA-256 ${SUNDIALS_SHA256}). Verify downloads against SHA256SUMS.txt."
           if ! gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
             prerelease=()
             if [[ "${GITHUB_REF_TYPE}" != tag ]]; then prerelease=(--prerelease); fi

@@ -217,17 +217,17 @@ Future<BuildOutput> _invokeHookWithSharedDir({
 
 void main() {
   group('SundialsTarget', () {
-    test('defines all 11 supported targets and sorted 11 artifact names', () {
+    test('defines all 11 supported targets and sorted 22 artifact names', () {
       expect(supportedSundialsTargets, hasLength(11));
       expect(SundialsTarget.allTargets, equals(supportedSundialsTargets));
-      expect(allArtifactNames, hasLength(11));
+      expect(allArtifactNames, hasLength(22));
       expect(SundialsTarget.allArtifactNames, equals(allArtifactNames));
 
       final sortedCopy = List<String>.of(allArtifactNames)..sort();
       expect(allArtifactNames, equals(sortedCopy));
 
       expect(
-        allArtifactNames,
+        SundialsTarget.dynamicArtifactNames,
         equals(<String>[
           'libsundials-android-arm64.so',
           'libsundials-android-x64.so',
@@ -242,6 +242,29 @@ void main() {
           'sundials-windows-x64.dll',
         ]),
       );
+      expect(
+        SundialsTarget.staticArtifactNames,
+        equals(<String>[
+          'libsundials-android-arm64.a',
+          'libsundials-android-x64.a',
+          'libsundials-ios-arm64-sim.a',
+          'libsundials-ios-arm64.a',
+          'libsundials-ios-x64-sim.a',
+          'libsundials-linux-arm64.a',
+          'libsundials-linux-x64.a',
+          'libsundials-macos-arm64.a',
+          'libsundials-macos-x64.a',
+          'sundials-windows-arm64.lib',
+          'sundials-windows-x64.lib',
+        ]),
+      );
+      expect(
+        allArtifactNames,
+        unorderedEquals([
+          ...SundialsTarget.dynamicArtifactNames,
+          ...SundialsTarget.staticArtifactNames,
+        ]),
+      );
 
       for (final target in supportedSundialsTargets) {
         expect(
@@ -249,6 +272,10 @@ void main() {
           equals(target.os.dylibFileName('sundials')),
         );
         expect(target.defaultSystemLibrary, equals(target.canonicalName));
+        expect(
+          target.staticCanonicalName,
+          equals(target.os.staticlibFileName('sundials')),
+        );
         final code = _makeCodeConfig(
           targetOS: target.os,
           targetArchitecture: target.architecture,
@@ -294,7 +321,14 @@ void main() {
       if (manifest.fileHashes.isEmpty) {
         expect(manifest.version, endsWith('-unreleased'));
       } else {
-        expect(manifest.fileHashes.keys.toList(), equals(allArtifactNames));
+        // Releases from before the link hook only have the dynamic libraries.
+        expect(
+          manifest.fileHashes.keys.toList(),
+          anyOf(
+            equals(allArtifactNames),
+            equals(SundialsTarget.dynamicArtifactNames),
+          ),
+        );
         final sha256Regex = RegExp(r'^[0-9a-f]{64}$');
         for (final entry in manifest.fileHashes.entries) {
           expect(
@@ -1583,14 +1617,15 @@ void main() {
         final payloadByName = <String, Uint8List>{};
 
         for (final target in supportedSundialsTargets) {
-          final bytes = syntheticBinaryPayload(target, 'regen-sundials');
-          payloadByName[target.artifactName] = bytes;
-          expectedHashes[target.artifactName] = sha256
-              .convert(bytes)
-              .toString();
-          await File(
-            p.join(artifactDir.path, target.artifactName),
-          ).writeAsBytes(bytes);
+          for (final (artifact, label) in [
+            (target.artifactName, 'regen-sundials'),
+            (target.staticArtifactName, 'regen-sundials-static'),
+          ]) {
+            final bytes = syntheticBinaryPayload(target, label);
+            payloadByName[artifact] = bytes;
+            expectedHashes[artifact] = sha256.convert(bytes).toString();
+            await File(p.join(artifactDir.path, artifact)).writeAsBytes(bytes);
+          }
         }
 
         // 1. Test --dir mode.

@@ -40,6 +40,16 @@ final class SundialsTarget {
   /// Default dynamic library name used in `system` build mode.
   String get defaultSystemLibrary => canonicalName;
 
+  /// Pinned GitHub Release artifact filename of the position-independent
+  /// static library for this target, which hook/link.dart links into a
+  /// tree-shaken dynamic library (e.g. `libsundials-linux-x64.a` or
+  /// `sundials-windows-x64.lib`).
+  String get staticArtifactName => os.staticlibFileName('sundials-$targetKey');
+
+  /// Canonical OS-native static library filename for this target (e.g.
+  /// `libsundials.a` or `sundials.lib`).
+  String get staticCanonicalName => os.staticlibFileName('sundials');
+
   /// Linux x86_64 target.
   static const SundialsTarget linuxX64 = SundialsTarget._(
     targetKey: 'linux-x64',
@@ -145,10 +155,24 @@ final class SundialsTarget {
   /// All 11 supported targets in canonical order.
   static const List<SundialsTarget> allTargets = supportedSundialsTargets;
 
-  /// All 11 sorted release artifact filenames.
-  static final List<String> allArtifactNames = List<String>.unmodifiable(
+  /// The 11 sorted release artifact filenames of the dynamic libraries,
+  /// which the build hook bundles when linking is disabled.
+  static final List<String> dynamicArtifactNames = List<String>.unmodifiable(
     <String>[for (final target in supportedSundialsTargets) target.artifactName]
       ..sort(),
+  );
+
+  /// The 11 sorted release artifact filenames of the static libraries, which
+  /// the link hook links into tree-shaken dynamic libraries.
+  static final List<String> staticArtifactNames = List<String>.unmodifiable(
+    <String>[
+      for (final target in supportedSundialsTargets) target.staticArtifactName,
+    ]..sort(),
+  );
+
+  /// All 22 sorted release artifact filenames.
+  static final List<String> allArtifactNames = List<String>.unmodifiable(
+    <String>[...dynamicArtifactNames, ...staticArtifactNames]..sort(),
   );
 
   /// Resolves the target descriptor for [code], or returns `null` if
@@ -227,5 +251,6 @@ const List<SundialsTarget> supportedSundialsTargets = <SundialsTarget>[
   SundialsTarget.iosX64Sim,
 ];
 
-/// Sorted list of all 11 expected prebuilt SUNDIALS release artifact filenames.
+/// Sorted list of all 22 expected prebuilt SUNDIALS release artifact filenames
+/// (11 dynamic and 11 static libraries).
 final List<String> allArtifactNames = SundialsTarget.allArtifactNames;

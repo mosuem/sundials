@@ -11,6 +11,8 @@
 library;
 
 import 'dart:ffi' as ffi;
+import 'package:meta/meta.dart' as meta;
+import '' as self;
 
 /// Returns the number of calls made to the user-supplied gloc function (of type
 /// `ARKLocalFn()`) due to the finite difference approximation of the Jacobian
@@ -18,6 +20,7 @@ import 'dart:ffi' as ffi;
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecGetNumGfnEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKBBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -29,6 +32,7 @@ external int ARKBBDPrecGetNumGfnEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -47,6 +51,7 @@ external int ARKBBDPrecGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -76,6 +81,7 @@ external int ARKBBDPrecInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBBDPrecReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -97,6 +103,7 @@ external int ARKBBDPrecReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBandPrecGetNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKBandPrecGetNumRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -108,6 +115,7 @@ external int ARKBandPrecGetNumRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBandPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -126,6 +134,7 @@ external int ARKBandPrecGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Preconditioners.html#c.ARKBandPrecInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -146,6 +155,7 @@ external int ARKBandPrecInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepClearStopTime).
 @Deprecated('use ARKodeClearStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -156,6 +166,7 @@ external int ARKStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKStepComputeState).
 @Deprecated('use ARKodeComputeState instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int ARKStepComputeState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -168,6 +179,7 @@ external int ARKStepComputeState(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepCreate).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -190,6 +202,7 @@ external ffi.Pointer<ffi.Void> ARKStepCreate(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ASA.html#c.ARKStepCreateAdjointStepper).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -217,6 +230,7 @@ external int ARKStepCreateAdjointStepper(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepCreateMRIStepInnerStepper).
 @Deprecated('use ARKodeCreateMRIStepInnerStepper instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<MRIStepInnerStepper>)
 >()
@@ -230,6 +244,7 @@ external int ARKStepCreateMRIStepInnerStepper(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -253,6 +268,7 @@ external int ARKStepEvolve(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepFree).
 @Deprecated('use ARKodeFree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void ARKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
@@ -261,6 +277,7 @@ external void ARKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetActualInitStep).
 @Deprecated('use ARKodeGetActualInitStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetActualInitStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -272,6 +289,7 @@ external int ARKStepGetActualInitStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentButcherTables).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -291,6 +309,7 @@ external int ARKStepGetCurrentButcherTables(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentGamma).
 @Deprecated('use ARKodeGetCurrentGamma instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetCurrentGamma(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -303,6 +322,7 @@ external int ARKStepGetCurrentGamma(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKStepGetCurrentMassMatrix).
 @Deprecated('use ARKodeGetCurrentMassMatrix instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKStepGetCurrentMassMatrix(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -314,6 +334,7 @@ external int ARKStepGetCurrentMassMatrix(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentState).
 @Deprecated('use ARKodeGetCurrentState instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int ARKStepGetCurrentState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -325,6 +346,7 @@ external int ARKStepGetCurrentState(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentStep).
 @Deprecated('use ARKodeGetCurrentStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetCurrentStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -336,6 +358,7 @@ external int ARKStepGetCurrentStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetCurrentTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -355,6 +378,7 @@ external int ARKStepGetCurrentTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -370,6 +394,7 @@ external int ARKStepGetDky(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetErrWeights).
 @Deprecated('use ARKodeGetErrWeights instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepGetErrWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -382,6 +407,7 @@ external int ARKStepGetErrWeights(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetEstLocalErrors).
 @Deprecated('use ARKodeGetEstLocalErrors instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepGetEstLocalErrors(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -394,6 +420,7 @@ external int ARKStepGetEstLocalErrors(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetJac).
 @Deprecated('use ARKodeGetJac instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKStepGetJac(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -407,6 +434,7 @@ external int ARKStepGetJac(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetJacNumSteps).
 @Deprecated('use ARKodeGetJacNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetJacNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -419,6 +447,7 @@ external int ARKStepGetJacNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetJacTime).
 @Deprecated('use ARKodeGetJacTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetJacTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -430,6 +459,7 @@ external int ARKStepGetJacTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLastLinFlag).
 @Deprecated('use ARKodeGetLastLinFlag instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetLastLinFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -441,6 +471,7 @@ external int ARKStepGetLastLinFlag(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLastMassFlag).
 @Deprecated('use ARKodeGetLastMassFlag instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetLastMassFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -453,6 +484,7 @@ external int ARKStepGetLastMassFlag(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetLastStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -464,6 +496,7 @@ external int ARKStepGetLastStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLinReturnFlagName).
 @Deprecated('use ARKodeGetLinReturnFlagName instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKStepGetLinReturnFlagName(int flag);
 
@@ -473,6 +506,7 @@ external ffi.Pointer<ffi.Char> ARKStepGetLinReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -492,6 +526,7 @@ external int ARKStepGetLinWorkSpace(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetMassWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -510,6 +545,7 @@ external int ARKStepGetMassWorkSpace(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNonlinSolvStats).
 @Deprecated('use ARKodeGetNonlinSolvStats instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -529,6 +565,7 @@ external int ARKStepGetNonlinSolvStats(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKStepGetNonlinearSystemData).
 @Deprecated('use ARKodeGetNonlinearSystemData instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -558,6 +595,7 @@ external int ARKStepGetNonlinearSystemData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumAccSteps).
 @Deprecated('use ARKodeGetNumAccSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumAccSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -569,6 +607,7 @@ external int ARKStepGetNumAccSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumConstrFails).
 @Deprecated('use ARKodeGetNumConstrFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -580,6 +619,7 @@ external int ARKStepGetNumConstrFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumErrTestFails).
 @Deprecated('use ARKodeGetNumErrTestFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -592,6 +632,7 @@ external int ARKStepGetNumErrTestFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumExpSteps).
 @Deprecated('use ARKodeGetNumExpSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumExpSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -603,6 +644,7 @@ external int ARKStepGetNumExpSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumGEvals).
 @Deprecated('use ARKodeGetNumGEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumGEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -615,6 +657,7 @@ external int ARKStepGetNumGEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumJTSetupEvals).
 @Deprecated('use ARKodeGetNumJTSetupEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -626,6 +669,7 @@ external int ARKStepGetNumJTSetupEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumJacEvals).
 @Deprecated('use ARKodeGetNumJacEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -638,6 +682,7 @@ external int ARKStepGetNumJacEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumJtimesEvals).
 @Deprecated('use ARKodeGetNumJtimesEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -649,6 +694,7 @@ external int ARKStepGetNumJtimesEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinConvFails).
 @Deprecated('use ARKodeGetNumLinConvFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -660,6 +706,7 @@ external int ARKStepGetNumLinConvFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinIters).
 @Deprecated('use ARKodeGetNumLinIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -673,6 +720,7 @@ external int ARKStepGetNumLinIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinRhsEvals).
 @Deprecated('use ARKodeGetNumLinRhsEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -685,6 +733,7 @@ external int ARKStepGetNumLinRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumLinSolvSetups).
 @Deprecated('use ARKodeGetNumLinSolvSetups instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -697,6 +746,7 @@ external int ARKStepGetNumLinSolvSetups(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMTSetups).
 @Deprecated('use ARKodeGetNumMTSetups instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMTSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -708,6 +758,7 @@ external int ARKStepGetNumMTSetups(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassConvFails).
 @Deprecated('use ARKodeGetNumMassConvFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -719,6 +770,7 @@ external int ARKStepGetNumMassConvFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassIters).
 @Deprecated('use ARKodeGetNumMassIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -732,6 +784,7 @@ external int ARKStepGetNumMassIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassMult).
 @Deprecated('use ARKodeGetNumMassMult instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassMult(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -744,6 +797,7 @@ external int ARKStepGetNumMassMult(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassMultSetups).
 @Deprecated('use ARKodeGetNumMassMultSetups instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassMultSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -756,6 +810,7 @@ external int ARKStepGetNumMassMultSetups(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassPrecEvals).
 @Deprecated('use ARKodeGetNumMassPrecEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassPrecEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -768,6 +823,7 @@ external int ARKStepGetNumMassPrecEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassPrecSolves).
 @Deprecated('use ARKodeGetNumMassPrecSolves instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassPrecSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -781,6 +837,7 @@ external int ARKStepGetNumMassPrecSolves(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassSetups).
 @Deprecated('use ARKodeGetNumMassSetups instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -793,6 +850,7 @@ external int ARKStepGetNumMassSetups(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumMassSolves).
 @Deprecated('use ARKodeGetNumMassSolves instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumMassSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -805,6 +863,7 @@ external int ARKStepGetNumMassSolves(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumNonlinSolvConvFails).
 @Deprecated('use ARKodeGetNumNonlinSolvConvFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -816,6 +875,7 @@ external int ARKStepGetNumNonlinSolvConvFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumNonlinSolvIters).
 @Deprecated('use ARKodeGetNumNonlinSolvIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -829,6 +889,7 @@ external int ARKStepGetNumNonlinSolvIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumPrecEvals).
 @Deprecated('use ARKodeGetNumPrecEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumPrecEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -841,6 +902,7 @@ external int ARKStepGetNumPrecEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumPrecSolves).
 @Deprecated('use ARKodeGetNumPrecSolves instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumPrecSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -852,6 +914,7 @@ external int ARKStepGetNumPrecSolves(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxBoundFails).
 @Deprecated('use ARKodeGetNumRelaxBoundFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxBoundFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -863,6 +926,7 @@ external int ARKStepGetNumRelaxBoundFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxFails).
 @Deprecated('use ARKodeGetNumRelaxFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -874,6 +938,7 @@ external int ARKStepGetNumRelaxFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxFnEvals).
 @Deprecated('use ARKodeGetNumRelaxFnEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxFnEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -885,6 +950,7 @@ external int ARKStepGetNumRelaxFnEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxJacEvals).
 @Deprecated('use ARKodeGetNumRelaxJacEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -896,6 +962,7 @@ external int ARKStepGetNumRelaxJacEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxSolveFails).
 @Deprecated('use ARKodeGetNumRelaxSolveFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -907,6 +974,7 @@ external int ARKStepGetNumRelaxSolveFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepGetNumRelaxSolveIters).
 @Deprecated('use ARKodeGetNumRelaxSolveIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumRelaxSolveIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -919,6 +987,7 @@ external int ARKStepGetNumRelaxSolveIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -937,6 +1006,7 @@ external int ARKStepGetNumRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumStepAttempts).
 @Deprecated('use ARKodeGetNumStepAttempts instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumStepAttempts(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -949,6 +1019,7 @@ external int ARKStepGetNumStepAttempts(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumStepSolveFails).
 @Deprecated('use ARKodeGetNumStepSolveFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -961,6 +1032,7 @@ external int ARKStepGetNumStepSolveFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKStepGetNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -972,6 +1044,7 @@ external int ARKStepGetNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetResWeights).
 @Deprecated('use ARKodeGetResWeights instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepGetResWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -984,6 +1057,7 @@ external int ARKStepGetResWeights(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKStepGetReturnFlagName(int flag);
 
@@ -992,6 +1066,7 @@ external ffi.Pointer<ffi.Char> ARKStepGetReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKStepGetRootInfo(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1003,6 +1078,7 @@ external int ARKStepGetRootInfo(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetStepStats).
 @Deprecated('use ARKodeGetStepStats instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1026,6 +1102,7 @@ external int ARKStepGetStepStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetTimestepperStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1055,6 +1132,7 @@ external int ARKStepGetTimestepperStats(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetTolScaleFactor).
 @Deprecated('use ARKodeGetTolScaleFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKStepGetTolScaleFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1066,6 +1144,7 @@ external int ARKStepGetTolScaleFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -1079,6 +1158,7 @@ external int ARKStepGetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1097,6 +1177,7 @@ external int ARKStepGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1120,6 +1201,7 @@ external int ARKStepReInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResFtolerance).
 @Deprecated('use ARKodeResFtolerance instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRwtFn)>()
 external int ARKStepResFtolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1131,6 +1213,7 @@ external int ARKStepResFtolerance(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResStolerance).
 @Deprecated('use ARKodeResStolerance instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepResStolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1142,6 +1225,7 @@ external int ARKStepResStolerance(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResVtolerance).
 @Deprecated('use ARKodeResVtolerance instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepResVtolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1154,6 +1238,7 @@ external int ARKStepResVtolerance(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepReset).
 @Deprecated('use ARKodeReset instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKStepReset(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1167,6 +1252,7 @@ external int ARKStepReset(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepResize).
 @Deprecated('use ARKodeResize instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1193,6 +1279,7 @@ external int ARKStepResize(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int ARKStepRootInit(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1205,6 +1292,7 @@ external int ARKStepRootInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSStolerances).
 @Deprecated('use ARKodeSStolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKStepSStolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1219,6 +1307,7 @@ external int ARKStepSStolerances(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSVtolerances).
 @Deprecated('use ARKodeSVtolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKStepSVtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1231,6 +1320,7 @@ external int ARKStepSVtolerances(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptController).
 @Deprecated('use ARKodeSetAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdaptController)>()
 external int ARKStepSetAdaptController(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1245,6 +1335,7 @@ external int ARKStepSetAdaptController(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptivityAdjustment).
 @Deprecated('use ARKodeSetAdaptivityAdjustment instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetAdaptivityAdjustment(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1256,6 +1347,7 @@ external int ARKStepSetAdaptivityAdjustment(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptivityFn).
 @Deprecated('use SUNAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKAdaptFn, ffi.Pointer<ffi.Void>)
 >()
@@ -1271,6 +1363,7 @@ external int ARKStepSetAdaptivityFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetAdaptivityMethod).
 @Deprecated('use SUNAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1293,6 +1386,7 @@ external int ARKStepSetAdaptivityMethod(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetCFLFraction).
 @Deprecated('use ARKodeSetCFLFraction instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetCFLFraction(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1305,6 +1399,7 @@ external int ARKStepSetCFLFraction(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetConstraints).
 @Deprecated('use ARKodeSetConstraints instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKStepSetConstraints(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1317,6 +1412,7 @@ external int ARKStepSetConstraints(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDeduceImplicitRhs).
 @Deprecated('use ARKodeSetDeduceImplicitRhs instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetDeduceImplicitRhs(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1328,6 +1424,7 @@ external int ARKStepSetDeduceImplicitRhs(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -1337,6 +1434,7 @@ external int ARKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDeltaGammaMax).
 @Deprecated('use ARKodeSetDeltaGammaMax instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetDeltaGammaMax(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1349,6 +1447,7 @@ external int ARKStepSetDeltaGammaMax(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetDenseOrder).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 
@@ -1358,6 +1457,7 @@ external int ARKStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetEpsLin).
 @Deprecated('use ARKodeSetEpsLin instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 
@@ -1367,6 +1467,7 @@ external int ARKStepSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetErrorBias).
 @Deprecated('use SUNAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 
@@ -1375,6 +1476,7 @@ external int ARKStepSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetExplicit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetExplicit(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -1384,6 +1486,7 @@ external int ARKStepSetExplicit(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetFixedStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1396,6 +1499,7 @@ external int ARKStepSetFixedStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetFixedStepBounds).
 @Deprecated('use ARKodeSetFixedStepBounds instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKStepSetFixedStepBounds(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1408,6 +1512,7 @@ external int ARKStepSetFixedStepBounds(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetImEx).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetImEx(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -1416,6 +1521,7 @@ external int ARKStepSetImEx(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetImplicit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetImplicit(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -1425,6 +1531,7 @@ external int ARKStepSetImplicit(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInitStep).
 @Deprecated('use ARKodeSetInitStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 
@@ -1435,6 +1542,7 @@ external int ARKStepSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetInterpolantDegree(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1448,6 +1556,7 @@ external int ARKStepSetInterpolantDegree(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetInterpolantType(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1461,6 +1570,7 @@ external int ARKStepSetInterpolantType(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetInterpolateStopTime).
 @Deprecated('use ARKodeSetInterpolateStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetInterpolateStopTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1473,6 +1583,7 @@ external int ARKStepSetInterpolateStopTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacEvalFrequency).
 @Deprecated('use ARKodeSetJacEvalFrequency instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKStepSetJacEvalFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1485,6 +1596,7 @@ external int ARKStepSetJacEvalFrequency(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacFn).
 @Deprecated('use ARKodeSetJacFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsJacFn)>()
 external int ARKStepSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 
@@ -1493,6 +1605,7 @@ external int ARKStepSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacTimes).
 @Deprecated('use ARKodeSetJacTimes instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1512,6 +1625,7 @@ external int ARKStepSetJacTimes(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetJacTimesRhsFn).
 @Deprecated('use ARKodeSetJacTimesRhsFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKStepSetJacTimesRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1526,6 +1640,7 @@ external int ARKStepSetJacTimesRhsFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLSNormFactor).
 @Deprecated('use ARKodeSetLSNormFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1538,6 +1653,7 @@ external int ARKStepSetLSNormFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLSetupFrequency).
 @Deprecated('use ARKodeSetLSetupFrequency instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetLSetupFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1550,6 +1666,7 @@ external int ARKStepSetLSetupFrequency(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinSysFn).
 @Deprecated('use ARKodeSetLinSysFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsLinSysFn)>()
 external int ARKStepSetLinSysFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1561,6 +1678,7 @@ external int ARKStepSetLinSysFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinear).
 @Deprecated('use ARKodeSetLinear instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 
@@ -1570,6 +1688,7 @@ external int ARKStepSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinearSolutionScaling).
 @Deprecated('use ARKodeSetLinearSolutionScaling instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1582,6 +1701,7 @@ external int ARKStepSetLinearSolutionScaling(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetLinearSolver).
 @Deprecated('use ARKodeSetLinearSolver instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -1597,6 +1717,7 @@ external int ARKStepSetLinearSolver(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassEpsLin).
 @Deprecated('use ARKodeSetMassEpsLin instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMassEpsLin(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1609,6 +1730,7 @@ external int ARKStepSetMassEpsLin(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassFn).
 @Deprecated('use ARKodeSetMassFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsMassFn)>()
 external int ARKStepSetMassFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1623,6 +1745,7 @@ external int ARKStepSetMassFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassLSNormFactor).
 @Deprecated('use ARKodeSetMassLSNormFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMassLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1635,6 +1758,7 @@ external int ARKStepSetMassLSNormFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassLinearSolver).
 @Deprecated('use ARKodeSetMassLinearSolver instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix, ffi.Int)
 >()
@@ -1650,6 +1774,7 @@ external int ARKStepSetMassLinearSolver(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassPreconditioner).
 @Deprecated('use ARKodeSetMassPreconditioner instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1668,6 +1793,7 @@ external int ARKStepSetMassPreconditioner(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMassTimes).
 @Deprecated('use ARKodeSetMassTimes instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -1690,6 +1816,7 @@ external int ARKStepSetMassTimes(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxCFailGrowth).
 @Deprecated('use ARKodeSetMaxCFailGrowth instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxCFailGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1703,6 +1830,7 @@ external int ARKStepSetMaxCFailGrowth(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxConvFails).
 @Deprecated('use ARKodeSetMaxConvFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1715,6 +1843,7 @@ external int ARKStepSetMaxConvFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxEFailGrowth).
 @Deprecated('use ARKodeSetMaxEFailGrowth instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxEFailGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1727,6 +1856,7 @@ external int ARKStepSetMaxEFailGrowth(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxErrTestFails).
 @Deprecated('use ARKodeSetMaxErrTestFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1739,6 +1869,7 @@ external int ARKStepSetMaxErrTestFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxFirstGrowth).
 @Deprecated('use ARKodeSetMaxFirstGrowth instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxFirstGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1751,6 +1882,7 @@ external int ARKStepSetMaxFirstGrowth(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxGrowth).
 @Deprecated('use ARKodeSetMaxGrowth instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1764,6 +1896,7 @@ external int ARKStepSetMaxGrowth(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxHnilWarns).
 @Deprecated('use ARKodeSetMaxHnilWarns instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxHnilWarns(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1776,6 +1909,7 @@ external int ARKStepSetMaxHnilWarns(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxNonlinIters).
 @Deprecated('use ARKodeSetMaxNonlinIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxNonlinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1788,6 +1922,7 @@ external int ARKStepSetMaxNonlinIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxNumConstrFails).
 @Deprecated('use ARKodeSetMaxNumConstrFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetMaxNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1801,6 +1936,7 @@ external int ARKStepSetMaxNumConstrFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKStepSetMaxNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1812,6 +1948,7 @@ external int ARKStepSetMaxNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMaxStep).
 @Deprecated('use ARKodeSetMaxStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 
@@ -1822,6 +1959,7 @@ external int ARKStepSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMinReduction).
 @Deprecated('use ARKodeSetMinReduction instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMinReduction(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1833,6 +1971,7 @@ external int ARKStepSetMinReduction(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetMinStep).
 @Deprecated('use ARKodeSetMinStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 
@@ -1842,6 +1981,7 @@ external int ARKStepSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNlsRhsFn).
 @Deprecated('use ARKodeSetNlsRhsFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKStepSetNlsRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1854,6 +1994,7 @@ external int ARKStepSetNlsRhsFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -1863,6 +2004,7 @@ external int ARKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinCRDown).
 @Deprecated('use ARKodeSetNonlinCRDown instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetNonlinCRDown(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1875,6 +2017,7 @@ external int ARKStepSetNonlinCRDown(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinConvCoef).
 @Deprecated('use ARKodeSetNonlinConvCoef instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetNonlinConvCoef(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1887,6 +2030,7 @@ external int ARKStepSetNonlinConvCoef(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinRDiv).
 @Deprecated('use ARKodeSetNonlinRDiv instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetNonlinRDiv(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1898,6 +2042,7 @@ external int ARKStepSetNonlinRDiv(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinear).
 @Deprecated('use ARKodeSetNonlinear instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -1907,6 +2052,7 @@ external int ARKStepSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetNonlinearSolver).
 @Deprecated('use ARKodeSetNonlinearSolver instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int ARKStepSetNonlinearSolver(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1919,6 +2065,7 @@ external int ARKStepSetNonlinearSolver(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetOptimalParams).
 @Deprecated('adjust parameters individually instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetOptimalParams(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -1927,10 +2074,12 @@ external int ARKStepSetOptimalParams(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
 
 @Deprecated('use ARKodeSetPostprocessStageFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ARKStepSetPostprocessStageFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1938,6 +2087,7 @@ external int ARKStepSetPostprocessStageFn(
 );
 
 @Deprecated('use ARKodeSetPostprocessStepFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ARKStepSetPostprocessStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1949,6 +2099,7 @@ external int ARKStepSetPostprocessStepFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetPreconditioner).
 @Deprecated('use ARKodeSetPreconditioner instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsPrecSetupFn, ARKLsPrecSolveFn)
 >()
@@ -1964,6 +2115,7 @@ external int ARKStepSetPreconditioner(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetPredictorMethod).
 @Deprecated('use ARKodeSetPredictorMethod instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetPredictorMethod(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1976,6 +2128,7 @@ external int ARKStepSetPredictorMethod(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxEtaFail).
 @Deprecated('use ARKodeSetRelaxEtaFail instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxEtaFail(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -1988,6 +2141,7 @@ external int ARKStepSetRelaxEtaFail(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxFn).
 @Deprecated('use ARKodeSetRelaxFn instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRelaxFn, ARKRelaxJacFn)
 >()
@@ -2002,6 +2156,7 @@ external int ARKStepSetRelaxFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxLowerBound).
 @Deprecated('use ARKodeSetRelaxLowerBound instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxLowerBound(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2014,6 +2169,7 @@ external int ARKStepSetRelaxLowerBound(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxMaxFails).
 @Deprecated('use ARKodeSetRelaxMaxFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetRelaxMaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2026,6 +2182,7 @@ external int ARKStepSetRelaxMaxFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxMaxIters).
 @Deprecated('use ARKodeSetRelaxMaxIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetRelaxMaxIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2037,6 +2194,7 @@ external int ARKStepSetRelaxMaxIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxResTol).
 @Deprecated('use ARKodeSetRelaxResTol instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxResTol(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2048,6 +2206,7 @@ external int ARKStepSetRelaxResTol(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxSolver).
 @Deprecated('use ARKodeSetRelaxSolver instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ARKStepSetRelaxSolver(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2060,6 +2219,7 @@ external int ARKStepSetRelaxSolver(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxTol).
 @Deprecated('use ARKodeSetRelaxTol instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKStepSetRelaxTol(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2072,6 +2232,7 @@ external int ARKStepSetRelaxTol(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/Relaxation.html#c.ARKStepSetRelaxUpperBound).
 @Deprecated('use ARKodeSetRelaxUpperBound instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetRelaxUpperBound(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2083,6 +2244,7 @@ external int ARKStepSetRelaxUpperBound(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKStepSetRootDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2095,6 +2257,7 @@ external int ARKStepSetRootDirection(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetSafetyFactor).
 @Deprecated('use ARKodeSetSafetyFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetSafetyFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2107,6 +2270,7 @@ external int ARKStepSetSafetyFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetSmallNumEFails).
 @Deprecated('use ARKodeSetSmallNumEFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKStepSetSmallNumEFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2119,6 +2283,7 @@ external int ARKStepSetSmallNumEFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetStabilityFn).
 @Deprecated('use ARKodeSetStabilityFn instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKExpStabFn, ffi.Pointer<ffi.Void>)
 >()
@@ -2135,6 +2300,7 @@ external int ARKStepSetStabilityFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetStagePredictFn).
 @Deprecated('use ARKodeSetStagePredictFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKStagePredictFn)>()
 external int ARKStepSetStagePredictFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2147,6 +2313,7 @@ external int ARKStepSetStagePredictFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
@@ -2155,6 +2322,7 @@ external int ARKStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetTableName).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2173,6 +2341,7 @@ external int ARKStepSetTableName(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetTableNum).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int ARKStepSetTableNum(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2185,6 +2354,7 @@ external int ARKStepSetTableNum(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetTables).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2208,6 +2378,7 @@ external int ARKStepSetTables(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int ARKStepSetUserData(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2220,6 +2391,7 @@ external int ARKStepSetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ARKStep/User_callable.html#c.ARKStepWFtolerances).
 @Deprecated('use ARKodeWFtolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int ARKStepWFtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2230,6 +2402,7 @@ external int ARKStepWFtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Alloc).
+@meta.RecordUse()
 @ffi.Native<ARKodeButcherTable Function(ffi.Int, ffi.Int)>()
 external ARKodeButcherTable ARKodeButcherTable_Alloc(int stages, int embedded);
 
@@ -2237,6 +2410,7 @@ external ARKodeButcherTable ARKodeButcherTable_Alloc(int stages, int embedded);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Copy).
+@meta.RecordUse()
 @ffi.Native<ARKodeButcherTable Function(ARKodeButcherTable)>()
 external ARKodeButcherTable ARKodeButcherTable_Copy(ARKodeButcherTable B);
 
@@ -2244,6 +2418,7 @@ external ARKodeButcherTable ARKodeButcherTable_Copy(ARKodeButcherTable B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Create).
+@meta.RecordUse()
 @ffi.Native<
   ARKodeButcherTable Function(
     ffi.Int,
@@ -2273,6 +2448,7 @@ external ARKodeButcherTable ARKodeButcherTable_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_DIRKIDToName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Char> ARKodeButcherTable_DIRKIDToName(int imethod);
 
@@ -2284,6 +2460,7 @@ external ffi.Pointer<ffi.Char> ARKodeButcherTable_DIRKIDToName(int imethod);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_ERKIDToName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Char> ARKodeButcherTable_ERKIDToName(int emethod);
 
@@ -2291,6 +2468,7 @@ external ffi.Pointer<ffi.Char> ARKodeButcherTable_ERKIDToName(int emethod);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Free).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ARKodeButcherTable)>()
 external void ARKodeButcherTable_Free(ARKodeButcherTable B);
 
@@ -2298,6 +2476,7 @@ external void ARKodeButcherTable_Free(ARKodeButcherTable B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_IsStifflyAccurate).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ARKodeButcherTable)>()
 external int ARKodeButcherTable_IsStifflyAccurate(ARKodeButcherTable B);
 
@@ -2308,6 +2487,7 @@ external int ARKodeButcherTable_IsStifflyAccurate(ARKodeButcherTable B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadDIRK).
+@meta.RecordUse()
 @ffi.Native<ARKodeButcherTable Function(ffi.Int)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadDIRK(int imethod);
 
@@ -2318,6 +2498,7 @@ external ARKodeButcherTable ARKodeButcherTable_LoadDIRK(int imethod);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadDIRKByName).
+@meta.RecordUse()
 @ffi.Native<ARKodeButcherTable Function(ffi.Pointer<ffi.Char>)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadDIRKByName(
   ffi.Pointer<ffi.Char> imethod,
@@ -2330,6 +2511,7 @@ external ARKodeButcherTable ARKodeButcherTable_LoadDIRKByName(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadERK).
+@meta.RecordUse()
 @ffi.Native<ARKodeButcherTable Function(ffi.Int)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadERK(int emethod);
 
@@ -2340,6 +2522,7 @@ external ARKodeButcherTable ARKodeButcherTable_LoadERK(int emethod);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_LoadERKByName).
+@meta.RecordUse()
 @ffi.Native<ARKodeButcherTable Function(ffi.Pointer<ffi.Char>)>()
 external ARKodeButcherTable ARKodeButcherTable_LoadERKByName(
   ffi.Pointer<ffi.Char> emethod,
@@ -2350,6 +2533,7 @@ external ARKodeButcherTable ARKodeButcherTable_LoadERKByName(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeButcherTable_link.html#c.ARKodeButcherTable_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ARKodeButcherTable,
@@ -2367,6 +2551,7 @@ external void ARKodeButcherTable_Space(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeClearStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -2376,6 +2561,7 @@ external int ARKodeClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKodeComputeState).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int ARKodeComputeState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2387,6 +2573,7 @@ external int ARKodeComputeState(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeCreateMRIStepInnerStepper).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<MRIStepInnerStepper>)
 >()
@@ -2399,6 +2586,7 @@ external int ARKodeCreateMRIStepInnerStepper(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeCreateSUNStepper).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNStepper>)>()
 external int ARKodeCreateSUNStepper(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2409,6 +2597,7 @@ external int ARKodeCreateSUNStepper(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeEvolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2430,6 +2619,7 @@ external int ARKodeEvolve(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void ARKodeFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
@@ -2437,6 +2627,7 @@ external void ARKodeFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetAccumulatedError).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetAccumulatedError(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2447,6 +2638,7 @@ external int ARKodeGetAccumulatedError(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetActualInitStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetActualInitStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2458,6 +2650,7 @@ external int ARKodeGetActualInitStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentGamma).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetCurrentGamma(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2469,6 +2662,7 @@ external int ARKodeGetCurrentGamma(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKodeGetCurrentMassMatrix).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKodeGetCurrentMassMatrix(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2479,6 +2673,7 @@ external int ARKodeGetCurrentMassMatrix(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentState).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int ARKodeGetCurrentState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2489,6 +2684,7 @@ external int ARKodeGetCurrentState(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetCurrentStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2499,6 +2695,7 @@ external int ARKodeGetCurrentStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetCurrentTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetCurrentTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2517,6 +2714,7 @@ external int ARKodeGetCurrentTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -2531,6 +2729,7 @@ external int ARKodeGetDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeGetErrWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2542,6 +2741,7 @@ external int ARKodeGetErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetEstLocalErrors).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeGetEstLocalErrors(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2553,6 +2753,7 @@ external int ARKodeGetEstLocalErrors(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetJac).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int ARKodeGetJac(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2565,6 +2766,7 @@ external int ARKodeGetJac(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetJacNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetJacNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2576,6 +2778,7 @@ external int ARKodeGetJacNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetJacTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetJacTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2586,6 +2789,7 @@ external int ARKodeGetJacTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastLinFlag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetLastLinFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2596,6 +2800,7 @@ external int ARKodeGetLastLinFlag(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastMassFlag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetLastMassFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2606,6 +2811,7 @@ external int ARKodeGetLastMassFlag(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastState).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int ARKodeGetLastState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2617,6 +2823,7 @@ external int ARKodeGetLastState(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetLastStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2627,6 +2834,7 @@ external int ARKodeGetLastStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLastTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetLastTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2637,6 +2845,7 @@ external int ARKodeGetLastTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLinReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKodeGetLinReturnFlagName(int flag);
 
@@ -2646,6 +2855,7 @@ external ffi.Pointer<ffi.Char> ARKodeGetLinReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2665,6 +2875,7 @@ external int ARKodeGetLinWorkSpace(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetMassWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2682,6 +2893,7 @@ external int ARKodeGetMassWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNonlinSolvStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2700,6 +2912,7 @@ external int ARKodeGetNonlinSolvStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.ARKodeGetNonlinearSystemData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -2728,6 +2941,7 @@ external int ARKodeGetNonlinearSystemData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumAccSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumAccSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2738,6 +2952,7 @@ external int ARKodeGetNumAccSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumConstrFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2748,6 +2963,7 @@ external int ARKodeGetNumConstrFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2761,6 +2977,7 @@ external int ARKodeGetNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumExpSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumExpSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2771,6 +2988,7 @@ external int ARKodeGetNumExpSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumGEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumGEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2782,6 +3000,7 @@ external int ARKodeGetNumGEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumJTSetupEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2792,6 +3011,7 @@ external int ARKodeGetNumJTSetupEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumJacEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2803,6 +3023,7 @@ external int ARKodeGetNumJacEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumJtimesEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2813,6 +3034,7 @@ external int ARKodeGetNumJtimesEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2823,6 +3045,7 @@ external int ARKodeGetNumLinConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2835,6 +3058,7 @@ external int ARKodeGetNumLinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2846,6 +3070,7 @@ external int ARKodeGetNumLinRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumLinSolvSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2857,6 +3082,7 @@ external int ARKodeGetNumLinSolvSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMTSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMTSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2867,6 +3093,7 @@ external int ARKodeGetNumMTSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2877,6 +3104,7 @@ external int ARKodeGetNumMassConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2889,6 +3117,7 @@ external int ARKodeGetNumMassIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassMult).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassMult(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2900,6 +3129,7 @@ external int ARKodeGetNumMassMult(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassMultSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassMultSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2911,6 +3141,7 @@ external int ARKodeGetNumMassMultSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassPrecEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassPrecEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2922,6 +3153,7 @@ external int ARKodeGetNumMassPrecEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassPrecSolves).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassPrecSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2934,6 +3166,7 @@ external int ARKodeGetNumMassPrecSolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2945,6 +3178,7 @@ external int ARKodeGetNumMassSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumMassSolves).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumMassSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2956,6 +3190,7 @@ external int ARKodeGetNumMassSolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumNonlinSolvConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2966,6 +3201,7 @@ external int ARKodeGetNumNonlinSolvConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumNonlinSolvIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2978,6 +3214,7 @@ external int ARKodeGetNumNonlinSolvIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumPrecEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumPrecEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2989,6 +3226,7 @@ external int ARKodeGetNumPrecEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumPrecSolves).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumPrecSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -2999,6 +3237,7 @@ external int ARKodeGetNumPrecSolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxBoundFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxBoundFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3009,6 +3248,7 @@ external int ARKodeGetNumRelaxBoundFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3019,6 +3259,7 @@ external int ARKodeGetNumRelaxFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxFnEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxFnEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3029,6 +3270,7 @@ external int ARKodeGetNumRelaxFnEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxJacEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3039,6 +3281,7 @@ external int ARKodeGetNumRelaxJacEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxSolveFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3049,6 +3292,7 @@ external int ARKodeGetNumRelaxSolveFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeGetNumRelaxSolveIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumRelaxSolveIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3061,6 +3305,7 @@ external int ARKodeGetNumRelaxSolveIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Long>)
 >()
@@ -3074,6 +3319,7 @@ external int ARKodeGetNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumStepAttempts).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumStepAttempts(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3085,6 +3331,7 @@ external int ARKodeGetNumStepAttempts(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumStepSolveFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3096,6 +3343,7 @@ external int ARKodeGetNumStepSolveFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ARKodeGetNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3106,6 +3354,7 @@ external int ARKodeGetNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetResWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeGetResWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3117,6 +3366,7 @@ external int ARKodeGetResWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ARKodeGetReturnFlagName(int flag);
 
@@ -3124,6 +3374,7 @@ external ffi.Pointer<ffi.Char> ARKodeGetReturnFlagName(int flag);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetRootInfo).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKodeGetRootInfo(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3136,6 +3387,7 @@ external int ARKodeGetRootInfo(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetStageIndex).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3154,6 +3406,7 @@ external int ARKodeGetStageIndex(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetStepDirection).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetStepDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3164,6 +3417,7 @@ external int ARKodeGetStepDirection(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetStepStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3188,6 +3442,7 @@ external int ARKodeGetStepStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetTolScaleFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ARKodeGetTolScaleFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3198,6 +3453,7 @@ external int ARKodeGetTolScaleFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetUserData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -3211,6 +3467,7 @@ external int ARKodeGetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3229,6 +3486,7 @@ external int ARKodeGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeInit(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -3237,6 +3495,7 @@ external int ARKodeInit(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResFtolerance).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRwtFn)>()
 external int ARKodeResFtolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3247,6 +3506,7 @@ external int ARKodeResFtolerance(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResStolerance).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeResStolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3257,6 +3517,7 @@ external int ARKodeResStolerance(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResVtolerance).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeResVtolerance(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3268,6 +3529,7 @@ external int ARKodeResVtolerance(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeReset).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKodeReset(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3280,6 +3542,7 @@ external int ARKodeReset(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResetAccumulatedError).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeResetAccumulatedError(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -3288,6 +3551,7 @@ external int ARKodeResetAccumulatedError(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeResize).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3313,6 +3577,7 @@ external int ARKodeResize(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeRootInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int ARKodeRootInit(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3325,6 +3590,7 @@ external int ARKodeRootInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Alloc).
+@meta.RecordUse()
 @ffi.Native<ARKodeSPRKTable Function(ffi.Int)>()
 external ARKodeSPRKTable ARKodeSPRKTable_Alloc(int stages);
 
@@ -3332,6 +3598,7 @@ external ARKodeSPRKTable ARKodeSPRKTable_Alloc(int stages);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Copy).
+@meta.RecordUse()
 @ffi.Native<ARKodeSPRKTable Function(ARKodeSPRKTable)>()
 external ARKodeSPRKTable ARKodeSPRKTable_Copy(
   ARKodeSPRKTable that_sprk_storage,
@@ -3342,6 +3609,7 @@ external ARKodeSPRKTable ARKodeSPRKTable_Copy(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Create).
+@meta.RecordUse()
 @ffi.Native<
   ARKodeSPRKTable Function(
     ffi.Int,
@@ -3361,6 +3629,7 @@ external ARKodeSPRKTable ARKodeSPRKTable_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Free).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ARKodeSPRKTable)>()
 external void ARKodeSPRKTable_Free(ARKodeSPRKTable sprk_storage);
 
@@ -3368,6 +3637,7 @@ external void ARKodeSPRKTable_Free(ARKodeSPRKTable sprk_storage);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Load).
+@meta.RecordUse()
 @ffi.Native<ARKodeSPRKTable Function(ffi.Int)>()
 external ARKodeSPRKTable ARKodeSPRKTable_Load(int id);
 
@@ -3375,6 +3645,7 @@ external ARKodeSPRKTable ARKodeSPRKTable_Load(int id);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_LoadByName).
+@meta.RecordUse()
 @ffi.Native<ARKodeSPRKTable Function(ffi.Pointer<ffi.Char>)>()
 external ARKodeSPRKTable ARKodeSPRKTable_LoadByName(
   ffi.Pointer<ffi.Char> method,
@@ -3385,6 +3656,7 @@ external ARKodeSPRKTable ARKodeSPRKTable_LoadByName(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ARKodeSPRKTable,
@@ -3402,6 +3674,7 @@ external void ARKodeSPRKTable_Space(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/ARKodeSPRKTable_link.html#c.ARKodeSPRKTable_ToButcher).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ARKodeSPRKTable,
@@ -3419,6 +3692,7 @@ external int ARKodeSPRKTable_ToButcher(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSStolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKodeSStolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3432,6 +3706,7 @@ external int ARKodeSStolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSVtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ARKodeSVtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3445,6 +3720,7 @@ external int ARKodeSVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAccumulatedErrorType).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ARKodeSetAccumulatedErrorType(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3455,6 +3731,7 @@ external int ARKodeSetAccumulatedErrorType(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdaptController).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdaptController)>()
 external int ARKodeSetAdaptController(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3465,6 +3742,7 @@ external int ARKodeSetAdaptController(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdaptControllerByName).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int ARKodeSetAdaptControllerByName(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3478,6 +3756,7 @@ external int ARKodeSetAdaptControllerByName(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdaptivityAdjustment).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetAdaptivityAdjustment(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3489,6 +3768,7 @@ external int ARKodeSetAdaptivityAdjustment(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdjointCheckpointIndex).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, suncountertype)>()
 external int ARKodeSetAdjointCheckpointIndex(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3501,6 +3781,7 @@ external int ARKodeSetAdjointCheckpointIndex(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAdjointCheckpointScheme).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdjointCheckpointScheme)
 >()
@@ -3514,6 +3795,7 @@ external int ARKodeSetAdjointCheckpointScheme(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetAutonomous).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetAutonomous(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3524,6 +3806,7 @@ external int ARKodeSetAutonomous(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetCFLFraction).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetCFLFraction(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3535,6 +3818,7 @@ external int ARKodeSetCFLFraction(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetConstraints).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ARKodeSetConstraints(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3546,6 +3830,7 @@ external int ARKodeSetConstraints(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetDeduceImplicitRhs).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetDeduceImplicitRhs(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3556,6 +3841,7 @@ external int ARKodeSetDeduceImplicitRhs(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetDefaults).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -3564,6 +3850,7 @@ external int ARKodeSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetDeltaGammaMax).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetDeltaGammaMax(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3575,6 +3862,7 @@ external int ARKodeSetDeltaGammaMax(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetEpsLin).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 
@@ -3583,6 +3871,7 @@ external int ARKodeSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetErrorBias).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 
@@ -3591,6 +3880,7 @@ external int ARKodeSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetFixedStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetFixedStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3602,6 +3892,7 @@ external int ARKodeSetFixedStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetFixedStepBounds).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKodeSetFixedStepBounds(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3614,6 +3905,7 @@ external int ARKodeSetFixedStepBounds(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInitStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 
@@ -3623,6 +3915,7 @@ external int ARKodeSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInterpolantDegree).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetInterpolantDegree(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3636,6 +3929,7 @@ external int ARKodeSetInterpolantDegree(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInterpolantType).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetInterpolantType(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3648,6 +3942,7 @@ external int ARKodeSetInterpolantType(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetInterpolateStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetInterpolateStopTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3659,6 +3954,7 @@ external int ARKodeSetInterpolateStopTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacEvalFrequency).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKodeSetJacEvalFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3670,6 +3966,7 @@ external int ARKodeSetJacEvalFrequency(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsJacFn)>()
 external int ARKodeSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 
@@ -3677,6 +3974,7 @@ external int ARKodeSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacTimes).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3695,6 +3993,7 @@ external int ARKodeSetJacTimes(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetJacTimesRhsFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKodeSetJacTimesRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3708,6 +4007,7 @@ external int ARKodeSetJacTimesRhsFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLSNormFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3719,6 +4019,7 @@ external int ARKodeSetLSNormFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLSetupFrequency).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetLSetupFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3730,6 +4031,7 @@ external int ARKodeSetLSetupFrequency(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinSysFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsLinSysFn)>()
 external int ARKodeSetLinSysFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3740,6 +4042,7 @@ external int ARKodeSetLinSysFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinear).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 
@@ -3748,6 +4051,7 @@ external int ARKodeSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinearSolutionScaling).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3759,6 +4063,7 @@ external int ARKodeSetLinearSolutionScaling(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetLinearSolver).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -3773,6 +4078,7 @@ external int ARKodeSetLinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassEpsLin).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMassEpsLin(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3784,6 +4090,7 @@ external int ARKodeSetMassEpsLin(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsMassFn)>()
 external int ARKodeSetMassFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3797,6 +4104,7 @@ external int ARKodeSetMassFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassLSNormFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMassLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3808,6 +4116,7 @@ external int ARKodeSetMassLSNormFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassLinearSolver).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix, ffi.Int)
 >()
@@ -3822,6 +4131,7 @@ external int ARKodeSetMassLinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3839,6 +4149,7 @@ external int ARKodeSetMassPreconditioner(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMassTimes).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -3860,6 +4171,7 @@ external int ARKodeSetMassTimes(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxCFailGrowth).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxCFailGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3872,6 +4184,7 @@ external int ARKodeSetMaxCFailGrowth(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3883,6 +4196,7 @@ external int ARKodeSetMaxConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxEFailGrowth).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxEFailGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3894,6 +4208,7 @@ external int ARKodeSetMaxEFailGrowth(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3905,6 +4220,7 @@ external int ARKodeSetMaxErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxFirstGrowth).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxFirstGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3916,6 +4232,7 @@ external int ARKodeSetMaxFirstGrowth(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxGrowth).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3928,6 +4245,7 @@ external int ARKodeSetMaxGrowth(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxHnilWarns).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxHnilWarns(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3939,6 +4257,7 @@ external int ARKodeSetMaxHnilWarns(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxNonlinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxNonlinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3950,6 +4269,7 @@ external int ARKodeSetMaxNonlinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxNumConstrFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetMaxNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3962,6 +4282,7 @@ external int ARKodeSetMaxNumConstrFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ARKodeSetMaxNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3972,6 +4293,7 @@ external int ARKodeSetMaxNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMaxStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 
@@ -3981,6 +4303,7 @@ external int ARKodeSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMinReduction).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMinReduction(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -3991,6 +4314,7 @@ external int ARKodeSetMinReduction(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetMinStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 
@@ -3999,6 +4323,7 @@ external int ARKodeSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNlsRhsFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int ARKodeSetNlsRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4010,6 +4335,7 @@ external int ARKodeSetNlsRhsFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNoInactiveRootWarn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -4018,6 +4344,7 @@ external int ARKodeSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinCRDown).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetNonlinCRDown(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4029,6 +4356,7 @@ external int ARKodeSetNonlinCRDown(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinConvCoef).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetNonlinConvCoef(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4040,6 +4368,7 @@ external int ARKodeSetNonlinConvCoef(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinRDiv).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetNonlinRDiv(ffi.Pointer<ffi.Void> arkode_mem, double rdiv);
 
@@ -4047,6 +4376,7 @@ external int ARKodeSetNonlinRDiv(ffi.Pointer<ffi.Void> arkode_mem, double rdiv);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinear).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -4055,6 +4385,7 @@ external int ARKodeSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetNonlinearSolver).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int ARKodeSetNonlinearSolver(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4065,6 +4396,7 @@ external int ARKodeSetNonlinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetOptions).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4086,6 +4418,7 @@ external int ARKodeSetOptions(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetOrder).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
 
@@ -4094,6 +4427,7 @@ external int ARKodeSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPostStepFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostStepFn)>()
 external int ARKodeSetPostStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4105,6 +4439,7 @@ external int ARKodeSetPostStepFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPostprocessStageFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ARKodeSetPostprocessStageFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4116,6 +4451,7 @@ external int ARKodeSetPostprocessStageFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPostprocessStepFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ARKodeSetPostprocessStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4130,6 +4466,7 @@ external int ARKodeSetPostprocessStepFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPreRhsFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPreRhsFn)>()
 external int ARKodeSetPreRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4140,6 +4477,7 @@ external int ARKodeSetPreRhsFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPreStepFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPreStepFn)>()
 external int ARKodeSetPreStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4150,6 +4488,7 @@ external int ARKodeSetPreStepFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsPrecSetupFn, ARKLsPrecSolveFn)
 >()
@@ -4164,6 +4503,7 @@ external int ARKodeSetPreconditioner(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetPredictorMethod).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetPredictorMethod(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4175,6 +4515,7 @@ external int ARKodeSetPredictorMethod(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxEtaFail).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxEtaFail(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4186,6 +4527,7 @@ external int ARKodeSetRelaxEtaFail(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxFn).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRelaxFn, ARKRelaxJacFn)
 >()
@@ -4199,6 +4541,7 @@ external int ARKodeSetRelaxFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxLowerBound).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxLowerBound(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4210,6 +4553,7 @@ external int ARKodeSetRelaxLowerBound(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxMaxFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetRelaxMaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4221,6 +4565,7 @@ external int ARKodeSetRelaxMaxFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxMaxIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetRelaxMaxIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4231,6 +4576,7 @@ external int ARKodeSetRelaxMaxIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxResTol).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxResTol(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4241,6 +4587,7 @@ external int ARKodeSetRelaxResTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxSolver).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ARKodeSetRelaxSolver(ffi.Pointer<ffi.Void> arkode_mem, int solver);
 
@@ -4249,6 +4596,7 @@ external int ARKodeSetRelaxSolver(ffi.Pointer<ffi.Void> arkode_mem, int solver);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxTol).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ARKodeSetRelaxTol(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4260,6 +4608,7 @@ external int ARKodeSetRelaxTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/Relaxation.html#c.ARKodeSetRelaxUpperBound).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetRelaxUpperBound(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4270,6 +4619,7 @@ external int ARKodeSetRelaxUpperBound(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetRootDirection).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ARKodeSetRootDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4281,6 +4631,7 @@ external int ARKodeSetRootDirection(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetSafetyFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetSafetyFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4292,6 +4643,7 @@ external int ARKodeSetSafetyFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetSmallNumEFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetSmallNumEFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4303,6 +4655,7 @@ external int ARKodeSetSmallNumEFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStabilityFn).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKExpStabFn, ffi.Pointer<ffi.Void>)
 >()
@@ -4318,6 +4671,7 @@ external int ARKodeSetStabilityFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStagePredictFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKStagePredictFn)>()
 external int ARKodeSetStagePredictFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4328,6 +4682,7 @@ external int ARKodeSetStagePredictFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStepDirection).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetStepDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4339,6 +4694,7 @@ external int ARKodeSetStepDirection(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ARKodeSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
@@ -4348,6 +4704,7 @@ external int ARKodeSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetUseCompensatedSums).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ARKodeSetUseCompensatedSums(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4359,6 +4716,7 @@ external int ARKodeSetUseCompensatedSums(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeSetUserData).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int ARKodeSetUserData(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4370,6 +4728,7 @@ external int ARKodeSetUserData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/User_callable.html#c.ARKodeWFtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int ARKodeWFtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -4382,6 +4741,7 @@ external int ARKodeWFtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecGetNumGfnEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVBBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4394,6 +4754,7 @@ external int CVBBDPrecGetNumGfnEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4412,6 +4773,7 @@ external int CVBBDPrecGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4444,6 +4806,7 @@ external int CVBBDPrecInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVBBDPrecInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4519,6 +4882,7 @@ external int CVBBDPrecInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBBDPrecReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4539,6 +4903,7 @@ external int CVBBDPrecReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVBBDPrecReInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4562,6 +4927,7 @@ external int CVBBDPrecReInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBandPrecGetNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVBandPrecGetNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4574,6 +4940,7 @@ external int CVBandPrecGetNumRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBandPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4592,6 +4959,7 @@ external int CVBandPrecGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVBandPrecInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4614,6 +4982,7 @@ external int CVBandPrecInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVBandPrecInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4636,6 +5005,7 @@ external int CVBandPrecInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVDiag(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -4645,6 +5015,7 @@ external int CVDiag(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVDiagB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVDiagB(ffi.Pointer<ffi.Void> cvode_mem, int which);
 
@@ -4653,6 +5024,7 @@ external int CVDiagB(ffi.Pointer<ffi.Void> cvode_mem, int which);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetLastFlag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVDiagGetLastFlag(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4665,6 +5037,7 @@ external int CVDiagGetLastFlag(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVDiagGetNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4676,6 +5049,7 @@ external int CVDiagGetNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> CVDiagGetReturnFlagName(int flag);
 
@@ -4685,6 +5059,7 @@ external ffi.Pointer<ffi.Char> CVDiagGetReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVDiagGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4702,6 +5077,7 @@ external int CVDiagGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVode).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4724,6 +5100,7 @@ external int CVode(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeAdjFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeAdjFree(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -4734,6 +5111,7 @@ external void CVodeAdjFree(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeAdjInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long, ffi.Int)>()
 external int CVodeAdjInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4747,6 +5125,7 @@ external int CVodeAdjInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeAdjReInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeAdjReInit(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -4754,6 +5133,7 @@ external int CVodeAdjReInit(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int)>()
 external int CVodeB(ffi.Pointer<ffi.Void> cvode_mem, double tBout, int itaskB);
 
@@ -4761,6 +5141,7 @@ external int CVodeB(ffi.Pointer<ffi.Void> cvode_mem, double tBout, int itaskB);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeClearStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeClearStopTime(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -4770,6 +5151,7 @@ external int CVodeClearStopTime(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeComputeState).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int CVodeComputeState(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4783,6 +5165,7 @@ external int CVodeComputeState(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeComputeStateSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4803,6 +5186,7 @@ external int CVodeComputeStateSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeComputeStateSens1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector, N_Vector)
 >()
@@ -4818,6 +5202,7 @@ external int CVodeComputeStateSens1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeCreate).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Void> Function(ffi.Int, SUNContext)>()
 external ffi.Pointer<ffi.Void> CVodeCreate(int lmm, SUNContext sunctx);
 
@@ -4826,6 +5211,7 @@ external ffi.Pointer<ffi.Void> CVodeCreate(int lmm, SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeCreateB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Int>)
 >()
@@ -4840,6 +5226,7 @@ external int CVodeCreateB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeF).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4864,6 +5251,7 @@ external int CVodeF(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void CVodeFree(ffi.Pointer<ffi.Pointer<ffi.Void>> cvode_mem);
 
@@ -4872,6 +5260,7 @@ external void CVodeFree(ffi.Pointer<ffi.Pointer<ffi.Void>> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetActualInitStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetActualInitStep(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4883,6 +5272,7 @@ external int CVodeGetActualInitStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetAdjCVodeBmem).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Void> Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external ffi.Pointer<ffi.Void> CVodeGetAdjCVodeBmem(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4895,6 +5285,7 @@ external ffi.Pointer<ffi.Void> CVodeGetAdjCVodeBmem(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetAdjCheckPointsInfo).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<CVadjCheckPointRec>)
 >()
@@ -4903,6 +5294,7 @@ external int CVodeGetAdjCheckPointsInfo(
   ffi.Pointer<CVadjCheckPointRec> ckpnt,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -4911,6 +5303,7 @@ external int CVodeGetAdjCurrentCheckPoint(
   ffi.Pointer<ffi.Pointer<ffi.Void>> addr,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4928,6 +5321,7 @@ external int CVodeGetAdjDataPointHermite(
   N_Vector yd,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4950,6 +5344,7 @@ external int CVodeGetAdjDataPointPolynomial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetAdjY).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeGetAdjY(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4962,6 +5357,7 @@ external int CVodeGetAdjY(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -4982,6 +5378,7 @@ external int CVodeGetB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentGamma).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetCurrentGamma(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -4993,6 +5390,7 @@ external int CVodeGetCurrentGamma(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetCurrentOrder).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetCurrentOrder(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5004,6 +5402,7 @@ external int CVodeGetCurrentOrder(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentSensSolveIndex).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetCurrentSensSolveIndex(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5018,6 +5417,7 @@ external int CVodeGetCurrentSensSolveIndex(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentState).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeGetCurrentState(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5029,6 +5429,7 @@ external int CVodeGetCurrentState(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetCurrentStateSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<N_Vector>>)
 >()
@@ -5042,6 +5443,7 @@ external int CVodeGetCurrentStateSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetCurrentStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetCurrentStep(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5053,6 +5455,7 @@ external int CVodeGetCurrentStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetCurrentTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetCurrentTime(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5068,6 +5471,7 @@ external int CVodeGetCurrentTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -5083,6 +5487,7 @@ external int CVodeGetDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeGetErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5094,6 +5499,7 @@ external int CVodeGetErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetEstLocalErrors).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeGetEstLocalErrors(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5105,6 +5511,7 @@ external int CVodeGetEstLocalErrors(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetIntegratorStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5139,6 +5546,7 @@ external int CVodeGetIntegratorStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetJac).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int CVodeGetJac(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5151,6 +5559,7 @@ external int CVodeGetJac(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetJacNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetJacNumSteps(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5162,6 +5571,7 @@ external int CVodeGetJacNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetJacTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetJacTime(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5173,6 +5583,7 @@ external int CVodeGetJacTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLastLinFlag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetLastLinFlag(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5184,6 +5595,7 @@ external int CVodeGetLastLinFlag(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLastOrder).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetLastOrder(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5195,6 +5607,7 @@ external int CVodeGetLastOrder(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLastStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetLastStep(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5206,6 +5619,7 @@ external int CVodeGetLastStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLinReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> CVodeGetLinReturnFlagName(int flag);
 
@@ -5213,6 +5627,7 @@ external ffi.Pointer<ffi.Char> CVodeGetLinReturnFlagName(int flag);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLinSolveStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5244,6 +5659,7 @@ external int CVodeGetLinSolveStats(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5262,6 +5678,7 @@ external int CVodeGetLinWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNonlinSolvStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5280,6 +5697,7 @@ external int CVodeGetNonlinSolvStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetNonlinearSystemData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5311,6 +5729,7 @@ external int CVodeGetNonlinearSystemData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.CVodeGetNonlinearSystemDataSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5339,6 +5758,7 @@ external int CVodeGetNonlinearSystemDataSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumConstraintCorrections).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumConstraintCorrections(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5349,6 +5769,7 @@ external int CVodeGetNumConstraintCorrections(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumConstraintFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumConstraintFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5360,6 +5781,7 @@ external int CVodeGetNumConstraintFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5371,6 +5793,7 @@ external int CVodeGetNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumGEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumGEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5382,6 +5805,7 @@ external int CVodeGetNumGEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumJTSetupEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5393,6 +5817,7 @@ external int CVodeGetNumJTSetupEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumJacEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumJacEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5404,6 +5829,7 @@ external int CVodeGetNumJacEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumJtimesEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5415,6 +5841,7 @@ external int CVodeGetNumJtimesEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5426,6 +5853,7 @@ external int CVodeGetNumLinConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinIters(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5439,6 +5867,7 @@ external int CVodeGetNumLinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5450,6 +5879,7 @@ external int CVodeGetNumLinRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumLinSolvSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5461,6 +5891,7 @@ external int CVodeGetNumLinSolvSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumNonlinSolvConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5472,6 +5903,7 @@ external int CVodeGetNumNonlinSolvConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumNonlinSolvIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5484,6 +5916,7 @@ external int CVodeGetNumNonlinSolvIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumPrecEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumPrecEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5495,6 +5928,7 @@ external int CVodeGetNumPrecEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumPrecSolves).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumPrecSolves(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5506,6 +5940,7 @@ external int CVodeGetNumPrecSolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumProjEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumProjEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5517,6 +5952,7 @@ external int CVodeGetNumProjEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumProjFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumProjFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5528,6 +5964,7 @@ external int CVodeGetNumProjFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5540,6 +5977,7 @@ external int CVodeGetNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetNumRhsEvalsSens).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumRhsEvalsSens(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5552,6 +5990,7 @@ external int CVodeGetNumRhsEvalsSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumStabLimOrderReds).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStabLimOrderReds(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5563,6 +6002,7 @@ external int CVodeGetNumStabLimOrderReds(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetNumStepSensSolveFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStepSensSolveFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5573,6 +6013,7 @@ external int CVodeGetNumStepSensSolveFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumStepSolveFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5585,6 +6026,7 @@ external int CVodeGetNumStepSolveFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetNumStepStgrSensSolveFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumStepStgrSensSolveFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5596,6 +6038,7 @@ external int CVodeGetNumStepStgrSensSolveFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetNumSteps(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5607,6 +6050,7 @@ external int CVodeGetNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuad).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>, N_Vector)
 >()
@@ -5621,6 +6065,7 @@ external int CVodeGetQuad(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeGetQuadB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5641,6 +6086,7 @@ external int CVodeGetQuadB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -5656,6 +6102,7 @@ external int CVodeGetQuadDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeGetQuadErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5667,6 +6114,7 @@ external int CVodeGetQuadErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5678,6 +6126,7 @@ external int CVodeGetQuadNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5689,6 +6138,7 @@ external int CVodeGetQuadNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5707,6 +6157,7 @@ external int CVodeGetQuadSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSens1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5727,6 +6178,7 @@ external int CVodeGetQuadSens1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5748,6 +6200,7 @@ external int CVodeGetQuadSensDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensDky1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5770,6 +6223,7 @@ external int CVodeGetQuadSensDky1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeGetQuadSensErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5781,6 +6235,7 @@ external int CVodeGetQuadSensErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadSensNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5792,6 +6247,7 @@ external int CVodeGetQuadSensNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetQuadSensNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5803,6 +6259,7 @@ external int CVodeGetQuadSensNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetQuadSensStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5821,6 +6278,7 @@ external int CVodeGetQuadSensStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeGetQuadStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5839,6 +6297,7 @@ external int CVodeGetQuadStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> CVodeGetReturnFlagName(int flag);
 
@@ -5847,6 +6306,7 @@ external ffi.Pointer<ffi.Char> CVodeGetReturnFlagName(int flag);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetRootInfo).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeGetRootInfo(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5858,6 +6318,7 @@ external int CVodeGetRootInfo(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5876,6 +6337,7 @@ external int CVodeGetSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSens1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5896,6 +6358,7 @@ external int CVodeGetSens1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5917,6 +6380,7 @@ external int CVodeGetSensDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensDky1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5940,6 +6404,7 @@ external int CVodeGetSensDky1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeGetSensErrWeights(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5951,6 +6416,7 @@ external int CVodeGetSensErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNonlinSolvStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -5969,6 +6435,7 @@ external int CVodeGetSensNonlinSolvStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5980,6 +6447,7 @@ external int CVodeGetSensNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumLinSolvSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumLinSolvSetups(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -5992,6 +6460,7 @@ external int CVodeGetSensNumLinSolvSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumNonlinSolvConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6003,6 +6472,7 @@ external int CVodeGetSensNumNonlinSolvConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumNonlinSolvIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6014,6 +6484,7 @@ external int CVodeGetSensNumNonlinSolvIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetSensNumRhsEvals(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6025,6 +6496,7 @@ external int CVodeGetSensNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetSensStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6048,6 +6520,7 @@ external int CVodeGetSensStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetStgrSensNonlinSolvStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6067,6 +6540,7 @@ external int CVodeGetStgrSensNonlinSolvStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetStgrSensNumNonlinSolvConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetStgrSensNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6079,6 +6553,7 @@ external int CVodeGetStgrSensNumNonlinSolvConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeGetStgrSensNumNonlinSolvIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int CVodeGetStgrSensNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6091,6 +6566,7 @@ external int CVodeGetStgrSensNumNonlinSolvIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetTolScaleFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int CVodeGetTolScaleFactor(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6102,6 +6578,7 @@ external int CVodeGetTolScaleFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetUserData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -6110,6 +6587,7 @@ external int CVodeGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6129,6 +6607,7 @@ external int CVodeGetUserDataB(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6147,6 +6626,7 @@ external int CVodeGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, CVRhsFn, sunrealtype, N_Vector)
 >()
@@ -6162,6 +6642,7 @@ external int CVodeInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6205,6 +6686,7 @@ external int CVodeInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeInitBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6250,6 +6732,7 @@ external int CVodeInitBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeQuadFree(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -6258,6 +6741,7 @@ external void CVodeQuadFree(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVQuadRhsFn, N_Vector)>()
 external int CVodeQuadInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6270,6 +6754,7 @@ external int CVodeQuadInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeQuadInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6311,6 +6796,7 @@ external int CVodeQuadInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeQuadInitBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6354,6 +6840,7 @@ external int CVodeQuadInitBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadReInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeQuadReInit(ffi.Pointer<ffi.Void> cvode_mem, N_Vector yQ0);
 
@@ -6362,6 +6849,7 @@ external int CVodeQuadReInit(ffi.Pointer<ffi.Void> cvode_mem, N_Vector yQ0);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeQuadReInitB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int CVodeQuadReInitB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6374,6 +6862,7 @@ external int CVodeQuadReInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadSStolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int CVodeQuadSStolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6381,6 +6870,7 @@ external int CVodeQuadSStolerances(
   double abstolQ,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, sunrealtype)
 >()
@@ -6396,6 +6886,7 @@ external int CVodeQuadSStolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeQuadSVtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeQuadSVtolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6403,6 +6894,7 @@ external int CVodeQuadSVtolerances(
   N_Vector abstolQ,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -6419,6 +6911,7 @@ external int CVodeQuadSVtolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensEEtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeQuadSensEEtolerances(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -6427,6 +6920,7 @@ external int CVodeQuadSensEEtolerances(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeQuadSensFree(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -6435,6 +6929,7 @@ external void CVodeQuadSensFree(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6454,6 +6949,7 @@ external int CVodeQuadSensInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensReInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int CVodeQuadSensReInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6465,6 +6961,7 @@ external int CVodeQuadSensReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensSStolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -6479,6 +6976,7 @@ external int CVodeQuadSensSStolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeQuadSensSVtolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -6493,6 +6991,7 @@ external int CVodeQuadSensSVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeReInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeReInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6504,6 +7003,7 @@ external int CVodeReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeReInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -6519,6 +7019,7 @@ external int CVodeReInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeResizeHistory).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6543,6 +7044,7 @@ external int CVodeResizeHistory(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeRootInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, CVRootFn)>()
 external int CVodeRootInit(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6555,6 +7057,7 @@ external int CVodeRootInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSStolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int CVodeSStolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6567,6 +7070,7 @@ external int CVodeSStolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSStolerancesB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, sunrealtype)
 >()
@@ -6582,6 +7086,7 @@ external int CVodeSStolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSVtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int CVodeSVtolerances(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6594,6 +7099,7 @@ external int CVodeSVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSVtolerancesB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -6610,6 +7116,7 @@ external int CVodeSVtolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensEEtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSensEEtolerances(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -6619,6 +7126,7 @@ external int CVodeSensEEtolerances(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CVodeSensFree(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -6627,6 +7135,7 @@ external void CVodeSensFree(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6649,6 +7158,7 @@ external int CVodeSensInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensInit1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6671,6 +7181,7 @@ external int CVodeSensInit1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<N_Vector>)
 >()
@@ -6685,6 +7196,7 @@ external int CVodeSensReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensSStolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -6699,6 +7211,7 @@ external int CVodeSensSStolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensSVtolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -6713,6 +7226,7 @@ external int CVodeSensSVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSensToggleOff).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSensToggleOff(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -6721,6 +7235,7 @@ external int CVodeSensToggleOff(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetAdjNoSensi).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSetAdjNoSensi(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -6729,12 +7244,14 @@ external int CVodeSetAdjNoSensi(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetConstraints).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int CVodeSetConstraints(
   ffi.Pointer<ffi.Void> cvode_mem,
   N_Vector constraints,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int CVodeSetConstraintsB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6749,6 +7266,7 @@ external int CVodeSetConstraintsB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetDeltaGammaMaxBadJac).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetDeltaGammaMaxBadJac(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6762,6 +7280,7 @@ external int CVodeSetDeltaGammaMaxBadJac(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetDeltaGammaMaxLSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetDeltaGammaMaxLSetup(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6774,6 +7293,7 @@ external int CVodeSetDeltaGammaMaxLSetup(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEpsLin).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEpsLin(ffi.Pointer<ffi.Void> cvode_mem, double eplifac);
 
@@ -6785,6 +7305,7 @@ external int CVodeSetEpsLin(ffi.Pointer<ffi.Void> cvode_mem, double eplifac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetEpsLinB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetEpsLinB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6797,6 +7318,7 @@ external int CVodeSetEpsLinB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEpsProj).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEpsProj(ffi.Pointer<ffi.Void> cvode_mem, double eps);
 
@@ -6805,6 +7327,7 @@ external int CVodeSetEpsProj(ffi.Pointer<ffi.Void> cvode_mem, double eps);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaConvFail).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaConvFail(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6818,6 +7341,7 @@ external int CVodeSetEtaConvFail(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaFixedStepBounds).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int CVodeSetEtaFixedStepBounds(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6830,6 +7354,7 @@ external int CVodeSetEtaFixedStepBounds(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMax).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMax(ffi.Pointer<ffi.Void> cvode_mem, double eta_max_gs);
 
@@ -6838,6 +7363,7 @@ external int CVodeSetEtaMax(ffi.Pointer<ffi.Void> cvode_mem, double eta_max_gs);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMaxEarlyStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMaxEarlyStep(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6849,6 +7375,7 @@ external int CVodeSetEtaMaxEarlyStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMaxErrFail).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMaxErrFail(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6860,6 +7387,7 @@ external int CVodeSetEtaMaxErrFail(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMaxFirstStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMaxFirstStep(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6871,6 +7399,7 @@ external int CVodeSetEtaMaxFirstStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMin).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMin(ffi.Pointer<ffi.Void> cvode_mem, double eta_min);
 
@@ -6879,6 +7408,7 @@ external int CVodeSetEtaMin(ffi.Pointer<ffi.Void> cvode_mem, double eta_min);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetEtaMinErrFail).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetEtaMinErrFail(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6889,9 +7419,11 @@ external int CVodeSetEtaMinErrFail(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetInitStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetInitStep(ffi.Pointer<ffi.Void> cvode_mem, double hin);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetInitStepB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6905,6 +7437,7 @@ external int CVodeSetInitStepB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetInterpolateStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetInterpolateStopTime(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6917,6 +7450,7 @@ external int CVodeSetInterpolateStopTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacEvalFrequency).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetJacEvalFrequency(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -6928,6 +7462,7 @@ external int CVodeSetJacEvalFrequency(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVLsJacFn)>()
 external int CVodeSetJacFn(ffi.Pointer<ffi.Void> cvode_mem, CVLsJacFn jac);
 
@@ -6936,6 +7471,7 @@ external int CVodeSetJacFn(ffi.Pointer<ffi.Void> cvode_mem, CVLsJacFn jac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacFnB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -6984,6 +7520,7 @@ external int CVodeSetJacFnB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacFnBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7033,6 +7570,7 @@ external int CVodeSetJacFnBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacTimes).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7051,6 +7589,7 @@ external int CVodeSetJacTimes(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacTimesB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7120,6 +7659,7 @@ external int CVodeSetJacTimesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacTimesBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7193,6 +7733,7 @@ external int CVodeSetJacTimesBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetJacTimesRhsFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVRhsFn)>()
 external int CVodeSetJacTimesRhsFn(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7205,6 +7746,7 @@ external int CVodeSetJacTimesRhsFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetJacTimesRhsFnB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, CVRhsFn)>()
 external int CVodeSetJacTimesRhsFnB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7220,6 +7762,7 @@ external int CVodeSetJacTimesRhsFnB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLSNormFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -7235,6 +7778,7 @@ external int CVodeSetLSNormFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLSNormFactorB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetLSNormFactorB(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -7247,6 +7791,7 @@ external int CVodeSetLSNormFactorB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLSetupFrequency).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetLSetupFrequency(ffi.Pointer<ffi.Void> cvode_mem, int msbp);
 
@@ -7255,6 +7800,7 @@ external int CVodeSetLSetupFrequency(ffi.Pointer<ffi.Void> cvode_mem, int msbp);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLinSysFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVLsLinSysFn)>()
 external int CVodeSetLinSysFn(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7266,6 +7812,7 @@ external int CVodeSetLinSysFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinSysFnB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7320,6 +7867,7 @@ external int CVodeSetLinSysFnB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinSysFnBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7376,6 +7924,7 @@ external int CVodeSetLinSysFnBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLinearSolutionScaling).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7388,6 +7937,7 @@ external int CVodeSetLinearSolutionScaling(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinearSolutionScalingB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int CVodeSetLinearSolutionScalingB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7401,6 +7951,7 @@ external int CVodeSetLinearSolutionScalingB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetLinearSolver).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -7417,6 +7968,7 @@ external int CVodeSetLinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetLinearSolverB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNLinearSolver, SUNMatrix)
 >()
@@ -7432,6 +7984,7 @@ external int CVodeSetLinearSolverB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxConvFails(ffi.Pointer<ffi.Void> cvode_mem, int maxncf);
 
@@ -7440,6 +7993,7 @@ external int CVodeSetMaxConvFails(ffi.Pointer<ffi.Void> cvode_mem, int maxncf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxErrTestFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7451,6 +8005,7 @@ external int CVodeSetMaxErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxHnilWarns).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxHnilWarns(ffi.Pointer<ffi.Void> cvode_mem, int mxhnil);
 
@@ -7459,6 +8014,7 @@ external int CVodeSetMaxHnilWarns(ffi.Pointer<ffi.Void> cvode_mem, int mxhnil);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNonlinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxNonlinIters(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7470,6 +8026,7 @@ external int CVodeSetMaxNonlinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNumConstraintFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxNumConstraintFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7482,6 +8039,7 @@ external int CVodeSetMaxNumConstraintFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNumProjFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxNumProjFails(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7493,9 +8051,11 @@ external int CVodeSetMaxNumProjFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetMaxNumSteps(ffi.Pointer<ffi.Void> cvode_mem, int mxsteps);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Long)>()
 external int CVodeSetMaxNumStepsB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7508,9 +8068,11 @@ external int CVodeSetMaxNumStepsB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxOrd).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetMaxOrd(ffi.Pointer<ffi.Void> cvode_mem, int maxord);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int CVodeSetMaxOrdB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7523,9 +8085,11 @@ external int CVodeSetMaxOrdB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMaxStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetMaxStep(ffi.Pointer<ffi.Void> cvode_mem, double hmax);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetMaxStepB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7538,9 +8102,11 @@ external int CVodeSetMaxStepB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMinStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetMinStep(ffi.Pointer<ffi.Void> cvode_mem, double hmin);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetMinStepB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7554,6 +8120,7 @@ external int CVodeSetMinStepB(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMonitorFn).
 @Deprecated('Monitoring functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVMonitorFn)>()
 external int CVodeSetMonitorFn(ffi.Pointer<ffi.Void> cvode_mem, CVMonitorFn fn);
 
@@ -7564,6 +8131,7 @@ external int CVodeSetMonitorFn(ffi.Pointer<ffi.Void> cvode_mem, CVMonitorFn fn);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetMonitorFrequency).
 @Deprecated('Monitoring functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetMonitorFrequency(ffi.Pointer<ffi.Void> cvode_mem, int nst);
 
@@ -7572,6 +8140,7 @@ external int CVodeSetMonitorFrequency(ffi.Pointer<ffi.Void> cvode_mem, int nst);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNlsRhsFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVRhsFn)>()
 external int CVodeSetNlsRhsFn(ffi.Pointer<ffi.Void> cvode_mem, CVRhsFn f);
 
@@ -7581,6 +8150,7 @@ external int CVodeSetNlsRhsFn(ffi.Pointer<ffi.Void> cvode_mem, CVRhsFn f);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNoInactiveRootWarn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int CVodeSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> cvode_mem);
 
@@ -7589,6 +8159,7 @@ external int CVodeSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> cvode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNonlinConvCoef).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetNonlinConvCoef(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7600,6 +8171,7 @@ external int CVodeSetNonlinConvCoef(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNonlinearSolver).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolver(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7611,6 +8183,7 @@ external int CVodeSetNonlinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetNonlinearSolverB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNNonlinearSolver)
 >()
@@ -7627,6 +8200,7 @@ external int CVodeSetNonlinearSolverB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetNonlinearSolverSensSim).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolverSensSim(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7640,6 +8214,7 @@ external int CVodeSetNonlinearSolverSensSim(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetNonlinearSolverSensStg).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolverSensStg(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7653,6 +8228,7 @@ external int CVodeSetNonlinearSolverSensStg(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetNonlinearSolverSensStg1).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int CVodeSetNonlinearSolverSensStg1(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7665,6 +8241,7 @@ external int CVodeSetNonlinearSolverSensStg1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNumFailsEtaMaxErrFail).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetNumFailsEtaMaxErrFail(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7677,6 +8254,7 @@ external int CVodeSetNumFailsEtaMaxErrFail(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetNumStepsEtaMaxEarlyStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetNumStepsEtaMaxEarlyStep(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7687,6 +8265,7 @@ external int CVodeSetNumStepsEtaMaxEarlyStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetOptions).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7709,6 +8288,7 @@ external int CVodeSetOptions(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, CVLsPrecSetupFn, CVLsPrecSolveFn)
 >()
@@ -7723,6 +8303,7 @@ external int CVodeSetPreconditioner(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetPreconditionerB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7802,6 +8383,7 @@ external int CVodeSetPreconditionerB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/ADJ.html#c.CVodeSetPreconditionerBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -7884,6 +8466,7 @@ external int CVodeSetPreconditionerBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjErrEst).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetProjErrEst(ffi.Pointer<ffi.Void> cvode_mem, int onoff);
 
@@ -7892,6 +8475,7 @@ external int CVodeSetProjErrEst(ffi.Pointer<ffi.Void> cvode_mem, int onoff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjFailEta).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetProjFailEta(ffi.Pointer<ffi.Void> cvode_mem, double eta);
 
@@ -7900,6 +8484,7 @@ external int CVodeSetProjFailEta(ffi.Pointer<ffi.Void> cvode_mem, double eta);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVProjFn)>()
 external int CVodeSetProjFn(ffi.Pointer<ffi.Void> cvode_mem, CVProjFn pfun);
 
@@ -7908,6 +8493,7 @@ external int CVodeSetProjFn(ffi.Pointer<ffi.Void> cvode_mem, CVProjFn pfun);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetProjFrequency).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int CVodeSetProjFrequency(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7922,9 +8508,11 @@ external int CVodeSetProjFrequency(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/SIM.html#c.CVodeSetQuadErrCon).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetQuadErrCon(ffi.Pointer<ffi.Void> cvode_mem, int errconQ);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int CVodeSetQuadErrConB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7941,6 +8529,7 @@ external int CVodeSetQuadErrConB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetQuadSensErrCon).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetQuadSensErrCon(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7952,6 +8541,7 @@ external int CVodeSetQuadSensErrCon(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetRootDirection).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int CVodeSetRootDirection(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7964,6 +8554,7 @@ external int CVodeSetRootDirection(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensDQMethod).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int CVodeSetSensDQMethod(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7976,6 +8567,7 @@ external int CVodeSetSensDQMethod(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensErrCon).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetSensErrCon(ffi.Pointer<ffi.Void> cvode_mem, int errconS);
 
@@ -7984,6 +8576,7 @@ external int CVodeSetSensErrCon(ffi.Pointer<ffi.Void> cvode_mem, int errconS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensMaxNonlinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetSensMaxNonlinIters(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -7995,6 +8588,7 @@ external int CVodeSetSensMaxNonlinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvodes/Usage/FSA.html#c.CVodeSetSensParams).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8015,9 +8609,11 @@ external int CVodeSetSensParams(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetStabLimDet).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int CVodeSetStabLimDet(ffi.Pointer<ffi.Void> cvode_mem, int stldet);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int CVodeSetStabLimDetB(
   ffi.Pointer<ffi.Void> cvode_mem,
@@ -8030,6 +8626,7 @@ external int CVodeSetStabLimDetB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int CVodeSetStopTime(ffi.Pointer<ffi.Void> cvode_mem, double tstop);
 
@@ -8038,12 +8635,14 @@ external int CVodeSetStopTime(ffi.Pointer<ffi.Void> cvode_mem, double tstop);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeSetUserData).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int CVodeSetUserData(
   ffi.Pointer<ffi.Void> cvode_mem,
   ffi.Pointer<ffi.Void> user_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Void>)
 >()
@@ -8059,6 +8658,7 @@ external int CVodeSetUserDataB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/cvode/Usage/index.html#c.CVodeWFtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, CVEwtFn)>()
 external int CVodeWFtolerances(ffi.Pointer<ffi.Void> cvode_mem, CVEwtFn efun);
 
@@ -8067,6 +8667,7 @@ external int CVodeWFtolerances(ffi.Pointer<ffi.Void> cvode_mem, CVEwtFn efun);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepClearStopTime).
 @Deprecated('use ARKodeClearStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ERKStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -8075,6 +8676,7 @@ external int ERKStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepCreate).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(ARKRhsFn, sunrealtype, N_Vector, SUNContext)
 >()
@@ -8090,6 +8692,7 @@ external ffi.Pointer<ffi.Void> ERKStepCreate(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ASA.html#c.ERKStepCreateAdjointStepper).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8114,6 +8717,7 @@ external int ERKStepCreateAdjointStepper(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8137,6 +8741,7 @@ external int ERKStepEvolve(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepFree).
 @Deprecated('use ARKodeFree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void ERKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
@@ -8145,6 +8750,7 @@ external void ERKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetActualInitStep).
 @Deprecated('use ARKodeGetActualInitStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetActualInitStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8155,6 +8761,7 @@ external int ERKStepGetActualInitStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetCurrentButcherTable).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ARKodeButcherTable>)
 >()
@@ -8168,6 +8775,7 @@ external int ERKStepGetCurrentButcherTable(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetCurrentStep).
 @Deprecated('use ARKodeGetCurrentStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetCurrentStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8179,6 +8787,7 @@ external int ERKStepGetCurrentStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetCurrentTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8198,6 +8807,7 @@ external int ERKStepGetCurrentTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -8213,6 +8823,7 @@ external int ERKStepGetDky(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetErrWeights).
 @Deprecated('use ARKodeGetErrWeights instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ERKStepGetErrWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8225,6 +8836,7 @@ external int ERKStepGetErrWeights(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetEstLocalErrors).
 @Deprecated('use ARKodeGetEstLocalErrors instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ERKStepGetEstLocalErrors(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8237,6 +8849,7 @@ external int ERKStepGetEstLocalErrors(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetLastStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8249,6 +8862,7 @@ external int ERKStepGetLastStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumAccSteps).
 @Deprecated('use ARKodeGetNumAccSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumAccSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8260,6 +8874,7 @@ external int ERKStepGetNumAccSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumConstrFails).
 @Deprecated('use ARKodeGetNumConstrFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8271,6 +8886,7 @@ external int ERKStepGetNumConstrFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumErrTestFails).
 @Deprecated('use ARKodeGetNumErrTestFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8283,6 +8899,7 @@ external int ERKStepGetNumErrTestFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumExpSteps).
 @Deprecated('use ARKodeGetNumExpSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumExpSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8294,6 +8911,7 @@ external int ERKStepGetNumExpSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumGEvals).
 @Deprecated('use ARKodeGetNumGEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumGEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8305,6 +8923,7 @@ external int ERKStepGetNumGEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxBoundFails).
 @Deprecated('use ARKodeGetNumRelaxBoundFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxBoundFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8316,6 +8935,7 @@ external int ERKStepGetNumRelaxBoundFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxFails).
 @Deprecated('use ARKodeGetNumRelaxFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8327,6 +8947,7 @@ external int ERKStepGetNumRelaxFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxFnEvals).
 @Deprecated('use ARKodeGetNumRelaxFnEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxFnEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8338,6 +8959,7 @@ external int ERKStepGetNumRelaxFnEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxJacEvals).
 @Deprecated('use ARKodeGetNumRelaxJacEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8349,6 +8971,7 @@ external int ERKStepGetNumRelaxJacEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxSolveFails).
 @Deprecated('use ARKodeGetNumRelaxSolveFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8360,6 +8983,7 @@ external int ERKStepGetNumRelaxSolveFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepGetNumRelaxSolveIters).
 @Deprecated('use ARKodeGetNumRelaxSolveIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRelaxSolveIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8372,6 +8996,7 @@ external int ERKStepGetNumRelaxSolveIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8383,6 +9008,7 @@ external int ERKStepGetNumRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumStepAttempts).
 @Deprecated('use ARKodeGetNumStepAttempts instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumStepAttempts(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8395,6 +9021,7 @@ external int ERKStepGetNumStepAttempts(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int ERKStepGetNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8407,6 +9034,7 @@ external int ERKStepGetNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> ERKStepGetReturnFlagName(int flag);
 
@@ -8415,6 +9043,7 @@ external ffi.Pointer<ffi.Char> ERKStepGetReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ERKStepGetRootInfo(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8426,6 +9055,7 @@ external int ERKStepGetRootInfo(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetStepStats).
 @Deprecated('use ARKodeGetStepStats instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8449,6 +9079,7 @@ external int ERKStepGetStepStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetTimestepperStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8474,6 +9105,7 @@ external int ERKStepGetTimestepperStats(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetTolScaleFactor).
 @Deprecated('use ARKodeGetTolScaleFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int ERKStepGetTolScaleFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8485,6 +9117,7 @@ external int ERKStepGetTolScaleFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -8498,6 +9131,7 @@ external int ERKStepGetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8516,6 +9150,7 @@ external int ERKStepGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn, sunrealtype, N_Vector)
 >()
@@ -8532,6 +9167,7 @@ external int ERKStepReInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepReset).
 @Deprecated('use ARKodeReset instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ERKStepReset(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8545,6 +9181,7 @@ external int ERKStepReset(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepResize).
 @Deprecated('use ARKodeResize instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8571,6 +9208,7 @@ external int ERKStepResize(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int ERKStepRootInit(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8583,6 +9221,7 @@ external int ERKStepRootInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSStolerances).
 @Deprecated('use ARKodeSStolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ERKStepSStolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8597,6 +9236,7 @@ external int ERKStepSStolerances(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSVtolerances).
 @Deprecated('use ARKodeSVtolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int ERKStepSVtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8609,6 +9249,7 @@ external int ERKStepSVtolerances(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptController).
 @Deprecated('use ARKodeSetAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNAdaptController)>()
 external int ERKStepSetAdaptController(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8623,6 +9264,7 @@ external int ERKStepSetAdaptController(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptivityAdjustment).
 @Deprecated('use ARKodeSetAdaptivityAdjustment instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetAdaptivityAdjustment(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8634,6 +9276,7 @@ external int ERKStepSetAdaptivityAdjustment(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptivityFn).
 @Deprecated('use SUNAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKAdaptFn, ffi.Pointer<ffi.Void>)
 >()
@@ -8649,6 +9292,7 @@ external int ERKStepSetAdaptivityFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetAdaptivityMethod).
 @Deprecated('use SUNAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -8671,6 +9315,7 @@ external int ERKStepSetAdaptivityMethod(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetCFLFraction).
 @Deprecated('use ARKodeSetCFLFraction instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetCFLFraction(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8683,6 +9328,7 @@ external int ERKStepSetCFLFraction(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetConstraints).
 @Deprecated('use ARKodeSetConstraints instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int ERKStepSetConstraints(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8694,6 +9340,7 @@ external int ERKStepSetConstraints(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ERKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -8703,6 +9350,7 @@ external int ERKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetDenseOrder).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 
@@ -8712,6 +9360,7 @@ external int ERKStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetErrorBias).
 @Deprecated('use SUNAdaptController instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 
@@ -8721,6 +9370,7 @@ external int ERKStepSetErrorBias(ffi.Pointer<ffi.Void> arkode_mem, double bias);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetFixedStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8733,6 +9383,7 @@ external int ERKStepSetFixedStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetFixedStepBounds).
 @Deprecated('use ARKodeSetFixedStepBounds instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ERKStepSetFixedStepBounds(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8746,6 +9397,7 @@ external int ERKStepSetFixedStepBounds(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInitStep).
 @Deprecated('use ARKodeSetInitStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 
@@ -8756,6 +9408,7 @@ external int ERKStepSetInitStep(ffi.Pointer<ffi.Void> arkode_mem, double hin);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetInterpolantDegree(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8769,6 +9422,7 @@ external int ERKStepSetInterpolantDegree(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetInterpolantType(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8782,6 +9436,7 @@ external int ERKStepSetInterpolantType(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetInterpolateStopTime).
 @Deprecated('use ARKodeSetInterpolateStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetInterpolateStopTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8794,6 +9449,7 @@ external int ERKStepSetInterpolateStopTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxEFailGrowth).
 @Deprecated('use ARKodeSetMaxEFailGrowth instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxEFailGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8806,6 +9462,7 @@ external int ERKStepSetMaxEFailGrowth(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxErrTestFails).
 @Deprecated('use ARKodeSetMaxErrTestFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetMaxErrTestFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8818,6 +9475,7 @@ external int ERKStepSetMaxErrTestFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxFirstGrowth).
 @Deprecated('use ARKodeSetMaxFirstGrowth instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxFirstGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8830,6 +9488,7 @@ external int ERKStepSetMaxFirstGrowth(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxGrowth).
 @Deprecated('use ARKodeSetMaxGrowth instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxGrowth(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8843,6 +9502,7 @@ external int ERKStepSetMaxGrowth(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxHnilWarns).
 @Deprecated('use ARKodeSetMaxHnilWarns instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetMaxHnilWarns(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8855,6 +9515,7 @@ external int ERKStepSetMaxHnilWarns(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxNumConstrFails).
 @Deprecated('use ARKodeSetMaxNumConstrFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetMaxNumConstrFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8868,6 +9529,7 @@ external int ERKStepSetMaxNumConstrFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int ERKStepSetMaxNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8879,6 +9541,7 @@ external int ERKStepSetMaxNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMaxStep).
 @Deprecated('use ARKodeSetMaxStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 
@@ -8889,6 +9552,7 @@ external int ERKStepSetMaxStep(ffi.Pointer<ffi.Void> arkode_mem, double hmax);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMinReduction).
 @Deprecated('use ARKodeSetMinReduction instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMinReduction(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8900,6 +9564,7 @@ external int ERKStepSetMinReduction(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetMinStep).
 @Deprecated('use ARKodeSetMinStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 
@@ -8909,6 +9574,7 @@ external int ERKStepSetMinStep(ffi.Pointer<ffi.Void> arkode_mem, double hmin);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int ERKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -8917,10 +9583,12 @@ external int ERKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
 
 @Deprecated('use ARKodeSetPostprocessStageFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ERKStepSetPostprocessStageFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8928,6 +9596,7 @@ external int ERKStepSetPostprocessStageFn(
 );
 
 @Deprecated('use ARKodeSetPostprocessStepFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int ERKStepSetPostprocessStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8940,6 +9609,7 @@ external int ERKStepSetPostprocessStepFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxEtaFail).
 @Deprecated('use ARKodeSetRelaxEtaFail instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxEtaFail(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8952,6 +9622,7 @@ external int ERKStepSetRelaxEtaFail(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxFn).
 @Deprecated('use ARKodeSetRelaxFn instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRelaxFn, ARKRelaxJacFn)
 >()
@@ -8966,6 +9637,7 @@ external int ERKStepSetRelaxFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxLowerBound).
 @Deprecated('use ARKodeSetRelaxLowerBound instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxLowerBound(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8978,6 +9650,7 @@ external int ERKStepSetRelaxLowerBound(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxMaxFails).
 @Deprecated('use ARKodeSetRelaxMaxFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetRelaxMaxFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -8990,6 +9663,7 @@ external int ERKStepSetRelaxMaxFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxMaxIters).
 @Deprecated('use ARKodeSetRelaxMaxIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetRelaxMaxIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9001,6 +9675,7 @@ external int ERKStepSetRelaxMaxIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxResTol).
 @Deprecated('use ARKodeSetRelaxResTol instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxResTol(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9012,6 +9687,7 @@ external int ERKStepSetRelaxResTol(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxSolver).
 @Deprecated('use ARKodeSetRelaxSolver instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int ERKStepSetRelaxSolver(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9024,6 +9700,7 @@ external int ERKStepSetRelaxSolver(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxTol).
 @Deprecated('use ARKodeSetRelaxTol instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int ERKStepSetRelaxTol(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9036,6 +9713,7 @@ external int ERKStepSetRelaxTol(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/Relaxation.html#c.ERKStepSetRelaxUpperBound).
 @Deprecated('use ARKodeSetRelaxUpperBound instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetRelaxUpperBound(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9047,6 +9725,7 @@ external int ERKStepSetRelaxUpperBound(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int ERKStepSetRootDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9059,6 +9738,7 @@ external int ERKStepSetRootDirection(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetSafetyFactor).
 @Deprecated('use ARKodeSetSafetyFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetSafetyFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9071,6 +9751,7 @@ external int ERKStepSetSafetyFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetSmallNumEFails).
 @Deprecated('use ARKodeSetSmallNumEFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetSmallNumEFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9083,6 +9764,7 @@ external int ERKStepSetSmallNumEFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetStabilityFn).
 @Deprecated('use ARKodeSetStabilityFn instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKExpStabFn, ffi.Pointer<ffi.Void>)
 >()
@@ -9098,6 +9780,7 @@ external int ERKStepSetStabilityFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int ERKStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
@@ -9105,6 +9788,7 @@ external int ERKStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetTable).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKodeButcherTable)>()
 external int ERKStepSetTable(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9115,6 +9799,7 @@ external int ERKStepSetTable(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetTableName).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int ERKStepSetTableName(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9125,6 +9810,7 @@ external int ERKStepSetTableName(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetTableNum).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int ERKStepSetTableNum(ffi.Pointer<ffi.Void> arkode_mem, int etable);
 
@@ -9134,6 +9820,7 @@ external int ERKStepSetTableNum(ffi.Pointer<ffi.Void> arkode_mem, int etable);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int ERKStepSetUserData(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9146,6 +9833,7 @@ external int ERKStepSetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ERKStep/User_callable.html#c.ERKStepWFtolerances).
 @Deprecated('use ARKodeWFtolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int ERKStepWFtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -9157,6 +9845,7 @@ external int ERKStepWFtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ForcingStep/User_callable.html#c.ForcingStepCreate).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     SUNStepper,
@@ -9179,6 +9868,7 @@ external ffi.Pointer<ffi.Void> ForcingStepCreate(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ForcingStep/User_callable.html#c.ForcingStepGetNumEvolves).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Long>)
 >()
@@ -9193,6 +9883,7 @@ external int ForcingStepGetNumEvolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/ForcingStep/User_callable.html#c.ForcingStepReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9215,6 +9906,7 @@ external int ForcingStepReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDAAdjFree(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -9225,6 +9917,7 @@ external void IDAAdjFree(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long, ffi.Int)>()
 external int IDAAdjInit(ffi.Pointer<ffi.Void> ida_mem, int steps, int interp);
 
@@ -9234,6 +9927,7 @@ external int IDAAdjInit(ffi.Pointer<ffi.Void> ida_mem, int steps, int interp);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjReInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAAdjReInit(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -9242,6 +9936,7 @@ external int IDAAdjReInit(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAAdjSetNoSensi).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAAdjSetNoSensi(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -9252,6 +9947,7 @@ external int IDAAdjSetNoSensi(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecGetNumGfnEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDABBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9264,6 +9960,7 @@ external int IDABBDPrecGetNumGfnEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9282,6 +9979,7 @@ external int IDABBDPrecGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9312,6 +10010,7 @@ external int IDABBDPrecInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDABBDPrecInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9395,6 +10094,7 @@ external int IDABBDPrecInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDABBDPrecReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9415,6 +10115,7 @@ external int IDABBDPrecReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDABBDPrecReInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9437,6 +10138,7 @@ external int IDABBDPrecReInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDACalcIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDACalcIC(ffi.Pointer<ffi.Void> ida_mem, int icopt, double tout1);
 
@@ -9445,6 +10147,7 @@ external int IDACalcIC(ffi.Pointer<ffi.Void> ida_mem, int icopt, double tout1);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDACalcICB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9467,6 +10170,7 @@ external int IDACalcICB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDACalcICBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9492,6 +10196,7 @@ external int IDACalcICBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAClearStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAClearStopTime(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -9500,6 +10205,7 @@ external int IDAClearStopTime(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeY).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int IDAComputeY(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9512,6 +10218,7 @@ external int IDAComputeY(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeYSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9529,6 +10236,7 @@ external int IDAComputeYSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeYp).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int IDAComputeYp(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9541,6 +10249,7 @@ external int IDAComputeYp(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAComputeYpSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9558,6 +10267,7 @@ external int IDAComputeYpSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDACreate).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Void> Function(SUNContext)>()
 external ffi.Pointer<ffi.Void> IDACreate(SUNContext sunctx);
 
@@ -9566,6 +10276,7 @@ external ffi.Pointer<ffi.Void> IDACreate(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDACreateB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDACreateB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9577,6 +10288,7 @@ external int IDACreateB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void IDAFree(ffi.Pointer<ffi.Pointer<ffi.Void>> ida_mem);
 
@@ -9585,6 +10297,7 @@ external void IDAFree(ffi.Pointer<ffi.Pointer<ffi.Void>> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetActualInitStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetActualInitStep(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9597,6 +10310,7 @@ external int IDAGetActualInitStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetAdjCheckPointsInfo).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<IDAadjCheckPointRec>)
 >()
@@ -9605,6 +10319,7 @@ external int IDAGetAdjCheckPointsInfo(
   ffi.Pointer<IDAadjCheckPointRec> ckpnt,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -9613,6 +10328,7 @@ external int IDAGetAdjCurrentCheckPoint(
   ffi.Pointer<ffi.Pointer<ffi.Void>> addr,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9630,6 +10346,7 @@ external int IDAGetAdjDataPointHermite(
   N_Vector yd,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9652,6 +10369,7 @@ external int IDAGetAdjDataPointPolynomial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetAdjIDABmem).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Void> Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external ffi.Pointer<ffi.Void> IDAGetAdjIDABmem(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9663,6 +10381,7 @@ external ffi.Pointer<ffi.Void> IDAGetAdjIDABmem(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetAdjY).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector, N_Vector)
 >()
@@ -9678,6 +10397,7 @@ external int IDAGetAdjY(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9700,6 +10420,7 @@ external int IDAGetB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetConsistentIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int IDAGetConsistentIC(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9712,6 +10433,7 @@ external int IDAGetConsistentIC(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetConsistentICB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector, N_Vector)
 >()
@@ -9727,6 +10449,7 @@ external int IDAGetConsistentICB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentCj).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetCurrentCj(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9738,6 +10461,7 @@ external int IDAGetCurrentCj(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetCurrentOrder).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDAGetCurrentOrder(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9749,6 +10473,7 @@ external int IDAGetCurrentOrder(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetCurrentStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetCurrentStep(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9760,6 +10485,7 @@ external int IDAGetCurrentStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetCurrentTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetCurrentTime(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9770,6 +10496,7 @@ external int IDAGetCurrentTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentY).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetCurrentY(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9781,6 +10508,7 @@ external int IDAGetCurrentY(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentYSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<N_Vector>>)
 >()
@@ -9793,6 +10521,7 @@ external int IDAGetCurrentYSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentYp).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetCurrentYp(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9804,6 +10533,7 @@ external int IDAGetCurrentYp(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetCurrentYpSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<N_Vector>>)
 >()
@@ -9822,6 +10552,7 @@ external int IDAGetCurrentYpSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -9838,6 +10569,7 @@ external int IDAGetDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAGetErrWeights(ffi.Pointer<ffi.Void> ida_mem, N_Vector eweight);
 
@@ -9845,6 +10577,7 @@ external int IDAGetErrWeights(ffi.Pointer<ffi.Void> ida_mem, N_Vector eweight);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetEstLocalErrors).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAGetEstLocalErrors(ffi.Pointer<ffi.Void> ida_mem, N_Vector ele);
 
@@ -9853,6 +10586,7 @@ external int IDAGetEstLocalErrors(ffi.Pointer<ffi.Void> ida_mem, N_Vector ele);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetIntegratorStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9887,6 +10621,7 @@ external int IDAGetIntegratorStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJac).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int IDAGetJac(ffi.Pointer<ffi.Void> ida_mem, ffi.Pointer<SUNMatrix> J);
 
@@ -9895,6 +10630,7 @@ external int IDAGetJac(ffi.Pointer<ffi.Void> ida_mem, ffi.Pointer<SUNMatrix> J);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJacCj).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetJacCj(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9907,6 +10643,7 @@ external int IDAGetJacCj(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJacNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetJacNumSteps(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9918,6 +10655,7 @@ external int IDAGetJacNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetJacTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetJacTime(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9929,6 +10667,7 @@ external int IDAGetJacTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLastLinFlag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetLastLinFlag(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9940,6 +10679,7 @@ external int IDAGetLastLinFlag(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLastOrder).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDAGetLastOrder(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9952,6 +10692,7 @@ external int IDAGetLastOrder(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLastStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetLastStep(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -9963,6 +10704,7 @@ external int IDAGetLastStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLinReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> IDAGetLinReturnFlagName(int flag);
 
@@ -9972,6 +10714,7 @@ external ffi.Pointer<ffi.Char> IDAGetLinReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -9990,6 +10733,7 @@ external int IDAGetLinWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNonlinSolvStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10008,6 +10752,7 @@ external int IDAGetNonlinSolvStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetNonlinearSystemData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10038,6 +10783,7 @@ external int IDAGetNonlinearSystemData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.IDAGetNonlinearSystemDataSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10066,6 +10812,7 @@ external int IDAGetNonlinearSystemDataSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumBacktrackOps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumBacktrackOps(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10077,6 +10824,7 @@ external int IDAGetNumBacktrackOps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumConstraintCorrections).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumConstraintCorrections(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10087,6 +10835,7 @@ external int IDAGetNumConstraintCorrections(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumConstraintFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumConstraintFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10098,6 +10847,7 @@ external int IDAGetNumConstraintFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10109,6 +10859,7 @@ external int IDAGetNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumGEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumGEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10120,6 +10871,7 @@ external int IDAGetNumGEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumJTSetupEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10131,6 +10883,7 @@ external int IDAGetNumJTSetupEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumJacEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumJacEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10142,6 +10895,7 @@ external int IDAGetNumJacEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumJtimesEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10153,6 +10907,7 @@ external int IDAGetNumJtimesEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinConvFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10164,6 +10919,7 @@ external int IDAGetNumLinConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinIters(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10176,6 +10932,7 @@ external int IDAGetNumLinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinResEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinResEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10187,6 +10944,7 @@ external int IDAGetNumLinResEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumLinSolvSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10198,6 +10956,7 @@ external int IDAGetNumLinSolvSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumNonlinSolvConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10209,6 +10968,7 @@ external int IDAGetNumNonlinSolvConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumNonlinSolvIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10220,6 +10980,7 @@ external int IDAGetNumNonlinSolvIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumPrecEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumPrecEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10231,6 +10992,7 @@ external int IDAGetNumPrecEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumPrecSolves).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumPrecSolves(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10242,6 +11004,7 @@ external int IDAGetNumPrecSolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumResEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumResEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10254,6 +11017,7 @@ external int IDAGetNumResEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetNumResEvalsSens).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumResEvalsSens(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10265,6 +11029,7 @@ external int IDAGetNumResEvalsSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetNumStepSensSolveFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumStepSensSolveFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10275,6 +11040,7 @@ external int IDAGetNumStepSensSolveFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumStepSolveFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10286,6 +11052,7 @@ external int IDAGetNumStepSolveFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetNumSteps(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10297,6 +11064,7 @@ external int IDAGetNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuad).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>, N_Vector)
 >()
@@ -10311,6 +11079,7 @@ external int IDAGetQuad(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAGetQuadB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10331,6 +11100,7 @@ external int IDAGetQuadB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -10346,6 +11116,7 @@ external int IDAGetQuadDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAGetQuadErrWeights(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10357,6 +11128,7 @@ external int IDAGetQuadErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10368,6 +11140,7 @@ external int IDAGetQuadNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadNumRhsEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10379,6 +11152,7 @@ external int IDAGetQuadNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10397,6 +11171,7 @@ external int IDAGetQuadSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSens1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10417,6 +11192,7 @@ external int IDAGetQuadSens1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10438,6 +11214,7 @@ external int IDAGetQuadSensDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensDky1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10460,6 +11237,7 @@ external int IDAGetQuadSensDky1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetQuadSensErrWeights(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10471,6 +11249,7 @@ external int IDAGetQuadSensErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadSensNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10482,6 +11261,7 @@ external int IDAGetQuadSensNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetQuadSensNumRhsEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10493,6 +11273,7 @@ external int IDAGetQuadSensNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetQuadSensStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10511,6 +11292,7 @@ external int IDAGetQuadSensStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAGetQuadStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10529,6 +11311,7 @@ external int IDAGetQuadStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> IDAGetReturnFlagName(int flag);
 
@@ -10537,6 +11320,7 @@ external ffi.Pointer<ffi.Char> IDAGetReturnFlagName(int flag);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetRootInfo).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDAGetRootInfo(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10548,6 +11332,7 @@ external int IDAGetRootInfo(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSens).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10566,6 +11351,7 @@ external int IDAGetSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSens1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10586,6 +11372,7 @@ external int IDAGetSens1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensConsistentIC).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10604,6 +11391,7 @@ external int IDAGetSensConsistentIC(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensDky).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10624,6 +11412,7 @@ external int IDAGetSensDky(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensDky1).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10647,6 +11436,7 @@ external int IDAGetSensDky1(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensErrWeights).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAGetSensErrWeights(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10658,6 +11448,7 @@ external int IDAGetSensErrWeights(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNonlinSolvStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10676,6 +11467,7 @@ external int IDAGetSensNonlinSolvStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumErrTestFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10687,6 +11479,7 @@ external int IDAGetSensNumErrTestFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumLinSolvSetups).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumLinSolvSetups(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10699,6 +11492,7 @@ external int IDAGetSensNumLinSolvSetups(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumNonlinSolvConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10710,6 +11504,7 @@ external int IDAGetSensNumNonlinSolvConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumNonlinSolvIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10721,6 +11516,7 @@ external int IDAGetSensNumNonlinSolvIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensNumResEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int IDAGetSensNumResEvals(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10732,6 +11528,7 @@ external int IDAGetSensNumResEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAGetSensStats).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10755,6 +11552,7 @@ external int IDAGetSensStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetTolScaleFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int IDAGetTolScaleFactor(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10766,6 +11564,7 @@ external int IDAGetTolScaleFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetUserData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -10774,6 +11573,7 @@ external int IDAGetUserData(
   ffi.Pointer<ffi.Pointer<ffi.Void>> user_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10793,6 +11593,7 @@ external int IDAGetUserDataB(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10811,6 +11612,7 @@ external int IDAGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10833,6 +11635,7 @@ external int IDAInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10882,6 +11685,7 @@ external int IDAInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAInitBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -10935,6 +11739,7 @@ external int IDAInitBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDAQuadFree(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -10943,6 +11748,7 @@ external void IDAQuadFree(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAQuadRhsFn, N_Vector)>()
 external int IDAQuadInit(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -10955,6 +11761,7 @@ external int IDAQuadInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAQuadInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11001,6 +11808,7 @@ external int IDAQuadInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAQuadInitBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11050,6 +11858,7 @@ external int IDAQuadInitBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadReInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDAQuadReInit(ffi.Pointer<ffi.Void> ida_mem, N_Vector yQ0);
 
@@ -11058,6 +11867,7 @@ external int IDAQuadReInit(ffi.Pointer<ffi.Void> ida_mem, N_Vector yQ0);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAQuadReInitB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int IDAQuadReInitB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11070,6 +11880,7 @@ external int IDAQuadReInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadSStolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int IDAQuadSStolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11077,6 +11888,7 @@ external int IDAQuadSStolerances(
   double abstolQ,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, sunrealtype)
 >()
@@ -11092,6 +11904,7 @@ external int IDAQuadSStolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDAQuadSVtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int IDAQuadSVtolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11099,6 +11912,7 @@ external int IDAQuadSVtolerances(
   N_Vector abstolQ,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -11115,6 +11929,7 @@ external int IDAQuadSVtolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensEEtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDAQuadSensEEtolerances(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -11123,6 +11938,7 @@ external int IDAQuadSensEEtolerances(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDAQuadSensFree(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -11131,6 +11947,7 @@ external void IDAQuadSensFree(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11149,6 +11966,7 @@ external int IDAQuadSensInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensReInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int IDAQuadSensReInit(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11160,6 +11978,7 @@ external int IDAQuadSensReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensSStolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -11174,6 +11993,7 @@ external int IDAQuadSensSStolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDAQuadSensSVtolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -11188,6 +12008,7 @@ external int IDAQuadSensSVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector, N_Vector)
 >()
@@ -11202,6 +12023,7 @@ external int IDAReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDAReInitB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11224,6 +12046,7 @@ external int IDAReInitB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDARootInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, IDARootFn)>()
 external int IDARootInit(ffi.Pointer<ffi.Void> ida_mem, int nrtfn, IDARootFn g);
 
@@ -11232,6 +12055,7 @@ external int IDARootInit(ffi.Pointer<ffi.Void> ida_mem, int nrtfn, IDARootFn g);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASStolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int IDASStolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11244,6 +12068,7 @@ external int IDASStolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASStolerancesB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, sunrealtype)
 >()
@@ -11259,6 +12084,7 @@ external int IDASStolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASVtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int IDASVtolerances(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11271,6 +12097,7 @@ external int IDASVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASVtolerancesB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype, N_Vector)
 >()
@@ -11287,6 +12114,7 @@ external int IDASVtolerancesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensEEtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDASensEEtolerances(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -11295,6 +12123,7 @@ external int IDASensEEtolerances(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void IDASensFree(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -11303,6 +12132,7 @@ external void IDASensFree(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11327,6 +12157,7 @@ external int IDASensInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11347,6 +12178,7 @@ external int IDASensReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensSStolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<sunrealtype>)
 >()
@@ -11361,6 +12193,7 @@ external int IDASensSStolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensSVtolerances).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Pointer<N_Vector>)
 >()
@@ -11375,6 +12208,7 @@ external int IDASensSVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASensToggleOff).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDASensToggleOff(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -11383,12 +12217,14 @@ external int IDASensToggleOff(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetConstraints).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDASetConstraints(
   ffi.Pointer<ffi.Void> ida_mem,
   N_Vector constraints,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int IDASetConstraintsB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11404,6 +12240,7 @@ external int IDASetConstraintsB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetDeltaCjLSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetDeltaCjLSetup(ffi.Pointer<ffi.Void> ida_max, double dcj);
 
@@ -11413,6 +12250,7 @@ external int IDASetDeltaCjLSetup(ffi.Pointer<ffi.Void> ida_max, double dcj);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEpsLin).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEpsLin(ffi.Pointer<ffi.Void> ida_mem, double eplifac);
 
@@ -11424,6 +12262,7 @@ external int IDASetEpsLin(ffi.Pointer<ffi.Void> ida_mem, double eplifac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetEpsLinB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetEpsLinB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11436,6 +12275,7 @@ external int IDASetEpsLinB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaConvFail).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaConvFail(ffi.Pointer<ffi.Void> ida_mem, double eta_cf);
 
@@ -11446,6 +12286,7 @@ external int IDASetEtaConvFail(ffi.Pointer<ffi.Void> ida_mem, double eta_cf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaFixedStepBounds).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int IDASetEtaFixedStepBounds(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11458,6 +12299,7 @@ external int IDASetEtaFixedStepBounds(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaLow).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaLow(ffi.Pointer<ffi.Void> ida_mem, double eta_low);
 
@@ -11466,6 +12308,7 @@ external int IDASetEtaLow(ffi.Pointer<ffi.Void> ida_mem, double eta_low);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaMax).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaMax(ffi.Pointer<ffi.Void> ida_mem, double eta_max);
 
@@ -11474,6 +12317,7 @@ external int IDASetEtaMax(ffi.Pointer<ffi.Void> ida_mem, double eta_max);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaMin).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaMin(ffi.Pointer<ffi.Void> ida_mem, double eta_min);
 
@@ -11482,6 +12326,7 @@ external int IDASetEtaMin(ffi.Pointer<ffi.Void> ida_mem, double eta_min);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetEtaMinErrFail).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetEtaMinErrFail(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11493,9 +12338,11 @@ external int IDASetEtaMinErrFail(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetId).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int IDASetId(ffi.Pointer<ffi.Void> ida_mem, N_Vector id);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, N_Vector)>()
 external int IDASetIdB(ffi.Pointer<ffi.Void> ida_mem, int which, N_Vector idB);
 
@@ -11505,6 +12352,7 @@ external int IDASetIdB(ffi.Pointer<ffi.Void> ida_mem, int which, N_Vector idB);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetIncrementFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetIncrementFactor(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11519,6 +12367,7 @@ external int IDASetIncrementFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetIncrementFactorB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetIncrementFactorB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11530,9 +12379,11 @@ external int IDASetIncrementFactorB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetInitStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetInitStep(ffi.Pointer<ffi.Void> ida_mem, double hin);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetInitStepB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11545,6 +12396,7 @@ external int IDASetInitStepB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetJacFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDALsJacFn)>()
 external int IDASetJacFn(ffi.Pointer<ffi.Void> ida_mem, IDALsJacFn jac);
 
@@ -11553,6 +12405,7 @@ external int IDASetJacFn(ffi.Pointer<ffi.Void> ida_mem, IDALsJacFn jac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacFnB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11607,6 +12460,7 @@ external int IDASetJacFnB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacFnBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11664,6 +12518,7 @@ external int IDASetJacFnBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetJacTimes).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11682,6 +12537,7 @@ external int IDASetJacTimes(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacTimesB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11765,6 +12621,7 @@ external int IDASetJacTimesB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacTimesBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -11856,6 +12713,7 @@ external int IDASetJacTimesBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetJacTimesResFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAResFn)>()
 external int IDASetJacTimesResFn(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11868,6 +12726,7 @@ external int IDASetJacTimesResFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetJacTimesResFnB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, IDAResFn)>()
 external int IDASetJacTimesResFnB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11883,6 +12742,7 @@ external int IDASetJacTimesResFnB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLSNormFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetLSNormFactor(ffi.Pointer<ffi.Void> ida_mem, double nrmfac);
 
@@ -11895,6 +12755,7 @@ external int IDASetLSNormFactor(ffi.Pointer<ffi.Void> ida_mem, double nrmfac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetLSNormFactorB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetLSNormFactorB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11907,6 +12768,7 @@ external int IDASetLSNormFactorB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLineSearchOffIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetLineSearchOffIC(ffi.Pointer<ffi.Void> ida_mem, int lsoff);
 
@@ -11916,6 +12778,7 @@ external int IDASetLineSearchOffIC(ffi.Pointer<ffi.Void> ida_mem, int lsoff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLinearSolutionScaling).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11928,6 +12791,7 @@ external int IDASetLinearSolutionScaling(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetLinearSolutionScalingB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int IDASetLinearSolutionScalingB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -11941,6 +12805,7 @@ external int IDASetLinearSolutionScalingB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetLinearSolver).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -11957,6 +12822,7 @@ external int IDASetLinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetLinearSolverB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNLinearSolver, SUNMatrix)
 >()
@@ -11973,6 +12839,7 @@ external int IDASetLinearSolverB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxBacksIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxBacksIC(ffi.Pointer<ffi.Void> ida_mem, int maxbacks);
 
@@ -11981,6 +12848,7 @@ external int IDASetMaxBacksIC(ffi.Pointer<ffi.Void> ida_mem, int maxbacks);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxConvFails(ffi.Pointer<ffi.Void> ida_mem, int maxncf);
 
@@ -11989,6 +12857,7 @@ external int IDASetMaxConvFails(ffi.Pointer<ffi.Void> ida_mem, int maxncf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxErrTestFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxErrTestFails(ffi.Pointer<ffi.Void> ida_mem, int maxnef);
 
@@ -11997,6 +12866,7 @@ external int IDASetMaxErrTestFails(ffi.Pointer<ffi.Void> ida_mem, int maxnef);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNonlinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNonlinIters(ffi.Pointer<ffi.Void> ida_mem, int maxcor);
 
@@ -12005,6 +12875,7 @@ external int IDASetMaxNonlinIters(ffi.Pointer<ffi.Void> ida_mem, int maxcor);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumConstraintFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumConstraintFails(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12017,6 +12888,7 @@ external int IDASetMaxNumConstraintFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumItersIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumItersIC(ffi.Pointer<ffi.Void> ida_mem, int maxnit);
 
@@ -12026,6 +12898,7 @@ external int IDASetMaxNumItersIC(ffi.Pointer<ffi.Void> ida_mem, int maxnit);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumJacsIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumJacsIC(ffi.Pointer<ffi.Void> ida_mem, int maxnj);
 
@@ -12034,9 +12907,11 @@ external int IDASetMaxNumJacsIC(ffi.Pointer<ffi.Void> ida_mem, int maxnj);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumSteps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int IDASetMaxNumSteps(ffi.Pointer<ffi.Void> ida_mem, int mxsteps);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Long)>()
 external int IDASetMaxNumStepsB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12051,6 +12926,7 @@ external int IDASetMaxNumStepsB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxNumStepsIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxNumStepsIC(ffi.Pointer<ffi.Void> ida_mem, int maxnh);
 
@@ -12059,9 +12935,11 @@ external int IDASetMaxNumStepsIC(ffi.Pointer<ffi.Void> ida_mem, int maxnh);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxOrd).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetMaxOrd(ffi.Pointer<ffi.Void> ida_mem, int maxord);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int IDASetMaxOrdB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12074,9 +12952,11 @@ external int IDASetMaxOrdB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMaxStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetMaxStep(ffi.Pointer<ffi.Void> ida_mem, double hmax);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetMaxStepB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12089,6 +12969,7 @@ external int IDASetMaxStepB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetMinStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetMinStep(ffi.Pointer<ffi.Void> ida_mem, double hmin);
 
@@ -12097,6 +12978,7 @@ external int IDASetMinStep(ffi.Pointer<ffi.Void> ida_mem, double hmin);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNlsResFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAResFn)>()
 external int IDASetNlsResFn(ffi.Pointer<ffi.Void> IDA_mem, IDAResFn res);
 
@@ -12106,6 +12988,7 @@ external int IDASetNlsResFn(ffi.Pointer<ffi.Void> IDA_mem, IDAResFn res);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNoInactiveRootWarn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int IDASetNoInactiveRootWarn(ffi.Pointer<ffi.Void> ida_mem);
 
@@ -12114,6 +12997,7 @@ external int IDASetNoInactiveRootWarn(ffi.Pointer<ffi.Void> ida_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNonlinConvCoef).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetNonlinConvCoef(ffi.Pointer<ffi.Void> ida_mem, double epcon);
 
@@ -12122,6 +13006,7 @@ external int IDASetNonlinConvCoef(ffi.Pointer<ffi.Void> ida_mem, double epcon);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNonlinConvCoefIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetNonlinConvCoefIC(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12133,6 +13018,7 @@ external int IDASetNonlinConvCoefIC(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetNonlinearSolver).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int IDASetNonlinearSolver(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12144,6 +13030,7 @@ external int IDASetNonlinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetNonlinearSolverB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, SUNNonlinearSolver)
 >()
@@ -12160,6 +13047,7 @@ external int IDASetNonlinearSolverB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetNonlinearSolverSensSim).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int IDASetNonlinearSolverSensSim(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12173,6 +13061,7 @@ external int IDASetNonlinearSolverSensSim(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetNonlinearSolverSensStg).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int IDASetNonlinearSolverSensStg(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12183,6 +13072,7 @@ external int IDASetNonlinearSolverSensStg(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetOptions).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12205,6 +13095,7 @@ external int IDASetOptions(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, IDALsPrecSetupFn, IDALsPrecSolveFn)
 >()
@@ -12219,6 +13110,7 @@ external int IDASetPreconditioner(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetPreconditionerB).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12300,6 +13192,7 @@ external int IDASetPreconditionerB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASetPreconditionerBS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12391,9 +13284,11 @@ external int IDASetPreconditionerBS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/SIM.html#c.IDASetQuadErrCon).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetQuadErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconQ);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int IDASetQuadErrConB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12409,6 +13304,7 @@ external int IDASetQuadErrConB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetQuadSensErrCon).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetQuadSensErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconQS);
 
@@ -12417,6 +13313,7 @@ external int IDASetQuadSensErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconQS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetRootDirection).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int IDASetRootDirection(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12429,6 +13326,7 @@ external int IDASetRootDirection(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensDQMethod).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, sunrealtype)>()
 external int IDASetSensDQMethod(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12441,6 +13339,7 @@ external int IDASetSensDQMethod(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensErrCon).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetSensErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconS);
 
@@ -12449,6 +13348,7 @@ external int IDASetSensErrCon(ffi.Pointer<ffi.Void> ida_mem, int errconS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensMaxNonlinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetSensMaxNonlinIters(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12460,6 +13360,7 @@ external int IDASetSensMaxNonlinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/FSA.html#c.IDASetSensParams).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12480,6 +13381,7 @@ external int IDASetSensParams(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetStepToleranceIC).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetStepToleranceIC(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12491,6 +13393,7 @@ external int IDASetStepToleranceIC(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetStopTime).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int IDASetStopTime(ffi.Pointer<ffi.Void> ida_mem, double tstop);
 
@@ -12499,9 +13402,11 @@ external int IDASetStopTime(ffi.Pointer<ffi.Void> ida_mem, double tstop);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetSuppressAlg).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int IDASetSuppressAlg(ffi.Pointer<ffi.Void> ida_mem, int suppressalg);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Int)>()
 external int IDASetSuppressAlgB(
   ffi.Pointer<ffi.Void> ida_mem,
@@ -12514,12 +13419,14 @@ external int IDASetSuppressAlgB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASetUserData).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int IDASetUserData(
   ffi.Pointer<ffi.Void> ida_mem,
   ffi.Pointer<ffi.Void> user_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Void>)
 >()
@@ -12533,6 +13440,7 @@ external int IDASetUserDataB(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDASolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12556,6 +13464,7 @@ external int IDASolve(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASolveB).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int)>()
 external int IDASolveB(ffi.Pointer<ffi.Void> ida_mem, double tBout, int itaskB);
 
@@ -12564,6 +13473,7 @@ external int IDASolveB(ffi.Pointer<ffi.Void> ida_mem, double tBout, int itaskB);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/idas/Usage/ADJ.html#c.IDASolveF).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12591,6 +13501,7 @@ external int IDASolveF(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/ida/Usage/index.html#c.IDAWFtolerances).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, IDAEwtFn)>()
 external int IDAWFtolerances(ffi.Pointer<ffi.Void> ida_mem, IDAEwtFn efun);
 
@@ -12601,6 +13512,7 @@ external int IDAWFtolerances(ffi.Pointer<ffi.Void> ida_mem, IDAEwtFn efun);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDPrecGetNumGfnEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINBBDPrecGetNumGfnEvals(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12613,6 +13525,7 @@ external int KINBBDPrecGetNumGfnEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDPrecGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12631,6 +13544,7 @@ external int KINBBDPrecGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINBBDPrecInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12660,6 +13574,7 @@ external int KINBBDPrecInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINCreate).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Void> Function(SUNContext)>()
 external ffi.Pointer<ffi.Void> KINCreate(SUNContext sunctx);
 
@@ -12668,6 +13583,7 @@ external ffi.Pointer<ffi.Void> KINCreate(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINFree).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void KINFree(ffi.Pointer<ffi.Pointer<ffi.Void>> kinmem);
 
@@ -12676,6 +13592,7 @@ external void KINFree(ffi.Pointer<ffi.Pointer<ffi.Void>> kinmem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetFuncNorm).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int KINGetFuncNorm(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12687,6 +13604,7 @@ external int KINGetFuncNorm(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetJac).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int KINGetJac(ffi.Pointer<ffi.Void> kinmem, ffi.Pointer<SUNMatrix> J);
 
@@ -12694,6 +13612,7 @@ external int KINGetJac(ffi.Pointer<ffi.Void> kinmem, ffi.Pointer<SUNMatrix> J);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetJacNumIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetJacNumIters(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12705,6 +13624,7 @@ external int KINGetJacNumIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetLastLinFlag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetLastLinFlag(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12716,6 +13636,7 @@ external int KINGetLastLinFlag(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetLinReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> KINGetLinReturnFlagName(int flag);
 
@@ -12725,6 +13646,7 @@ external ffi.Pointer<ffi.Char> KINGetLinReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12743,6 +13665,7 @@ external int KINGetLinWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumBacktrackOps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumBacktrackOps(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12754,6 +13677,7 @@ external int KINGetNumBacktrackOps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumBetaCondFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumBetaCondFails(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12765,6 +13689,7 @@ external int KINGetNumBetaCondFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumFuncEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumFuncEvals(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12776,6 +13701,7 @@ external int KINGetNumFuncEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumJacEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumJacEvals(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12787,6 +13713,7 @@ external int KINGetNumJacEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumJtimesEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12798,6 +13725,7 @@ external int KINGetNumJtimesEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumLinConvFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumLinConvFails(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12810,6 +13738,7 @@ external int KINGetNumLinConvFails(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumLinFuncEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumLinFuncEvals(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12821,6 +13750,7 @@ external int KINGetNumLinFuncEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumLinIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumLinIters(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12832,6 +13762,7 @@ external int KINGetNumLinIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumNonlinSolvIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12843,6 +13774,7 @@ external int KINGetNumNonlinSolvIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumPrecEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumPrecEvals(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12854,6 +13786,7 @@ external int KINGetNumPrecEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetNumPrecSolves).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int KINGetNumPrecSolves(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12865,6 +13798,7 @@ external int KINGetNumPrecSolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetReturnFlagName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> KINGetReturnFlagName(int flag);
 
@@ -12873,6 +13807,7 @@ external ffi.Pointer<ffi.Char> KINGetReturnFlagName(int flag);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetStepLength).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int KINGetStepLength(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12884,6 +13819,7 @@ external int KINGetStepLength(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetUserData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -12898,6 +13834,7 @@ external int KINGetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -12916,6 +13853,7 @@ external int KINGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINInit).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINSysFn, N_Vector)>()
 external int KINInit(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12928,6 +13866,7 @@ external int KINInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetConstraints).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int KINSetConstraints(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12939,6 +13878,7 @@ external int KINSetConstraints(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDamping).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetDamping(ffi.Pointer<ffi.Void> kinmem, double beta);
 
@@ -12947,6 +13887,7 @@ external int KINSetDamping(ffi.Pointer<ffi.Void> kinmem, double beta);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDampingAA).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetDampingAA(ffi.Pointer<ffi.Void> kinmem, double beta);
 
@@ -12955,6 +13896,7 @@ external int KINSetDampingAA(ffi.Pointer<ffi.Void> kinmem, double beta);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDampingFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINDampingFn)>()
 external int KINSetDampingFn(
   ffi.Pointer<ffi.Void> kinmem,
@@ -12966,6 +13908,7 @@ external int KINSetDampingFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDelayAA).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetDelayAA(ffi.Pointer<ffi.Void> kinmem, int delay);
 
@@ -12974,6 +13917,7 @@ external int KINSetDelayAA(ffi.Pointer<ffi.Void> kinmem, int delay);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetDepthFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINDepthFn)>()
 external int KINSetDepthFn(ffi.Pointer<ffi.Void> kinmem, KINDepthFn depth_fn);
 
@@ -12982,6 +13926,7 @@ external int KINSetDepthFn(ffi.Pointer<ffi.Void> kinmem, KINDepthFn depth_fn);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetEtaConstValue).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetEtaConstValue(ffi.Pointer<ffi.Void> kinmem, double eta);
 
@@ -12991,6 +13936,7 @@ external int KINSetEtaConstValue(ffi.Pointer<ffi.Void> kinmem, double eta);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetEtaForm).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetEtaForm(ffi.Pointer<ffi.Void> kinmem, int etachoice);
 
@@ -13000,6 +13946,7 @@ external int KINSetEtaForm(ffi.Pointer<ffi.Void> kinmem, int etachoice);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetEtaParams).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int KINSetEtaParams(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13012,6 +13959,7 @@ external int KINSetEtaParams(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetFuncNormTol).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetFuncNormTol(ffi.Pointer<ffi.Void> kinmem, double fnormtol);
 
@@ -13020,6 +13968,7 @@ external int KINSetFuncNormTol(ffi.Pointer<ffi.Void> kinmem, double fnormtol);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetJacFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINLsJacFn)>()
 external int KINSetJacFn(ffi.Pointer<ffi.Void> kinmem, KINLsJacFn jac);
 
@@ -13028,6 +13977,7 @@ external int KINSetJacFn(ffi.Pointer<ffi.Void> kinmem, KINLsJacFn jac);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetJacTimesVecFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINLsJacTimesVecFn)>()
 external int KINSetJacTimesVecFn(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13040,6 +13990,7 @@ external int KINSetJacTimesVecFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetJacTimesVecSysFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINSysFn)>()
 external int KINSetJacTimesVecSysFn(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13052,6 +14003,7 @@ external int KINSetJacTimesVecSysFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetLinearSolver).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -13066,6 +14018,7 @@ external int KINSetLinearSolver(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMAA).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMAA(ffi.Pointer<ffi.Void> kinmem, int maa);
 
@@ -13074,6 +14027,7 @@ external int KINSetMAA(ffi.Pointer<ffi.Void> kinmem, int maa);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxBetaFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMaxBetaFails(ffi.Pointer<ffi.Void> kinmem, int mxnbcf);
 
@@ -13082,6 +14036,7 @@ external int KINSetMaxBetaFails(ffi.Pointer<ffi.Void> kinmem, int mxnbcf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxNewtonStep).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetMaxNewtonStep(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13094,6 +14049,7 @@ external int KINSetMaxNewtonStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxSetupCalls).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMaxSetupCalls(ffi.Pointer<ffi.Void> kinmem, int msbset);
 
@@ -13102,6 +14058,7 @@ external int KINSetMaxSetupCalls(ffi.Pointer<ffi.Void> kinmem, int msbset);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetMaxSubSetupCalls).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetMaxSubSetupCalls(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13113,6 +14070,7 @@ external int KINSetMaxSubSetupCalls(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNoInitSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetNoInitSetup(ffi.Pointer<ffi.Void> kinmem, int noInitSetup);
 
@@ -13122,6 +14080,7 @@ external int KINSetNoInitSetup(ffi.Pointer<ffi.Void> kinmem, int noInitSetup);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNoMinEps).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetNoMinEps(ffi.Pointer<ffi.Void> kinmem, int noMinEps);
 
@@ -13130,6 +14089,7 @@ external int KINSetNoMinEps(ffi.Pointer<ffi.Void> kinmem, int noMinEps);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNoResMon).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetNoResMon(ffi.Pointer<ffi.Void> kinmem, int noNNIResMon);
 
@@ -13138,6 +14098,7 @@ external int KINSetNoResMon(ffi.Pointer<ffi.Void> kinmem, int noNNIResMon);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetNumMaxIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int KINSetNumMaxIters(ffi.Pointer<ffi.Void> kinmem, int mxiter);
 
@@ -13145,6 +14106,7 @@ external int KINSetNumMaxIters(ffi.Pointer<ffi.Void> kinmem, int mxiter);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetOptions).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -13167,6 +14129,7 @@ external int KINSetOptions(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetOrthAA).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetOrthAA(ffi.Pointer<ffi.Void> kinmem, int orthaa);
 
@@ -13175,6 +14138,7 @@ external int KINSetOrthAA(ffi.Pointer<ffi.Void> kinmem, int orthaa);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, KINLsPrecSetupFn, KINLsPrecSolveFn)
 >()
@@ -13191,6 +14155,7 @@ external int KINSetPreconditioner(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetRelErrFunc).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetRelErrFunc(ffi.Pointer<ffi.Void> kinmem, double relfunc);
 
@@ -13199,6 +14164,7 @@ external int KINSetRelErrFunc(ffi.Pointer<ffi.Void> kinmem, double relfunc);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetResMonConstValue).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetResMonConstValue(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13210,6 +14176,7 @@ external int KINSetResMonConstValue(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetResMonParams).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int KINSetResMonParams(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13223,6 +14190,7 @@ external int KINSetResMonParams(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetReturnNewest).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int KINSetReturnNewest(ffi.Pointer<ffi.Void> kinmem, int ret_newest);
 
@@ -13231,6 +14199,7 @@ external int KINSetReturnNewest(ffi.Pointer<ffi.Void> kinmem, int ret_newest);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetScaledStepTol).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int KINSetScaledStepTol(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13242,6 +14211,7 @@ external int KINSetScaledStepTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetSysFunc).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, KINSysFn)>()
 external int KINSetSysFunc(ffi.Pointer<ffi.Void> kinmem, KINSysFn func);
 
@@ -13250,6 +14220,7 @@ external int KINSetSysFunc(ffi.Pointer<ffi.Void> kinmem, KINSysFn func);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSetUserData).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int KINSetUserData(
   ffi.Pointer<ffi.Void> kinmem,
@@ -13261,6 +14232,7 @@ external int KINSetUserData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/kinsol/Usage/index.html#c.KINSol).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, ffi.Int, N_Vector, N_Vector)
 >()
@@ -13277,6 +14249,7 @@ external int KINSol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepCreateSSP).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(ARKRhsFn, sunrealtype, N_Vector, SUNContext)
 >()
@@ -13292,6 +14265,7 @@ external ffi.Pointer<ffi.Void> LSRKStepCreateSSP(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepCreateSTS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(ARKRhsFn, sunrealtype, N_Vector, SUNContext)
 >()
@@ -13306,6 +14280,7 @@ external ffi.Pointer<ffi.Void> LSRKStepCreateSTS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetMaxNumStages).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int LSRKStepGetMaxNumStages(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13317,6 +14292,7 @@ external int LSRKStepGetMaxNumStages(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetNumDomEigEstIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int LSRKStepGetNumDomEigEstIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13328,6 +14304,7 @@ external int LSRKStepGetNumDomEigEstIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetNumDomEigEstRhsEvals).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int LSRKStepGetNumDomEigEstRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13338,6 +14315,7 @@ external int LSRKStepGetNumDomEigEstRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepGetNumDomEigUpdates).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int LSRKStepGetNumDomEigUpdates(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13349,6 +14327,7 @@ external int LSRKStepGetNumDomEigUpdates(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepReInitSSP).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn, sunrealtype, N_Vector)
 >()
@@ -13364,6 +14343,7 @@ external int LSRKStepReInitSSP(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepReInitSTS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn, sunrealtype, N_Vector)
 >()
@@ -13380,6 +14360,7 @@ external int LSRKStepReInitSTS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigEstimator).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNDomEigEstimator)>()
 external int LSRKStepSetDomEigEstimator(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13392,6 +14373,7 @@ external int LSRKStepSetDomEigEstimator(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKDomEigFn)>()
 external int LSRKStepSetDomEigFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13404,6 +14386,7 @@ external int LSRKStepSetDomEigFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigFrequency).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int LSRKStepSetDomEigFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13418,6 +14401,7 @@ external int LSRKStepSetDomEigFrequency(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetDomEigSafetyFactor).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int LSRKStepSetDomEigSafetyFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13429,6 +14413,7 @@ external int LSRKStepSetDomEigSafetyFactor(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetMaxNumStages).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetMaxNumStages(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13440,6 +14425,7 @@ external int LSRKStepSetMaxNumStages(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetNumDomEigEstInitPreprocessIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetNumDomEigEstInitPreprocessIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13451,6 +14437,7 @@ external int LSRKStepSetNumDomEigEstInitPreprocessIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetNumDomEigEstPreprocessIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetNumDomEigEstPreprocessIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13462,6 +14449,7 @@ external int LSRKStepSetNumDomEigEstPreprocessIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetNumSSPStages).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetNumSSPStages(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13474,6 +14462,7 @@ external int LSRKStepSetNumSSPStages(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSSPMethod).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int LSRKStepSetSSPMethod(ffi.Pointer<ffi.Void> arkode_mem, int method);
 
@@ -13483,6 +14472,7 @@ external int LSRKStepSetSSPMethod(ffi.Pointer<ffi.Void> arkode_mem, int method);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSSPMethodByName).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int LSRKStepSetSSPMethodByName(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13495,6 +14485,7 @@ external int LSRKStepSetSSPMethodByName(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSTSMethod).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.UnsignedInt)>()
 external int LSRKStepSetSTSMethod(ffi.Pointer<ffi.Void> arkode_mem, int method);
 
@@ -13504,6 +14495,7 @@ external int LSRKStepSetSTSMethod(ffi.Pointer<ffi.Void> arkode_mem, int method);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetSTSMethodByName).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int LSRKStepSetSTSMethodByName(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13515,6 +14507,7 @@ external int LSRKStepSetSTSMethodByName(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/LSRKStep/User_callable.html#c.LSRKStepSetUseAnalyticStabilityRegion).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int LSRKStepSetUseAnalyticStabilityRegion(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13526,6 +14519,7 @@ external int LSRKStepSetUseAnalyticStabilityRegion(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepClearStopTime).
 @Deprecated('use ARKodeClearStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -13536,6 +14530,7 @@ external int MRIStepClearStopTime(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.MRIStepComputeState).
 @Deprecated('use ARKodeComputeState instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector, N_Vector)>()
 external int MRIStepComputeState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13547,6 +14542,7 @@ external int MRIStepComputeState(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Alloc).
+@meta.RecordUse()
 @ffi.Native<MRIStepCoupling Function(ffi.Int, ffi.Int, ffi.UnsignedInt)>()
 external MRIStepCoupling MRIStepCoupling_Alloc(int nmat, int stages, int type);
 
@@ -13554,6 +14550,7 @@ external MRIStepCoupling MRIStepCoupling_Alloc(int nmat, int stages, int type);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Copy).
+@meta.RecordUse()
 @ffi.Native<MRIStepCoupling Function(MRIStepCoupling)>()
 external MRIStepCoupling MRIStepCoupling_Copy(MRIStepCoupling MRIC);
 
@@ -13561,6 +14558,7 @@ external MRIStepCoupling MRIStepCoupling_Copy(MRIStepCoupling MRIC);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Create).
+@meta.RecordUse()
 @ffi.Native<
   MRIStepCoupling Function(
     ffi.Int,
@@ -13586,6 +14584,7 @@ external MRIStepCoupling MRIStepCoupling_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Free).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(MRIStepCoupling)>()
 external void MRIStepCoupling_Free(MRIStepCoupling MRIC);
 
@@ -13594,6 +14593,7 @@ external void MRIStepCoupling_Free(MRIStepCoupling MRIC);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_LoadTable).
+@meta.RecordUse()
 @ffi.Native<MRIStepCoupling Function(ffi.Int)>()
 external MRIStepCoupling MRIStepCoupling_LoadTable(int method);
 
@@ -13602,6 +14602,7 @@ external MRIStepCoupling MRIStepCoupling_LoadTable(int method);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_LoadTableByName).
+@meta.RecordUse()
 @ffi.Native<MRIStepCoupling Function(ffi.Pointer<ffi.Char>)>()
 external MRIStepCoupling MRIStepCoupling_LoadTableByName(
   ffi.Pointer<ffi.Char> method,
@@ -13612,6 +14613,7 @@ external MRIStepCoupling MRIStepCoupling_LoadTableByName(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_MIStoMRI).
+@meta.RecordUse()
 @ffi.Native<MRIStepCoupling Function(ARKodeButcherTable, ffi.Int, ffi.Int)>()
 external MRIStepCoupling MRIStepCoupling_MIStoMRI(
   ARKodeButcherTable B,
@@ -13624,6 +14626,7 @@ external MRIStepCoupling MRIStepCoupling_MIStoMRI(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/MRIStepCoupling.html#c.MRIStepCoupling_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     MRIStepCoupling,
@@ -13642,6 +14645,7 @@ external void MRIStepCoupling_Space(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepCreate).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -13666,6 +14670,7 @@ external ffi.Pointer<ffi.Void> MRIStepCreate(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepCreateExtSTS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -13690,6 +14695,7 @@ external ffi.Pointer<ffi.Void> MRIStepCreateExtSTS(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -13713,6 +14719,7 @@ external int MRIStepEvolve(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepFree).
 @Deprecated('use ARKodeFree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void MRIStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
@@ -13720,6 +14727,7 @@ external void MRIStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentCoupling).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<MRIStepCoupling>)
 >()
@@ -13734,6 +14742,7 @@ external int MRIStepGetCurrentCoupling(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentGamma).
 @Deprecated('use ARKodeGetCurrentGamma instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetCurrentGamma(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13745,6 +14754,7 @@ external int MRIStepGetCurrentGamma(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentState).
 @Deprecated('use ARKodeGetCurrentState instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int MRIStepGetCurrentState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13756,6 +14766,7 @@ external int MRIStepGetCurrentState(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetCurrentTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13775,6 +14786,7 @@ external int MRIStepGetCurrentTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -13790,6 +14802,7 @@ external int MRIStepGetDky(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetErrWeights).
 @Deprecated('use ARKodeGetErrWeights instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, N_Vector)>()
 external int MRIStepGetErrWeights(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13802,6 +14815,7 @@ external int MRIStepGetErrWeights(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetJac).
 @Deprecated('use ARKodeGetJac instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<SUNMatrix>)>()
 external int MRIStepGetJac(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13815,6 +14829,7 @@ external int MRIStepGetJac(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetJacNumSteps).
 @Deprecated('use ARKodeGetJacNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetJacNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13827,6 +14842,7 @@ external int MRIStepGetJacNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetJacTime).
 @Deprecated('use ARKodeGetJacTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetJacTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13837,6 +14853,7 @@ external int MRIStepGetJacTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLastInnerStepFlag).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int MRIStepGetLastInnerStepFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13848,6 +14865,7 @@ external int MRIStepGetLastInnerStepFlag(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLastLinFlag).
 @Deprecated('use ARKodeGetLastLinFlag instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetLastLinFlag(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13860,6 +14878,7 @@ external int MRIStepGetLastLinFlag(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetLastStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13871,6 +14890,7 @@ external int MRIStepGetLastStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLinReturnFlagName).
 @Deprecated('use ARKodeGetLinReturnFlagName instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> MRIStepGetLinReturnFlagName(int flag);
 
@@ -13880,6 +14900,7 @@ external ffi.Pointer<ffi.Char> MRIStepGetLinReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetLinWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -13898,6 +14919,7 @@ external int MRIStepGetLinWorkSpace(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNonlinSolvStats).
 @Deprecated('use ARKodeGetNonlinSolvStats instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -13917,6 +14939,7 @@ external int MRIStepGetNonlinSolvStats(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_package_links.html#c.MRIStepGetNonlinearSystemData).
 @Deprecated('use ARKodeGetNonlinearSystemData instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -13945,6 +14968,7 @@ external int MRIStepGetNonlinearSystemData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumGEvals).
 @Deprecated('use ARKodeGetNumGEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumGEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13956,6 +14980,7 @@ external int MRIStepGetNumGEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumInnerStepperFails).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumInnerStepperFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13968,6 +14993,7 @@ external int MRIStepGetNumInnerStepperFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumJTSetupEvals).
 @Deprecated('use ARKodeGetNumJTSetupEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumJTSetupEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13979,6 +15005,7 @@ external int MRIStepGetNumJTSetupEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumJacEvals).
 @Deprecated('use ARKodeGetNumJacEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumJacEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -13991,6 +15018,7 @@ external int MRIStepGetNumJacEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumJtimesEvals).
 @Deprecated('use ARKodeGetNumJtimesEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumJtimesEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14002,6 +15030,7 @@ external int MRIStepGetNumJtimesEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinConvFails).
 @Deprecated('use ARKodeGetNumLinConvFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14013,6 +15042,7 @@ external int MRIStepGetNumLinConvFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinIters).
 @Deprecated('use ARKodeGetNumLinIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14026,6 +15056,7 @@ external int MRIStepGetNumLinIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinRhsEvals).
 @Deprecated('use ARKodeGetNumLinRhsEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinRhsEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14038,6 +15069,7 @@ external int MRIStepGetNumLinRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumLinSolvSetups).
 @Deprecated('use ARKodeGetNumLinSolvSetups instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumLinSolvSetups(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14050,6 +15082,7 @@ external int MRIStepGetNumLinSolvSetups(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumNonlinSolvConvFails).
 @Deprecated('use ARKodeGetNumNonlinSolvConvFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumNonlinSolvConvFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14061,6 +15094,7 @@ external int MRIStepGetNumNonlinSolvConvFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumNonlinSolvIters).
 @Deprecated('use ARKodeGetNumNonlinSolvIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumNonlinSolvIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14074,6 +15108,7 @@ external int MRIStepGetNumNonlinSolvIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumPrecEvals).
 @Deprecated('use ARKodeGetNumPrecEvals instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumPrecEvals(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14086,6 +15121,7 @@ external int MRIStepGetNumPrecEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumPrecSolves).
 @Deprecated('use ARKodeGetNumPrecSolves instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumPrecSolves(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14098,6 +15134,7 @@ external int MRIStepGetNumPrecSolves(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -14117,6 +15154,7 @@ external int MRIStepGetNumRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumStepSolveFails).
 @Deprecated('use ARKodeGetNumStepSolveFails instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumStepSolveFails(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14129,6 +15167,7 @@ external int MRIStepGetNumStepSolveFails(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int MRIStepGetNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14141,6 +15180,7 @@ external int MRIStepGetNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> MRIStepGetReturnFlagName(int flag);
 
@@ -14149,6 +15189,7 @@ external ffi.Pointer<ffi.Char> MRIStepGetReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int MRIStepGetRootInfo(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14160,6 +15201,7 @@ external int MRIStepGetRootInfo(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetSTS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -14174,6 +15216,7 @@ external int MRIStepGetSTS(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetTolScaleFactor).
 @Deprecated('use ARKodeGetTolScaleFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int MRIStepGetTolScaleFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14185,6 +15228,7 @@ external int MRIStepGetTolScaleFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -14198,6 +15242,7 @@ external int MRIStepGetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepGetWorkSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -14216,6 +15261,7 @@ external int MRIStepGetWorkSpace(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_AddForcing).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, sunrealtype, N_Vector)>()
 external int MRIStepInnerStepper_AddForcing(
   MRIStepInnerStepper stepper,
@@ -14228,6 +15274,7 @@ external int MRIStepInnerStepper_AddForcing(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_Create).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNContext, ffi.Pointer<MRIStepInnerStepper>)>()
 external int MRIStepInnerStepper_Create(
   SUNContext sunctx,
@@ -14238,6 +15285,7 @@ external int MRIStepInnerStepper_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_CreateFromSUNStepper).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNStepper, ffi.Pointer<MRIStepInnerStepper>)>()
 external int MRIStepInnerStepper_CreateFromSUNStepper(
   SUNStepper sunstepper,
@@ -14248,6 +15296,7 @@ external int MRIStepInnerStepper_CreateFromSUNStepper(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_Free).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<MRIStepInnerStepper>)>()
 external int MRIStepInnerStepper_Free(ffi.Pointer<MRIStepInnerStepper> stepper);
 
@@ -14256,6 +15305,7 @@ external int MRIStepInnerStepper_Free(ffi.Pointer<MRIStepInnerStepper> stepper);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_GetContent).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(MRIStepInnerStepper, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -14271,6 +15321,7 @@ external int MRIStepInnerStepper_GetContent(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_GetForcingData).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -14293,6 +15344,7 @@ external int MRIStepInnerStepper_GetForcingData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetAccumulatedErrorGetFn).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -14324,6 +15376,7 @@ external int MRIStepInnerStepper_SetAccumulatedErrorGetFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetAccumulatedErrorResetFn).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -14343,6 +15396,7 @@ external int MRIStepInnerStepper_SetAccumulatedErrorResetFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetContent).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, ffi.Pointer<ffi.Void>)>()
 external int MRIStepInnerStepper_SetContent(
   MRIStepInnerStepper stepper,
@@ -14354,6 +15408,7 @@ external int MRIStepInnerStepper_SetContent(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetEvolveFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, MRIStepInnerEvolveFn)>()
 external int MRIStepInnerStepper_SetEvolveFn(
   MRIStepInnerStepper stepper,
@@ -14365,6 +15420,7 @@ external int MRIStepInnerStepper_SetEvolveFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetFullRhsFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, MRIStepInnerFullRhsFn)>()
 external int MRIStepInnerStepper_SetFullRhsFn(
   MRIStepInnerStepper stepper,
@@ -14376,6 +15432,7 @@ external int MRIStepInnerStepper_SetFullRhsFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetRTolFn).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     MRIStepInnerStepper,
@@ -14401,6 +15458,7 @@ external int MRIStepInnerStepper_SetRTolFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/Custom_Inner_Stepper/Description.html#c.MRIStepInnerStepper_SetResetFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(MRIStepInnerStepper, MRIStepInnerResetFn)>()
 external int MRIStepInnerStepper_SetResetFn(
   MRIStepInnerStepper stepper,
@@ -14412,6 +15470,7 @@ external int MRIStepInnerStepper_SetResetFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -14434,6 +15493,7 @@ external int MRIStepReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepReInitExtSTS).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -14459,6 +15519,7 @@ external int MRIStepReInitExtSTS(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepReset).
 @Deprecated('use ARKodeReset instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int MRIStepReset(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14471,6 +15532,7 @@ external int MRIStepReset(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepResize).
 @Deprecated('use ARKodeResize instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -14495,6 +15557,7 @@ external int MRIStepResize(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int MRIStepRootInit(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14507,6 +15570,7 @@ external int MRIStepRootInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSStolerances).
 @Deprecated('use ARKodeSStolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, sunrealtype)>()
 external int MRIStepSStolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14521,6 +15585,7 @@ external int MRIStepSStolerances(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSVtolerances).
 @Deprecated('use ARKodeSVtolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int MRIStepSVtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14533,6 +15598,7 @@ external int MRIStepSVtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetCoupling).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, MRIStepCoupling)>()
 external int MRIStepSetCoupling(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14545,6 +15611,7 @@ external int MRIStepSetCoupling(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDeduceImplicitRhs).
 @Deprecated('use ARKodeSetDeduceImplicitRhs instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetDeduceImplicitRhs(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14556,6 +15623,7 @@ external int MRIStepSetDeduceImplicitRhs(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -14565,6 +15633,7 @@ external int MRIStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDeltaGammaMax).
 @Deprecated('use ARKodeSetDeltaGammaMax instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetDeltaGammaMax(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14577,6 +15646,7 @@ external int MRIStepSetDeltaGammaMax(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetDenseOrder).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 
@@ -14586,6 +15656,7 @@ external int MRIStepSetDenseOrder(ffi.Pointer<ffi.Void> arkode_mem, int dord);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetEpsLin).
 @Deprecated('use ARKodeSetEpsLin instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 
@@ -14595,6 +15666,7 @@ external int MRIStepSetEpsLin(ffi.Pointer<ffi.Void> arkode_mem, double eplifac);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetFixedStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14608,6 +15680,7 @@ external int MRIStepSetFixedStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetInterpolantDegree(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14621,6 +15694,7 @@ external int MRIStepSetInterpolantDegree(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetInterpolantType(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14634,6 +15708,7 @@ external int MRIStepSetInterpolantType(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetInterpolateStopTime).
 @Deprecated('use ARKodeSetInterpolateStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetInterpolateStopTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14646,6 +15721,7 @@ external int MRIStepSetInterpolateStopTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacEvalFrequency).
 @Deprecated('use ARKodeSetJacEvalFrequency instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int MRIStepSetJacEvalFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14658,6 +15734,7 @@ external int MRIStepSetJacEvalFrequency(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacFn).
 @Deprecated('use ARKodeSetJacFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsJacFn)>()
 external int MRIStepSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 
@@ -14666,6 +15743,7 @@ external int MRIStepSetJacFn(ffi.Pointer<ffi.Void> arkode_mem, ARKLsJacFn jac);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacTimes).
 @Deprecated('use ARKodeSetJacTimes instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -14685,6 +15763,7 @@ external int MRIStepSetJacTimes(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetJacTimesRhsFn).
 @Deprecated('use ARKodeSetJacTimesRhsFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int MRIStepSetJacTimesRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14699,6 +15778,7 @@ external int MRIStepSetJacTimesRhsFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLSNormFactor).
 @Deprecated('use ARKodeSetLSNormFactor instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetLSNormFactor(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14710,6 +15790,7 @@ external int MRIStepSetLSNormFactor(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLSetupFrequency).
 @Deprecated('use ARKodeSetLSetupFrequency instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetLSetupFrequency(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14722,6 +15803,7 @@ external int MRIStepSetLSetupFrequency(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinSysFn).
 @Deprecated('use ARKodeSetLinSysFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsLinSysFn)>()
 external int MRIStepSetLinSysFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14734,6 +15816,7 @@ external int MRIStepSetLinSysFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinear).
 @Deprecated('use ARKodeSetLinear instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 
@@ -14743,6 +15826,7 @@ external int MRIStepSetLinear(ffi.Pointer<ffi.Void> arkode_mem, int timedepend);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinearSolutionScaling).
 @Deprecated('use ARKodeSetLinearSolutionScaling instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetLinearSolutionScaling(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14755,6 +15839,7 @@ external int MRIStepSetLinearSolutionScaling(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetLinearSolver).
 @Deprecated('use ARKodeSetLinearSolver instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SUNLinearSolver, SUNMatrix)
 >()
@@ -14771,6 +15856,7 @@ external int MRIStepSetLinearSolver(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetMaxHnilWarns).
 @Deprecated('use ARKodeSetMaxHnilWarns instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetMaxHnilWarns(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14783,6 +15869,7 @@ external int MRIStepSetMaxHnilWarns(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetMaxNonlinIters).
 @Deprecated('use ARKodeSetMaxNonlinIters instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetMaxNonlinIters(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14796,6 +15883,7 @@ external int MRIStepSetMaxNonlinIters(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int MRIStepSetMaxNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14808,6 +15896,7 @@ external int MRIStepSetMaxNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNlsRhsFn).
 @Deprecated('use ARKodeSetNlsRhsFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKRhsFn)>()
 external int MRIStepSetNlsRhsFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14820,6 +15909,7 @@ external int MRIStepSetNlsRhsFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -14829,6 +15919,7 @@ external int MRIStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinCRDown).
 @Deprecated('use ARKodeSetNonlinCRDown instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetNonlinCRDown(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14841,6 +15932,7 @@ external int MRIStepSetNonlinCRDown(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinConvCoef).
 @Deprecated('use ARKodeSetNonlinConvCoef instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetNonlinConvCoef(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14853,6 +15945,7 @@ external int MRIStepSetNonlinConvCoef(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinRDiv).
 @Deprecated('use ARKodeSetNonlinRDiv instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetNonlinRDiv(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14865,6 +15958,7 @@ external int MRIStepSetNonlinRDiv(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinear).
 @Deprecated('use ARKodeSetNonlinear instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -14874,6 +15968,7 @@ external int MRIStepSetNonlinear(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetNonlinearSolver).
 @Deprecated('use ARKodeSetNonlinearSolver instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, SUNNonlinearSolver)>()
 external int MRIStepSetNonlinearSolver(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14885,6 +15980,7 @@ external int MRIStepSetNonlinearSolver(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int ord);
 
@@ -14892,6 +15988,7 @@ external int MRIStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int ord);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPostInnerFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, MRIStepPostInnerFn)>()
 external int MRIStepSetPostInnerFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14899,6 +15996,7 @@ external int MRIStepSetPostInnerFn(
 );
 
 @Deprecated('use ARKodeSetPostprocessStageFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int MRIStepSetPostprocessStageFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14906,6 +16004,7 @@ external int MRIStepSetPostprocessStageFn(
 );
 
 @Deprecated('use ARKodeSetPostprocessStepFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int MRIStepSetPostprocessStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14916,6 +16015,7 @@ external int MRIStepSetPostprocessStepFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPreInnerFn).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, MRIStepPreInnerFn)>()
 external int MRIStepSetPreInnerFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14927,6 +16027,7 @@ external int MRIStepSetPreInnerFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPreconditioner).
 @Deprecated('use ARKodeSetPreconditioner instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ARKLsPrecSetupFn, ARKLsPrecSolveFn)
 >()
@@ -14941,6 +16042,7 @@ external int MRIStepSetPreconditioner(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetPredictorMethod).
 @Deprecated('use ARKodeSetPredictorMethod instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int MRIStepSetPredictorMethod(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14952,6 +16054,7 @@ external int MRIStepSetPredictorMethod(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int MRIStepSetRootDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14965,6 +16068,7 @@ external int MRIStepSetRootDirection(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetStagePredictFn).
 @Deprecated('use ARKodeSetStagePredictFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKStagePredictFn)>()
 external int MRIStepSetStagePredictFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14977,6 +16081,7 @@ external int MRIStepSetStagePredictFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int MRIStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 
@@ -14986,6 +16091,7 @@ external int MRIStepSetStopTime(ffi.Pointer<ffi.Void> arkode_mem, double tstop);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int MRIStepSetUserData(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -14998,6 +16104,7 @@ external int MRIStepSetUserData(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/MRIStep/User_callable.html#c.MRIStepWFtolerances).
 @Deprecated('use ARKodeWFtolerances instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKEwtFn)>()
 external int MRIStepWFtolerances(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -15009,6 +16116,7 @@ external int MRIStepWFtolerances(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs(N_Vector x, N_Vector z);
 
@@ -15016,6 +16124,7 @@ external void N_VAbs(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs_ManyVector(N_Vector x, N_Vector z);
 
@@ -15023,6 +16132,7 @@ external void N_VAbs_ManyVector(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs_SensWrapper(N_Vector x, N_Vector z);
 
@@ -15030,6 +16140,7 @@ external void N_VAbs_SensWrapper(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAbs).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VAbs_Serial(N_Vector x, N_Vector z);
 
@@ -15038,6 +16149,7 @@ external void N_VAbs_Serial(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst(N_Vector x, double b, N_Vector z);
 
@@ -15045,6 +16157,7 @@ external void N_VAddConst(N_Vector x, double b, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst_ManyVector(N_Vector x, double b, N_Vector z);
 
@@ -15052,6 +16165,7 @@ external void N_VAddConst_ManyVector(N_Vector x, double b, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst_SensWrapper(N_Vector x, double b, N_Vector z);
 
@@ -15059,6 +16173,7 @@ external void N_VAddConst_SensWrapper(N_Vector x, double b, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VAddConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, sunrealtype, N_Vector)>()
 external void N_VAddConst_Serial(N_Vector x, double b, N_Vector z);
 
@@ -15066,6 +16181,7 @@ external void N_VAddConst_Serial(N_Vector x, double b, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufPack).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufPack(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
@@ -15073,6 +16189,7 @@ external int N_VBufPack(N_Vector x, ffi.Pointer<ffi.Void> buf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufPack).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufPack_ManyVector(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
@@ -15080,6 +16197,7 @@ external int N_VBufPack_ManyVector(N_Vector x, ffi.Pointer<ffi.Void> buf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufPack).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufPack_Serial(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
@@ -15088,6 +16206,7 @@ external int N_VBufPack_Serial(N_Vector x, ffi.Pointer<ffi.Void> buf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufSize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<sunindextype>)>()
 external int N_VBufSize(N_Vector x, ffi.Pointer<sunindextype> size);
 
@@ -15095,6 +16214,7 @@ external int N_VBufSize(N_Vector x, ffi.Pointer<sunindextype> size);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufSize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<sunindextype>)>()
 external int N_VBufSize_ManyVector(N_Vector x, ffi.Pointer<sunindextype> size);
 
@@ -15102,6 +16222,7 @@ external int N_VBufSize_ManyVector(N_Vector x, ffi.Pointer<sunindextype> size);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufSize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<sunindextype>)>()
 external int N_VBufSize_Serial(N_Vector x, ffi.Pointer<sunindextype> size);
 
@@ -15109,6 +16230,7 @@ external int N_VBufSize_Serial(N_Vector x, ffi.Pointer<sunindextype> size);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufUnpack).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufUnpack(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
@@ -15116,6 +16238,7 @@ external int N_VBufUnpack(N_Vector x, ffi.Pointer<ffi.Void> buf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufUnpack).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufUnpack_ManyVector(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
@@ -15123,6 +16246,7 @@ external int N_VBufUnpack_ManyVector(N_Vector x, ffi.Pointer<ffi.Void> buf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VBufUnpack).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Pointer<ffi.Void>)>()
 external int N_VBufUnpack_Serial(N_Vector x, ffi.Pointer<ffi.Void> buf);
 
@@ -15132,6 +16256,7 @@ external int N_VBufUnpack_Serial(N_Vector x, ffi.Pointer<ffi.Void> buf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone(N_Vector w);
 
@@ -15140,9 +16265,11 @@ external N_Vector N_VClone(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty(N_Vector w);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<N_Vector> Function(ffi.Int, N_Vector)>()
 external ffi.Pointer<N_Vector> N_VCloneEmptyVectorArray(int count, N_Vector w);
 
@@ -15150,6 +16277,7 @@ external ffi.Pointer<N_Vector> N_VCloneEmptyVectorArray(int count, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty_ManyVector(N_Vector w);
 
@@ -15157,6 +16285,7 @@ external N_Vector N_VCloneEmpty_ManyVector(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty_SensWrapper(N_Vector w);
 
@@ -15164,6 +16293,7 @@ external N_Vector N_VCloneEmpty_SensWrapper(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneEmpty).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VCloneEmpty_Serial(N_Vector w);
 
@@ -15172,6 +16302,7 @@ external N_Vector N_VCloneEmpty_Serial(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCloneVectorArray).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<N_Vector> Function(ffi.Int, N_Vector)>()
 external ffi.Pointer<N_Vector> N_VCloneVectorArray(int count, N_Vector w);
 
@@ -15179,6 +16310,7 @@ external ffi.Pointer<N_Vector> N_VCloneVectorArray(int count, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone_ManyVector(N_Vector w);
 
@@ -15186,6 +16318,7 @@ external N_Vector N_VClone_ManyVector(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone_SensWrapper(N_Vector w);
 
@@ -15193,6 +16326,7 @@ external N_Vector N_VClone_SensWrapper(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VClone).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector)>()
 external N_Vector N_VClone_Serial(N_Vector w);
 
@@ -15201,6 +16335,7 @@ external N_Vector N_VClone_Serial(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare(double c, N_Vector x, N_Vector z);
 
@@ -15208,6 +16343,7 @@ external void N_VCompare(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare_ManyVector(double c, N_Vector x, N_Vector z);
 
@@ -15215,6 +16351,7 @@ external void N_VCompare_ManyVector(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare_SensWrapper(double c, N_Vector x, N_Vector z);
 
@@ -15222,6 +16359,7 @@ external void N_VCompare_SensWrapper(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCompare).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VCompare_Serial(double c, N_Vector x, N_Vector z);
 
@@ -15229,6 +16367,7 @@ external void N_VCompare_Serial(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst(double c, N_Vector z);
 
@@ -15237,6 +16376,7 @@ external void N_VConst(double c, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstVectorArray).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Int, sunrealtype, ffi.Pointer<N_Vector>)>()
 external int N_VConstVectorArray(
   int nvec,
@@ -15248,6 +16388,7 @@ external int N_VConstVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstVectorArray).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Int, sunrealtype, ffi.Pointer<N_Vector>)>()
 external int N_VConstVectorArray_ManyVector(
   int nvecs,
@@ -15259,6 +16400,7 @@ external int N_VConstVectorArray_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstVectorArray).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Int, sunrealtype, ffi.Pointer<N_Vector>)>()
 external int N_VConstVectorArray_Serial(
   int nvecs,
@@ -15270,6 +16412,7 @@ external int N_VConstVectorArray_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst_ManyVector(double c, N_Vector z);
 
@@ -15277,6 +16420,7 @@ external void N_VConst_ManyVector(double c, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst_SensWrapper(double c, N_Vector z);
 
@@ -15284,6 +16428,7 @@ external void N_VConst_SensWrapper(double c, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConst).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector)>()
 external void N_VConst_Serial(double c, N_Vector z);
 
@@ -15291,6 +16436,7 @@ external void N_VConst_Serial(double c, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMask).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMask(N_Vector c, N_Vector x, N_Vector m);
 
@@ -15298,6 +16444,7 @@ external int N_VConstrMask(N_Vector c, N_Vector x, N_Vector m);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMaskLocal).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMaskLocal(N_Vector c, N_Vector x, N_Vector m);
 
@@ -15305,6 +16452,7 @@ external int N_VConstrMaskLocal(N_Vector c, N_Vector x, N_Vector m);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMaskLocal).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMaskLocal_ManyVector(N_Vector c, N_Vector x, N_Vector m);
 
@@ -15312,6 +16460,7 @@ external int N_VConstrMaskLocal_ManyVector(N_Vector c, N_Vector x, N_Vector m);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMask).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMask_SensWrapper(N_Vector c, N_Vector x, N_Vector m);
 
@@ -15319,6 +16468,7 @@ external int N_VConstrMask_SensWrapper(N_Vector c, N_Vector x, N_Vector m);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VConstrMask).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector, N_Vector)>()
 external int N_VConstrMask_Serial(N_Vector c, N_Vector x, N_Vector m);
 
@@ -15327,6 +16477,7 @@ external int N_VConstrMask_Serial(N_Vector c, N_Vector x, N_Vector m);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VCopyOps).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, N_Vector)>()
 external int N_VCopyOps(N_Vector w, N_Vector v);
 
@@ -15334,6 +16485,7 @@ external int N_VCopyOps(N_Vector w, N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy(N_Vector v);
 
@@ -15341,6 +16493,7 @@ external void N_VDestroy(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroyVectorArray).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<N_Vector>, ffi.Int)>()
 external void N_VDestroyVectorArray(ffi.Pointer<N_Vector> vs_1d, int count);
 
@@ -15348,6 +16501,7 @@ external void N_VDestroyVectorArray(ffi.Pointer<N_Vector> vs_1d, int count);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy_ManyVector(N_Vector v);
 
@@ -15355,6 +16509,7 @@ external void N_VDestroy_ManyVector(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy_SensWrapper(N_Vector v);
 
@@ -15362,6 +16517,7 @@ external void N_VDestroy_SensWrapper(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VDestroy_Serial(N_Vector v);
 
@@ -15370,6 +16526,7 @@ external void N_VDestroy_Serial(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv(N_Vector x, N_Vector y, N_Vector z);
 
@@ -15377,6 +16534,7 @@ external void N_VDiv(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv_ManyVector(N_Vector x, N_Vector y, N_Vector z);
 
@@ -15384,6 +16542,7 @@ external void N_VDiv_ManyVector(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv_SensWrapper(N_Vector x, N_Vector y, N_Vector z);
 
@@ -15391,6 +16550,7 @@ external void N_VDiv_SensWrapper(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDiv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VDiv_Serial(N_Vector x, N_Vector y, N_Vector z);
 
@@ -15398,6 +16558,7 @@ external void N_VDiv_Serial(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProd).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProd(N_Vector x, N_Vector y);
 
@@ -15406,6 +16567,7 @@ external double N_VDotProd(N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProdLocal(N_Vector x, N_Vector y);
 
@@ -15413,6 +16575,7 @@ external double N_VDotProdLocal(N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProdLocal_ManyVector(N_Vector x, N_Vector y);
 
@@ -15421,6 +16584,7 @@ external double N_VDotProdLocal_ManyVector(N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMulti).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -15441,6 +16605,7 @@ external int N_VDotProdMulti(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMultiAllReduce).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Int, N_Vector, ffi.Pointer<sunrealtype>)>()
 external int N_VDotProdMultiAllReduce(
   int nvec_total,
@@ -15453,6 +16618,7 @@ external int N_VDotProdMultiAllReduce(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMultiLocal).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -15472,6 +16638,7 @@ external int N_VDotProdMultiLocal(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMultiLocal).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -15491,6 +16658,7 @@ external int N_VDotProdMultiLocal_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMulti).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -15510,6 +16678,7 @@ external int N_VDotProdMulti_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProdMulti).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -15529,6 +16698,7 @@ external int N_VDotProdMulti_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProd).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProd_SensWrapper(N_Vector x, N_Vector y);
 
@@ -15536,6 +16706,7 @@ external double N_VDotProd_SensWrapper(N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VDotProd).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VDotProd_Serial(N_Vector x, N_Vector y);
 
@@ -15545,6 +16716,7 @@ external double N_VDotProd_Serial(N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableConstVectorArray_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableConstVectorArray_ManyVector(N_Vector v, int tf);
 
@@ -15554,9 +16726,11 @@ external int N_VEnableConstVectorArray_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableConstVectorArray_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableConstVectorArray_Serial(N_Vector v, int tf);
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableDotProdMultiLocal_ManyVector(N_Vector v, int tf);
 
@@ -15566,6 +16740,7 @@ external int N_VEnableDotProdMultiLocal_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableDotProdMulti_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableDotProdMulti_ManyVector(N_Vector v, int tf);
 
@@ -15575,6 +16750,7 @@ external int N_VEnableDotProdMulti_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableDotProdMulti_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableDotProdMulti_Serial(N_Vector v, int tf);
 
@@ -15584,6 +16760,7 @@ external int N_VEnableDotProdMulti_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableFusedOps_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableFusedOps_ManyVector(N_Vector v, int tf);
 
@@ -15593,6 +16770,7 @@ external int N_VEnableFusedOps_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableFusedOps_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableFusedOps_Serial(N_Vector v, int tf);
 
@@ -15602,6 +16780,7 @@ external int N_VEnableFusedOps_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearCombinationVectorArray_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearCombinationVectorArray_Serial(N_Vector v, int tf);
 
@@ -15611,6 +16790,7 @@ external int N_VEnableLinearCombinationVectorArray_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearCombination_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearCombination_ManyVector(N_Vector v, int tf);
 
@@ -15620,6 +16800,7 @@ external int N_VEnableLinearCombination_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearCombination_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearCombination_Serial(N_Vector v, int tf);
 
@@ -15629,6 +16810,7 @@ external int N_VEnableLinearCombination_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearSumVectorArray_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearSumVectorArray_ManyVector(N_Vector v, int tf);
 
@@ -15638,6 +16820,7 @@ external int N_VEnableLinearSumVectorArray_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableLinearSumVectorArray_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableLinearSumVectorArray_Serial(N_Vector v, int tf);
 
@@ -15647,6 +16830,7 @@ external int N_VEnableLinearSumVectorArray_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleAddMultiVectorArray_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleAddMultiVectorArray_Serial(N_Vector v, int tf);
 
@@ -15656,6 +16840,7 @@ external int N_VEnableScaleAddMultiVectorArray_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleAddMulti_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleAddMulti_ManyVector(N_Vector v, int tf);
 
@@ -15665,6 +16850,7 @@ external int N_VEnableScaleAddMulti_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleAddMulti_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleAddMulti_Serial(N_Vector v, int tf);
 
@@ -15674,6 +16860,7 @@ external int N_VEnableScaleAddMulti_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleVectorArray_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleVectorArray_ManyVector(N_Vector v, int tf);
 
@@ -15683,6 +16870,7 @@ external int N_VEnableScaleVectorArray_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableScaleVectorArray_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableScaleVectorArray_Serial(N_Vector v, int tf);
 
@@ -15692,6 +16880,7 @@ external int N_VEnableScaleVectorArray_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormMaskVectorArray_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormMaskVectorArray_ManyVector(N_Vector v, int tf);
 
@@ -15701,6 +16890,7 @@ external int N_VEnableWrmsNormMaskVectorArray_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormMaskVectorArray_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormMaskVectorArray_Serial(N_Vector v, int tf);
 
@@ -15710,6 +16900,7 @@ external int N_VEnableWrmsNormMaskVectorArray_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormVectorArray_ManyVector).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormVectorArray_ManyVector(N_Vector v, int tf);
 
@@ -15719,6 +16910,7 @@ external int N_VEnableWrmsNormVectorArray_ManyVector(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VEnableWrmsNormVectorArray_Serial).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(N_Vector, ffi.Int)>()
 external int N_VEnableWrmsNormVectorArray_Serial(N_Vector v, int tf);
 
@@ -15729,6 +16921,7 @@ external int N_VEnableWrmsNormVectorArray_Serial(N_Vector v, int tf);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VFreeEmpty).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector)>()
 external void N_VFreeEmpty(N_Vector v);
 
@@ -15738,6 +16931,7 @@ external void N_VFreeEmpty(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetArrayPointer).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector)>()
 external ffi.Pointer<sunrealtype> N_VGetArrayPointer(N_Vector v);
 
@@ -15745,6 +16939,7 @@ external ffi.Pointer<sunrealtype> N_VGetArrayPointer(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetArrayPointer).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector)>()
 external ffi.Pointer<sunrealtype> N_VGetArrayPointer_Serial(N_Vector v);
 
@@ -15755,6 +16950,7 @@ external ffi.Pointer<sunrealtype> N_VGetArrayPointer_Serial(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetCommunicator).
+@meta.RecordUse()
 @ffi.Native<SUNComm Function(N_Vector)>()
 external int N_VGetCommunicator(N_Vector v);
 
@@ -15764,6 +16960,7 @@ external int N_VGetCommunicator(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetDeviceArrayPointer).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector)>()
 external ffi.Pointer<sunrealtype> N_VGetDeviceArrayPointer(N_Vector v);
 
@@ -15774,6 +16971,7 @@ external ffi.Pointer<sunrealtype> N_VGetDeviceArrayPointer(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLength).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLength(N_Vector v);
 
@@ -15781,6 +16979,7 @@ external int N_VGetLength(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLength).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLength_ManyVector(N_Vector v);
 
@@ -15788,6 +16987,7 @@ external int N_VGetLength_ManyVector(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLength).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLength_Serial(N_Vector v);
 
@@ -15797,6 +16997,7 @@ external int N_VGetLength_Serial(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetLocalLength).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetLocalLength(N_Vector v);
 
@@ -15805,6 +17006,7 @@ external int N_VGetLocalLength(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetNumSubvectors_ManyVector).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(N_Vector)>()
 external int N_VGetNumSubvectors_ManyVector(N_Vector v);
 
@@ -15813,6 +17015,7 @@ external int N_VGetNumSubvectors_ManyVector(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetSubvectorArrayPointer_ManyVector).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(N_Vector, sunindextype)>()
 external ffi.Pointer<sunrealtype> N_VGetSubvectorArrayPointer_ManyVector(
   N_Vector v,
@@ -15824,6 +17027,7 @@ external ffi.Pointer<sunrealtype> N_VGetSubvectorArrayPointer_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetSubvectorLocalLength_ManyVector).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(N_Vector, sunindextype)>()
 external int N_VGetSubvectorLocalLength_ManyVector(N_Vector v, int vec_num);
 
@@ -15831,6 +17035,7 @@ external int N_VGetSubvectorLocalLength_ManyVector(N_Vector v, int vec_num);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VGetSubvector_ManyVector).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(N_Vector, sunindextype)>()
 external N_Vector N_VGetSubvector_ManyVector(N_Vector v, int vec_num);
 
@@ -15839,6 +17044,7 @@ external N_Vector N_VGetSubvector_ManyVector(N_Vector v, int vec_num);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVecAtIndexVectorArray).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(ffi.Pointer<N_Vector>, ffi.Int)>()
 external N_Vector N_VGetVecAtIndexVectorArray(
   ffi.Pointer<N_Vector> vs_1d,
@@ -15851,6 +17057,7 @@ external N_Vector N_VGetVecAtIndexVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVectorID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(N_Vector)>()
 external int N_VGetVectorID(N_Vector w);
 
@@ -15858,6 +17065,7 @@ external int N_VGetVectorID(N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVectorID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(N_Vector)>()
 external int N_VGetVectorID_ManyVector(N_Vector v);
 
@@ -15865,6 +17073,7 @@ external int N_VGetVectorID_ManyVector(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VGetVectorID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(N_Vector)>()
 external int N_VGetVectorID_Serial(N_Vector v);
 
@@ -15873,6 +17082,7 @@ external int N_VGetVectorID_Serial(N_Vector v);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv(N_Vector x, N_Vector z);
 
@@ -15881,6 +17091,7 @@ external void N_VInv(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTest).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTest(N_Vector x, N_Vector z);
 
@@ -15890,6 +17101,7 @@ external int N_VInvTest(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTestLocal).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTestLocal(N_Vector x, N_Vector z);
 
@@ -15897,6 +17109,7 @@ external int N_VInvTestLocal(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTestLocal).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTestLocal_ManyVector(N_Vector x, N_Vector z);
 
@@ -15904,6 +17117,7 @@ external int N_VInvTestLocal_ManyVector(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTest).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTest_SensWrapper(N_Vector x, N_Vector z);
 
@@ -15911,6 +17125,7 @@ external int N_VInvTest_SensWrapper(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInvTest).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(N_Vector, N_Vector)>()
 external int N_VInvTest_Serial(N_Vector x, N_Vector z);
 
@@ -15918,6 +17133,7 @@ external int N_VInvTest_Serial(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv_ManyVector(N_Vector x, N_Vector z);
 
@@ -15925,6 +17141,7 @@ external void N_VInv_ManyVector(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv_SensWrapper(N_Vector x, N_Vector z);
 
@@ -15932,6 +17149,7 @@ external void N_VInv_SensWrapper(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VInv).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector)>()
 external void N_VInv_Serial(N_Vector x, N_Vector z);
 
@@ -15939,6 +17157,7 @@ external void N_VInv_Serial(N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1Norm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1Norm(N_Vector x);
 
@@ -15947,6 +17166,7 @@ external double N_VL1Norm(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1NormLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1NormLocal(N_Vector x);
 
@@ -15954,6 +17174,7 @@ external double N_VL1NormLocal(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1NormLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1NormLocal_ManyVector(N_Vector x);
 
@@ -15961,6 +17182,7 @@ external double N_VL1NormLocal_ManyVector(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1Norm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1Norm_SensWrapper(N_Vector x);
 
@@ -15968,6 +17190,7 @@ external double N_VL1Norm_SensWrapper(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VL1Norm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VL1Norm_Serial(N_Vector x);
 
@@ -15976,6 +17199,7 @@ external double N_VL1Norm_Serial(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombination).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -15996,6 +17220,7 @@ external int N_VLinearCombination(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombinationVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16017,6 +17242,7 @@ external int N_VLinearCombinationVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombinationVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16038,6 +17264,7 @@ external int N_VLinearCombinationVectorArray_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombination).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16057,6 +17284,7 @@ external int N_VLinearCombination_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearCombination).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16077,6 +17305,7 @@ external int N_VLinearCombination_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -16093,6 +17322,7 @@ external void N_VLinearSum(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSumVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16116,6 +17346,7 @@ external int N_VLinearSumVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSumVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16139,6 +17370,7 @@ external int N_VLinearSumVectorArray_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSumVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16162,6 +17394,7 @@ external int N_VLinearSumVectorArray_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -16177,6 +17410,7 @@ external void N_VLinearSum_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -16192,6 +17426,7 @@ external void N_VLinearSum_SensWrapper(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VLinearSum).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(sunrealtype, N_Vector, sunrealtype, N_Vector, N_Vector)
 >()
@@ -16208,6 +17443,7 @@ external void N_VLinearSum_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VMake_Serial).
+@meta.RecordUse()
 @ffi.Native<
   N_Vector Function(sunindextype, ffi.Pointer<sunrealtype>, SUNContext)
 >()
@@ -16221,6 +17457,7 @@ external N_Vector N_VMake_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNorm(N_Vector x);
 
@@ -16229,6 +17466,7 @@ external double N_VMaxNorm(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNormLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNormLocal(N_Vector x);
 
@@ -16236,6 +17474,7 @@ external double N_VMaxNormLocal(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNormLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNormLocal_ManyVector(N_Vector x);
 
@@ -16243,6 +17482,7 @@ external double N_VMaxNormLocal_ManyVector(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNorm_SensWrapper(N_Vector x);
 
@@ -16250,6 +17490,7 @@ external double N_VMaxNorm_SensWrapper(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMaxNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMaxNorm_Serial(N_Vector x);
 
@@ -16257,6 +17498,7 @@ external double N_VMaxNorm_Serial(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMin).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMin(N_Vector x);
 
@@ -16265,6 +17507,7 @@ external double N_VMin(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMinLocal(N_Vector x);
 
@@ -16272,6 +17515,7 @@ external double N_VMinLocal(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMinLocal_ManyVector(N_Vector x);
 
@@ -16280,6 +17524,7 @@ external double N_VMinLocal_ManyVector(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotient).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotient(N_Vector num, N_Vector denom);
 
@@ -16291,6 +17536,7 @@ external double N_VMinQuotient(N_Vector num, N_Vector denom);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotientLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotientLocal(N_Vector num, N_Vector denom);
 
@@ -16298,6 +17544,7 @@ external double N_VMinQuotientLocal(N_Vector num, N_Vector denom);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotientLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotientLocal_ManyVector(N_Vector num, N_Vector denom);
 
@@ -16305,6 +17552,7 @@ external double N_VMinQuotientLocal_ManyVector(N_Vector num, N_Vector denom);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotient).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotient_SensWrapper(N_Vector num, N_Vector denom);
 
@@ -16312,6 +17560,7 @@ external double N_VMinQuotient_SensWrapper(N_Vector num, N_Vector denom);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMinQuotient).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VMinQuotient_Serial(N_Vector num, N_Vector denom);
 
@@ -16319,6 +17568,7 @@ external double N_VMinQuotient_Serial(N_Vector num, N_Vector denom);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMin).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMin_SensWrapper(N_Vector x);
 
@@ -16326,6 +17576,7 @@ external double N_VMin_SensWrapper(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VMin).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector)>()
 external double N_VMin_Serial(N_Vector x);
 
@@ -16334,6 +17585,7 @@ external double N_VMin_Serial(N_Vector x);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VNewEmpty).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(SUNContext)>()
 external N_Vector N_VNewEmpty(SUNContext sunctx);
 
@@ -16341,6 +17593,7 @@ external N_Vector N_VNewEmpty(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VNewEmpty).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(ffi.Int, SUNContext)>()
 external N_Vector N_VNewEmpty_SensWrapper(int nvecs, SUNContext sunctx);
 
@@ -16349,6 +17602,7 @@ external N_Vector N_VNewEmpty_SensWrapper(int nvecs, SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VNewEmpty_Serial).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(sunindextype, SUNContext)>()
 external N_Vector N_VNewEmpty_Serial(int vec_length, SUNContext sunctx);
 
@@ -16357,6 +17611,7 @@ external N_Vector N_VNewEmpty_Serial(int vec_length, SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VNewVectorArray).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<N_Vector> Function(ffi.Int, SUNContext)>()
 external ffi.Pointer<N_Vector> N_VNewVectorArray(int count, SUNContext sunctx);
 
@@ -16364,6 +17619,7 @@ external ffi.Pointer<N_Vector> N_VNewVectorArray(int count, SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VNew_ManyVector).
+@meta.RecordUse()
 @ffi.Native<
   N_Vector Function(sunindextype, ffi.Pointer<N_Vector>, SUNContext)
 >()
@@ -16373,6 +17629,7 @@ external N_Vector N_VNew_ManyVector(
   SUNContext sunctx,
 );
 
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(ffi.Int, N_Vector)>()
 external N_Vector N_VNew_SensWrapper(int count, N_Vector w);
 
@@ -16381,6 +17638,7 @@ external N_Vector N_VNew_SensWrapper(int count, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VNew_Serial).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(sunindextype, SUNContext)>()
 external N_Vector N_VNew_Serial(int vec_length, SUNContext sunctx);
 
@@ -16389,6 +17647,7 @@ external N_Vector N_VNew_Serial(int vec_length, SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd(N_Vector x, N_Vector y, N_Vector z);
 
@@ -16396,6 +17655,7 @@ external void N_VProd(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd_ManyVector(N_Vector x, N_Vector y, N_Vector z);
 
@@ -16403,6 +17663,7 @@ external void N_VProd_ManyVector(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd_SensWrapper(N_Vector x, N_Vector y, N_Vector z);
 
@@ -16410,6 +17671,7 @@ external void N_VProd_SensWrapper(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VProd).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(N_Vector, N_Vector, N_Vector)>()
 external void N_VProd_Serial(N_Vector x, N_Vector y, N_Vector z);
 
@@ -16418,6 +17680,7 @@ external void N_VProd_Serial(N_Vector x, N_Vector y, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale(double c, N_Vector x, N_Vector z);
 
@@ -16425,6 +17688,7 @@ external void N_VScale(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMulti).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16447,6 +17711,7 @@ external int N_VScaleAddMulti(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMultiVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16470,6 +17735,7 @@ external int N_VScaleAddMultiVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMultiVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16493,6 +17759,7 @@ external int N_VScaleAddMultiVectorArray_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMulti).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16514,6 +17781,7 @@ external int N_VScaleAddMulti_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleAddMulti).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16536,6 +17804,7 @@ external int N_VScaleAddMulti_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16555,6 +17824,7 @@ external int N_VScaleVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16574,6 +17844,7 @@ external int N_VScaleVectorArray_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScaleVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16593,6 +17864,7 @@ external int N_VScaleVectorArray_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale_ManyVector(double c, N_Vector x, N_Vector z);
 
@@ -16600,6 +17872,7 @@ external void N_VScale_ManyVector(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale_SensWrapper(double c, N_Vector x, N_Vector z);
 
@@ -16607,6 +17880,7 @@ external void N_VScale_SensWrapper(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VScale).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, N_Vector, N_Vector)>()
 external void N_VScale_Serial(double c, N_Vector x, N_Vector z);
 
@@ -16618,6 +17892,7 @@ external void N_VScale_Serial(double c, N_Vector x, N_Vector z);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetArrayPointer).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<sunrealtype>, N_Vector)>()
 external void N_VSetArrayPointer(
   ffi.Pointer<sunrealtype> v_data_1d,
@@ -16628,6 +17903,7 @@ external void N_VSetArrayPointer(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetArrayPointer).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<sunrealtype>, N_Vector)>()
 external void N_VSetArrayPointer_Serial(
   ffi.Pointer<sunrealtype> v_data,
@@ -16641,6 +17917,7 @@ external void N_VSetArrayPointer_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetDeviceArrayPointer).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<sunrealtype>, N_Vector)>()
 external void N_VSetDeviceArrayPointer(
   ffi.Pointer<sunrealtype> d_vdata_1d,
@@ -16652,6 +17929,7 @@ external void N_VSetDeviceArrayPointer(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_links.html#c.N_VSetSubvectorArrayPointer_ManyVector).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(ffi.Pointer<sunrealtype>, N_Vector, sunindextype)
 >()
@@ -16665,6 +17943,7 @@ external int N_VSetSubvectorArrayPointer_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSetVecAtIndexVectorArray).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<N_Vector>, ffi.Int, N_Vector)>()
 external void N_VSetVecAtIndexVectorArray(
   ffi.Pointer<N_Vector> vs_1d,
@@ -16677,6 +17956,7 @@ external void N_VSetVecAtIndexVectorArray(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     N_Vector,
@@ -16695,6 +17975,7 @@ external void N_VSpace(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     N_Vector,
@@ -16713,6 +17994,7 @@ external void N_VSpace_ManyVector(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     N_Vector,
@@ -16731,6 +18013,7 @@ external void N_VSpace_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm(N_Vector x, N_Vector w);
 
@@ -16738,6 +18021,7 @@ external double N_VWL2Norm(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm_ManyVector(N_Vector x, N_Vector w);
 
@@ -16745,6 +18029,7 @@ external double N_VWL2Norm_ManyVector(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm_SensWrapper(N_Vector x, N_Vector w);
 
@@ -16752,6 +18037,7 @@ external double N_VWL2Norm_SensWrapper(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWL2Norm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWL2Norm_Serial(N_Vector x, N_Vector w);
 
@@ -16760,6 +18046,7 @@ external double N_VWL2Norm_Serial(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWSqrSumLocal(N_Vector x, N_Vector w);
 
@@ -16767,6 +18054,7 @@ external double N_VWSqrSumLocal(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWSqrSumLocal_ManyVector(N_Vector x, N_Vector w);
 
@@ -16774,6 +18062,7 @@ external double N_VWSqrSumLocal_ManyVector(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWSqrSumLocal_Serial(N_Vector x, N_Vector w);
 
@@ -16783,6 +18072,7 @@ external double N_VWSqrSumLocal_Serial(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumMaskLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWSqrSumMaskLocal(N_Vector x, N_Vector w, N_Vector id);
 
@@ -16790,6 +18080,7 @@ external double N_VWSqrSumMaskLocal(N_Vector x, N_Vector w, N_Vector id);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumMaskLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWSqrSumMaskLocal_ManyVector(
   N_Vector x,
@@ -16801,6 +18092,7 @@ external double N_VWSqrSumMaskLocal_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWSqrSumMaskLocal).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWSqrSumMaskLocal_Serial(N_Vector x, N_Vector w, N_Vector id);
 
@@ -16809,6 +18101,7 @@ external double N_VWSqrSumMaskLocal_Serial(N_Vector x, N_Vector w, N_Vector id);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm(N_Vector x, N_Vector w);
 
@@ -16818,6 +18111,7 @@ external double N_VWrmsNorm(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask(N_Vector x, N_Vector w, N_Vector id);
 
@@ -16826,6 +18120,7 @@ external double N_VWrmsNormMask(N_Vector x, N_Vector w, N_Vector id);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMaskVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16847,6 +18142,7 @@ external int N_VWrmsNormMaskVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMaskVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16868,6 +18164,7 @@ external int N_VWrmsNormMaskVectorArray_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMaskVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16889,6 +18186,7 @@ external int N_VWrmsNormMaskVectorArray_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask_ManyVector(N_Vector x, N_Vector w, N_Vector id);
 
@@ -16896,6 +18194,7 @@ external double N_VWrmsNormMask_ManyVector(N_Vector x, N_Vector w, N_Vector id);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask_SensWrapper(
   N_Vector x,
@@ -16907,6 +18206,7 @@ external double N_VWrmsNormMask_SensWrapper(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormMask).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector, N_Vector)>()
 external double N_VWrmsNormMask_Serial(N_Vector x, N_Vector w, N_Vector id);
 
@@ -16915,6 +18215,7 @@ external double N_VWrmsNormMask_Serial(N_Vector x, N_Vector w, N_Vector id);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16934,6 +18235,7 @@ external int N_VWrmsNormVectorArray(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16953,6 +18255,7 @@ external int N_VWrmsNormVectorArray_ManyVector(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNormVectorArray).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Int,
@@ -16972,6 +18275,7 @@ external int N_VWrmsNormVectorArray_Serial(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm_ManyVector(N_Vector x, N_Vector w);
 
@@ -16979,6 +18283,7 @@ external double N_VWrmsNorm_ManyVector(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm_SensWrapper(N_Vector x, N_Vector w);
 
@@ -16986,6 +18291,7 @@ external double N_VWrmsNorm_SensWrapper(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/nvectors/NVector_API_link.html#c.N_VWrmsNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(N_Vector, N_Vector)>()
 external double N_VWrmsNorm_Serial(N_Vector x, N_Vector w);
 
@@ -16994,6 +18300,7 @@ external double N_VWrmsNorm_Serial(N_Vector x, N_Vector w);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepCreate).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ARKRhsFn,
@@ -17016,6 +18323,7 @@ external ffi.Pointer<ffi.Void> SPRKStepCreate(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepEvolve).
 @Deprecated('use ARKodeEvolve instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -17039,6 +18347,7 @@ external int SPRKStepEvolve(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepFree).
 @Deprecated('use ARKodeFree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<ffi.Void>>)>()
 external void SPRKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 
@@ -17046,6 +18355,7 @@ external void SPRKStepFree(ffi.Pointer<ffi.Pointer<ffi.Void>> arkode_mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentMethod).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ARKodeSPRKTable>)
 >()
@@ -17059,6 +18369,7 @@ external int SPRKStepGetCurrentMethod(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentState).
 @Deprecated('use ARKodeGetCurrentState instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<N_Vector>)>()
 external int SPRKStepGetCurrentState(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17070,6 +18381,7 @@ external int SPRKStepGetCurrentState(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentStep).
 @Deprecated('use ARKodeGetCurrentStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int SPRKStepGetCurrentStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17081,6 +18393,7 @@ external int SPRKStepGetCurrentStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetCurrentTime).
 @Deprecated('use ARKodeGetCurrentTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int SPRKStepGetCurrentTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17097,6 +18410,7 @@ external int SPRKStepGetCurrentTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetDky).
 @Deprecated('use ARKodeGetDky instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, ffi.Int, N_Vector)
 >()
@@ -17113,6 +18427,7 @@ external int SPRKStepGetDky(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetLastStep).
 @Deprecated('use ARKodeGetLastStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<sunrealtype>)>()
 external int SPRKStepGetLastStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17125,6 +18440,7 @@ external int SPRKStepGetLastStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetNumRhsEvals).
 @Deprecated('use ARKodeGetNumRhsEvals instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -17143,6 +18459,7 @@ external int SPRKStepGetNumRhsEvals(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetNumStepAttempts).
 @Deprecated('use ARKodeGetNumStepAttempts instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int SPRKStepGetNumStepAttempts(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17155,6 +18472,7 @@ external int SPRKStepGetNumStepAttempts(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetNumSteps).
 @Deprecated('use ARKodeGetNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Long>)>()
 external int SPRKStepGetNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17167,6 +18485,7 @@ external int SPRKStepGetNumSteps(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetReturnFlagName).
 @Deprecated('use ARKodeGetReturnFlagName instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Long)>()
 external ffi.Pointer<ffi.Char> SPRKStepGetReturnFlagName(int flag);
 
@@ -17175,6 +18494,7 @@ external ffi.Pointer<ffi.Char> SPRKStepGetReturnFlagName(int flag);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetRootInfo).
 @Deprecated('use ARKodeGetRootInfo instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int SPRKStepGetRootInfo(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17186,6 +18506,7 @@ external int SPRKStepGetRootInfo(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetStepStats).
 @Deprecated('use ARKodeGetStepStats instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -17210,6 +18531,7 @@ external int SPRKStepGetStepStats(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepGetUserData).
 @Deprecated('use ARKodeGetUserData instead')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -17223,6 +18545,7 @@ external int SPRKStepGetUserData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -17246,6 +18569,7 @@ external int SPRKStepReInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepReset).
 @Deprecated('use ARKodeReset instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype, N_Vector)>()
 external int SPRKStepReset(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17260,6 +18584,7 @@ external int SPRKStepReset(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepRootInit).
 @Deprecated('use ARKodeRootInit instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ARKRootFn)>()
 external int SPRKStepRootInit(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17272,6 +18597,7 @@ external int SPRKStepRootInit(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetDefaults).
 @Deprecated('use ARKodeSetDefaults instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int SPRKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -17280,6 +18606,7 @@ external int SPRKStepSetDefaults(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetFixedStep).
 @Deprecated('use ARKodeSetFixedStep instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int SPRKStepSetFixedStep(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17293,6 +18620,7 @@ external int SPRKStepSetFixedStep(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetInterpolantDegree).
 @Deprecated('use ARKodeSetInterpolantDegree instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetInterpolantDegree(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17306,6 +18634,7 @@ external int SPRKStepSetInterpolantDegree(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetInterpolantType).
 @Deprecated('use ARKodeSetInterpolantType instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetInterpolantType(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17319,6 +18648,7 @@ external int SPRKStepSetInterpolantType(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetMaxNumSteps).
 @Deprecated('use ARKodeSetMaxNumSteps instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Long)>()
 external int SPRKStepSetMaxNumSteps(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17329,6 +18659,7 @@ external int SPRKStepSetMaxNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetMethod).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKodeSPRKTable)>()
 external int SPRKStepSetMethod(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17339,6 +18670,7 @@ external int SPRKStepSetMethod(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetMethodName).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>()
 external int SPRKStepSetMethodName(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17351,6 +18683,7 @@ external int SPRKStepSetMethodName(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetNoInactiveRootWarn).
 @Deprecated('use ARKodeSetNoInactiveRootWarn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>)>()
 external int SPRKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 
@@ -17359,10 +18692,12 @@ external int SPRKStepSetNoInactiveRootWarn(ffi.Pointer<ffi.Void> arkode_mem);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetOrder).
 @Deprecated('use ARKodeSetOrder instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetOrder(ffi.Pointer<ffi.Void> arkode_mem, int maxord);
 
 @Deprecated('use ARKodeSetPostprocessStageFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int SPRKStepSetPostprocessStageFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17370,6 +18705,7 @@ external int SPRKStepSetPostprocessStageFn(
 );
 
 @Deprecated('use ARKodeSetPostprocessStepFn instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ARKPostProcessFn)>()
 external int SPRKStepSetPostprocessStepFn(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17381,6 +18717,7 @@ external int SPRKStepSetPostprocessStepFn(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetRootDirection).
 @Deprecated('use ARKodeSetRootDirection instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Int>)>()
 external int SPRKStepSetRootDirection(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17393,6 +18730,7 @@ external int SPRKStepSetRootDirection(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetStopTime).
 @Deprecated('use ARKodeSetStopTime instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, sunrealtype)>()
 external int SPRKStepSetStopTime(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17405,6 +18743,7 @@ external int SPRKStepSetStopTime(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetUseCompensatedSums).
 @Deprecated('use ARKodeSetUseCompensatedSums instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>()
 external int SPRKStepSetUseCompensatedSums(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17417,6 +18756,7 @@ external int SPRKStepSetUseCompensatedSums(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SPRKStep/User_callable.html#c.SPRKStepSetUserData).
 @Deprecated('use ARKodeSetUserData instead')
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>()
 external int SPRKStepSetUserData(
   ffi.Pointer<ffi.Void> arkode_mem,
@@ -17427,6 +18767,7 @@ external int SPRKStepSetUserData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNAbortErrHandlerFn).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Int,
@@ -17457,6 +18798,7 @@ external void SUNAbortErrHandlerFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Destroy(SUNAdaptController C);
 
@@ -17468,6 +18810,7 @@ external int SUNAdaptController_Destroy(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_DestroyEmpty).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNAdaptController)>()
 external void SUNAdaptController_DestroyEmpty(SUNAdaptController C);
 
@@ -17477,6 +18820,7 @@ external void SUNAdaptController_DestroyEmpty(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStep).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -17499,6 +18843,7 @@ external int SUNAdaptController_EstimateStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStepTol).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -17526,6 +18871,7 @@ external int SUNAdaptController_EstimateStepTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStepTol).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     SUNAdaptController,
@@ -17553,6 +18899,7 @@ external int SUNAdaptController_EstimateStepTol_MRIHTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStep).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -17574,6 +18921,7 @@ external int SUNAdaptController_EstimateStep_ImExGus(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_EstimateStep).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -17598,9 +18946,11 @@ external int SUNAdaptController_EstimateStep_Soderlind(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_ExpGus).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_ExpGus(SUNContext sunctx);
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNAdaptController, ffi.Pointer<SUNAdaptController>)
 >()
@@ -17609,6 +18959,7 @@ external int SUNAdaptController_GetFastController_MRIHTol(
   ffi.Pointer<SUNAdaptController> Cfast,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNAdaptController, ffi.Pointer<SUNAdaptController>)
 >()
@@ -17622,6 +18973,7 @@ external int SUNAdaptController_GetSlowController_MRIHTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType(SUNAdaptController C);
 
@@ -17629,6 +18981,7 @@ external int SUNAdaptController_GetType(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType_ImExGus(SUNAdaptController C);
 
@@ -17636,6 +18989,7 @@ external int SUNAdaptController_GetType_ImExGus(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType_MRIHTol(SUNAdaptController C);
 
@@ -17643,6 +18997,7 @@ external int SUNAdaptController_GetType_MRIHTol(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_GetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNAdaptController)>()
 external int SUNAdaptController_GetType_Soderlind(SUNAdaptController C);
 
@@ -17653,6 +19008,7 @@ external int SUNAdaptController_GetType_Soderlind(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H0211).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H0211(SUNContext sunctx);
 
@@ -17663,6 +19019,7 @@ external SUNAdaptController SUNAdaptController_H0211(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H0321).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H0321(SUNContext sunctx);
 
@@ -17673,6 +19030,7 @@ external SUNAdaptController SUNAdaptController_H0321(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H211).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H211(SUNContext sunctx);
 
@@ -17683,6 +19041,7 @@ external SUNAdaptController SUNAdaptController_H211(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_H312).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_H312(SUNContext sunctx);
 
@@ -17692,6 +19051,7 @@ external SUNAdaptController SUNAdaptController_H312(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_I).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_I(SUNContext sunctx);
 
@@ -17700,6 +19060,7 @@ external SUNAdaptController SUNAdaptController_I(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_ImExGus).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_ImExGus(SUNContext sunctx);
 
@@ -17710,6 +19071,7 @@ external SUNAdaptController SUNAdaptController_ImExGus(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_ImpGus).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_ImpGus(SUNContext sunctx);
 
@@ -17718,6 +19080,7 @@ external SUNAdaptController SUNAdaptController_ImpGus(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_MRIHTol).
+@meta.RecordUse()
 @ffi.Native<
   SUNAdaptController Function(
     SUNAdaptController,
@@ -17737,6 +19100,7 @@ external SUNAdaptController SUNAdaptController_MRIHTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_NewEmpty).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_NewEmpty(SUNContext sunctx);
 
@@ -17747,6 +19111,7 @@ external SUNAdaptController SUNAdaptController_NewEmpty(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_PI).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_PI(SUNContext sunctx);
 
@@ -17757,6 +19122,7 @@ external SUNAdaptController SUNAdaptController_PI(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_PID).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_PID(SUNContext sunctx);
 
@@ -17765,6 +19131,7 @@ external SUNAdaptController SUNAdaptController_PID(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset(SUNAdaptController C);
 
@@ -17772,6 +19139,7 @@ external int SUNAdaptController_Reset(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset_ImExGus(SUNAdaptController C);
 
@@ -17779,6 +19147,7 @@ external int SUNAdaptController_Reset_ImExGus(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset_MRIHTol(SUNAdaptController C);
 
@@ -17786,6 +19155,7 @@ external int SUNAdaptController_Reset_MRIHTol(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Reset).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_Reset_Soderlind(SUNAdaptController C);
 
@@ -17793,6 +19163,7 @@ external int SUNAdaptController_Reset_Soderlind(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults(SUNAdaptController C);
 
@@ -17800,6 +19171,7 @@ external int SUNAdaptController_SetDefaults(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults_ImExGus(SUNAdaptController C);
 
@@ -17807,6 +19179,7 @@ external int SUNAdaptController_SetDefaults_ImExGus(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults_MRIHTol(SUNAdaptController C);
 
@@ -17814,6 +19187,7 @@ external int SUNAdaptController_SetDefaults_MRIHTol(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetDefaults).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController)>()
 external int SUNAdaptController_SetDefaults_Soderlind(SUNAdaptController C);
 
@@ -17823,6 +19197,7 @@ external int SUNAdaptController_SetDefaults_Soderlind(SUNAdaptController C);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias(SUNAdaptController C, double bias);
 
@@ -17830,6 +19205,7 @@ external int SUNAdaptController_SetErrorBias(SUNAdaptController C, double bias);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias_ImExGus(
   SUNAdaptController C,
@@ -17840,6 +19216,7 @@ external int SUNAdaptController_SetErrorBias_ImExGus(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias_MRIHTol(
   SUNAdaptController C,
@@ -17850,6 +19227,7 @@ external int SUNAdaptController_SetErrorBias_MRIHTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetErrorBias).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetErrorBias_Soderlind(
   SUNAdaptController C,
@@ -17860,6 +19238,7 @@ external int SUNAdaptController_SetErrorBias_Soderlind(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetOptions).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -17884,6 +19263,7 @@ external int SUNAdaptController_SetOptions(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_ExpGus).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_SetParams_ExpGus(
   SUNAdaptController C,
@@ -17897,6 +19277,7 @@ external int SUNAdaptController_SetParams_ExpGus(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_I).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype)>()
 external int SUNAdaptController_SetParams_I(SUNAdaptController C, double k1);
 
@@ -17906,6 +19287,7 @@ external int SUNAdaptController_SetParams_I(SUNAdaptController C, double k1);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_ImExGus).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -17930,6 +19312,7 @@ external int SUNAdaptController_SetParams_ImExGus(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_ImpGus).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_SetParams_ImpGus(
   SUNAdaptController C,
@@ -17944,6 +19327,7 @@ external int SUNAdaptController_SetParams_ImpGus(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_MRIHTol).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype, sunrealtype)
 >()
@@ -17960,6 +19344,7 @@ external int SUNAdaptController_SetParams_MRIHTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_PI).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_SetParams_PI(
   SUNAdaptController C,
@@ -17973,6 +19358,7 @@ external int SUNAdaptController_SetParams_PI(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_PID).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype, sunrealtype)
 >()
@@ -17989,6 +19375,7 @@ external int SUNAdaptController_SetParams_PID(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_SetParams_Soderlind).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -18013,6 +19400,7 @@ external int SUNAdaptController_SetParams_Soderlind(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Soderlind).
+@meta.RecordUse()
 @ffi.Native<SUNAdaptController Function(SUNContext)>()
 external SUNAdaptController SUNAdaptController_Soderlind(SUNContext sunctx);
 
@@ -18022,6 +19410,7 @@ external SUNAdaptController SUNAdaptController_Soderlind(SUNContext sunctx);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -18040,6 +19429,7 @@ external int SUNAdaptController_Space(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -18058,6 +19448,7 @@ external int SUNAdaptController_Space_ImExGus(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     SUNAdaptController,
@@ -18076,6 +19467,7 @@ external int SUNAdaptController_Space_MRIHTol(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_Space).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -18097,6 +19489,7 @@ external int SUNAdaptController_Space_Soderlind(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateH).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_UpdateH(
   SUNAdaptController C,
@@ -18108,6 +19501,7 @@ external int SUNAdaptController_UpdateH(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateH).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_UpdateH_ImExGus(
   SUNAdaptController C,
@@ -18119,6 +19513,7 @@ external int SUNAdaptController_UpdateH_ImExGus(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateH).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdaptController, sunrealtype, sunrealtype)>()
 external int SUNAdaptController_UpdateH_Soderlind(
   SUNAdaptController C,
@@ -18136,6 +19531,7 @@ external int SUNAdaptController_UpdateH_Soderlind(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateMRIHTol).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdaptController,
@@ -18157,6 +19553,7 @@ external int SUNAdaptController_UpdateMRIHTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadaptcontroller/SUNAdaptController_links.html#c.SUNAdaptController_UpdateMRIHTol).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     SUNAdaptController,
@@ -18179,6 +19576,7 @@ external int SUNAdaptController_UpdateMRIHTol_MRIHTol(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_Create_Fixed).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.UnsignedInt,
@@ -18204,11 +19602,13 @@ external int SUNAdjointCheckpointScheme_Create_Fixed(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNAdjointCheckpointScheme>)>()
 external int SUNAdjointCheckpointScheme_Destroy(
   ffi.Pointer<SUNAdjointCheckpointScheme> arg0,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNAdjointCheckpointScheme>)>()
 external int SUNAdjointCheckpointScheme_Destroy_Fixed(
   ffi.Pointer<SUNAdjointCheckpointScheme> check_scheme_ptr,
@@ -18220,12 +19620,14 @@ external int SUNAdjointCheckpointScheme_Destroy_Fixed(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_EnableDense).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdjointCheckpointScheme, ffi.Int)>()
 external int SUNAdjointCheckpointScheme_EnableDense(
   SUNAdjointCheckpointScheme check_scheme,
   int on_or_off,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdjointCheckpointScheme, ffi.Int)>()
 external int SUNAdjointCheckpointScheme_EnableDense_Fixed(
   SUNAdjointCheckpointScheme check_scheme,
@@ -18237,6 +19639,7 @@ external int SUNAdjointCheckpointScheme_EnableDense_Fixed(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_GetContent).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18252,6 +19655,7 @@ external int SUNAdjointCheckpointScheme_GetContent(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_InsertVector).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18269,6 +19673,7 @@ external int SUNAdjointCheckpointScheme_InsertVector(
   N_Vector state,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18290,6 +19695,7 @@ external int SUNAdjointCheckpointScheme_InsertVector_Fixed(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_LoadVector).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18309,6 +19715,7 @@ external int SUNAdjointCheckpointScheme_LoadVector(
   ffi.Pointer<sunrealtype> tout,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18332,6 +19739,7 @@ external int SUNAdjointCheckpointScheme_LoadVector_Fixed(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_NeedsSaving).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18349,6 +19757,7 @@ external int SUNAdjointCheckpointScheme_NeedsSaving(
   ffi.Pointer<ffi.Int> yes_or_no,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18370,6 +19779,7 @@ external int SUNAdjointCheckpointScheme_NeedsSaving_Fixed(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_NewEmpty).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNContext, ffi.Pointer<SUNAdjointCheckpointScheme>)
 >()
@@ -18383,6 +19793,7 @@ external int SUNAdjointCheckpointScheme_NewEmpty(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetContent).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNAdjointCheckpointScheme, ffi.Pointer<ffi.Void>)
 >()
@@ -18396,6 +19807,7 @@ external int SUNAdjointCheckpointScheme_SetContent(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetDestroyFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18412,6 +19824,7 @@ external int SUNAdjointCheckpointScheme_SetDestroyFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetEnableDenseFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18428,6 +19841,7 @@ external int SUNAdjointCheckpointScheme_SetEnableDenseFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetInsertVectorFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18444,6 +19858,7 @@ external int SUNAdjointCheckpointScheme_SetInsertVectorFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetLoadVectorFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18460,6 +19875,7 @@ external int SUNAdjointCheckpointScheme_SetLoadVectorFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointCheckpointScheme_SetNeedsSavingFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointCheckpointScheme,
@@ -18475,6 +19891,7 @@ external int SUNAdjointCheckpointScheme_SetNeedsSavingFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_Create).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -18502,6 +19919,7 @@ external int SUNAdjointStepper_Create(
   ffi.Pointer<SUNAdjointStepper> adj_stepper,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNAdjointStepper>)>()
 external int SUNAdjointStepper_Destroy(ffi.Pointer<SUNAdjointStepper> arg0);
 
@@ -18509,6 +19927,7 @@ external int SUNAdjointStepper_Destroy(ffi.Pointer<SUNAdjointStepper> arg0);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_Evolve).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -18529,6 +19948,7 @@ external int SUNAdjointStepper_Evolve(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_GetNumRecompute).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNAdjointStepper, ffi.Pointer<suncountertype>)
 >()
@@ -18541,6 +19961,7 @@ external int SUNAdjointStepper_GetNumRecompute(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_GetNumSteps).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNAdjointStepper, ffi.Pointer<suncountertype>)
 >()
@@ -18553,6 +19974,7 @@ external int SUNAdjointStepper_GetNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_OneStep).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -18572,6 +19994,7 @@ external int SUNAdjointStepper_OneStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_ReInit).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -18594,6 +20017,7 @@ external int SUNAdjointStepper_ReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_RecomputeFwd).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNAdjointStepper,
@@ -18615,6 +20039,7 @@ external int SUNAdjointStepper_RecomputeFwd(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunadjoint/SUNAdjoint_links.html#c.SUNAdjointStepper_SetUserData).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNAdjointStepper, ffi.Pointer<ffi.Void>)>()
 external int SUNAdjointStepper_SetUserData(
   SUNAdjointStepper arg0,
@@ -18629,6 +20054,7 @@ external int SUNAdjointStepper_SetUserData(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix).
+@meta.RecordUse()
 @ffi.Native<
   SUNMatrix Function(sunindextype, sunindextype, sunindextype, SUNContext)
 >()
@@ -18641,6 +20067,7 @@ external SUNMatrix SUNBandMatrix(int N, int mu, int ml, SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrixStorage).
+@meta.RecordUse()
 @ffi.Native<
   SUNMatrix Function(
     sunindextype,
@@ -18662,6 +20089,7 @@ external SUNMatrix SUNBandMatrixStorage(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Cols).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Pointer<sunrealtype>> Function(SUNMatrix)>()
 external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNBandMatrix_Cols(SUNMatrix A);
 
@@ -18671,6 +20099,7 @@ external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNBandMatrix_Cols(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Column).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix, sunindextype)>()
 external ffi.Pointer<sunrealtype> SUNBandMatrix_Column(SUNMatrix A, int j);
 
@@ -18678,6 +20107,7 @@ external ffi.Pointer<sunrealtype> SUNBandMatrix_Column(SUNMatrix A, int j);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Columns).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_Columns(SUNMatrix A);
 
@@ -18686,6 +20116,7 @@ external int SUNBandMatrix_Columns(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Data).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix)>()
 external ffi.Pointer<sunrealtype> SUNBandMatrix_Data(SUNMatrix A);
 
@@ -18694,6 +20125,7 @@ external ffi.Pointer<sunrealtype> SUNBandMatrix_Data(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_LData).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_LData(SUNMatrix A);
 
@@ -18702,6 +20134,7 @@ external int SUNBandMatrix_LData(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_LDim).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_LDim(SUNMatrix A);
 
@@ -18709,6 +20142,7 @@ external int SUNBandMatrix_LDim(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_LowerBandwidth).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_LowerBandwidth(SUNMatrix A);
 
@@ -18716,6 +20150,7 @@ external int SUNBandMatrix_LowerBandwidth(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_Rows).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_Rows(SUNMatrix A);
 
@@ -18724,6 +20159,7 @@ external int SUNBandMatrix_Rows(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_StoredUpperBandwidth).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_StoredUpperBandwidth(SUNMatrix A);
 
@@ -18731,9 +20167,11 @@ external int SUNBandMatrix_StoredUpperBandwidth(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNBandMatrix_UpperBandwidth).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNBandMatrix_UpperBandwidth(SUNMatrix A);
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -18761,6 +20199,7 @@ external int SUNClassicalGS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_ClearErrHandlers).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_ClearErrHandlers(SUNContext sunctx);
 
@@ -18769,6 +20208,7 @@ external int SUNContext_ClearErrHandlers(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_Create).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNComm, ffi.Pointer<SUNContext>)>()
 external int SUNContext_Create(int comm, ffi.Pointer<SUNContext> sunctx_out);
 
@@ -18776,6 +20216,7 @@ external int SUNContext_Create(int comm, ffi.Pointer<SUNContext> sunctx_out);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_Free).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNContext>)>()
 external int SUNContext_Free(ffi.Pointer<SUNContext> ctx);
 
@@ -18784,6 +20225,7 @@ external int SUNContext_Free(ffi.Pointer<SUNContext> ctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_GetLastError).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_GetLastError(SUNContext sunctx);
 
@@ -18791,6 +20233,7 @@ external int SUNContext_GetLastError(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_GetLogger).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext, ffi.Pointer<SUNLogger>)>()
 external int SUNContext_GetLogger(
   SUNContext sunctx,
@@ -18801,6 +20244,7 @@ external int SUNContext_GetLogger(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_GetProfiler).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext, ffi.Pointer<SUNProfiler>)>()
 external int SUNContext_GetProfiler(
   SUNContext sunctx,
@@ -18812,6 +20256,7 @@ external int SUNContext_GetProfiler(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_PeekLastError).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_PeekLastError(SUNContext sunctx);
 
@@ -18819,6 +20264,7 @@ external int SUNContext_PeekLastError(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_PopErrHandler).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext)>()
 external int SUNContext_PopErrHandler(SUNContext sunctx);
 
@@ -18827,6 +20273,7 @@ external int SUNContext_PopErrHandler(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_PushErrHandler).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNContext, SUNErrHandlerFn, ffi.Pointer<ffi.Void>)
 >()
@@ -18840,6 +20287,7 @@ external int SUNContext_PushErrHandler(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_SetLogger).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext, SUNLogger)>()
 external int SUNContext_SetLogger(SUNContext sunctx, SUNLogger logger);
 
@@ -18847,6 +20295,7 @@ external int SUNContext_SetLogger(SUNContext sunctx, SUNLogger logger);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/SUNContext_link.html#c.SUNContext_SetProfiler).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext, SUNProfiler)>()
 external int SUNContext_SetProfiler(SUNContext sunctx, SUNProfiler profiler);
 
@@ -18854,6 +20303,7 @@ external int SUNContext_SetProfiler(SUNContext sunctx, SUNProfiler profiler);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/version_information_link.html#c.SUNDIALSGetVersion).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<ffi.Char>, ffi.Int)>()
 external int SUNDIALSGetVersion(ffi.Pointer<ffi.Char> version, int len);
 
@@ -18862,6 +20312,7 @@ external int SUNDIALSGetVersion(ffi.Pointer<ffi.Char> version, int len);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/version_information_link.html#c.SUNDIALSGetVersionNumber).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<ffi.Int>,
@@ -18885,6 +20336,7 @@ external int SUNDIALSGetVersionNumber(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(sunindextype, sunindextype, SUNContext)>()
 external SUNMatrix SUNDenseMatrix(int M, int N, SUNContext sunctx);
 
@@ -18892,6 +20344,7 @@ external SUNMatrix SUNDenseMatrix(int M, int N, SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Cols).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Pointer<sunrealtype>> Function(SUNMatrix)>()
 external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNDenseMatrix_Cols(SUNMatrix A);
 
@@ -18901,6 +20354,7 @@ external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNDenseMatrix_Cols(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Column).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix, sunindextype)>()
 external ffi.Pointer<sunrealtype> SUNDenseMatrix_Column(SUNMatrix A, int j);
 
@@ -18908,6 +20362,7 @@ external ffi.Pointer<sunrealtype> SUNDenseMatrix_Column(SUNMatrix A, int j);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Columns).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNDenseMatrix_Columns(SUNMatrix A);
 
@@ -18915,6 +20370,7 @@ external int SUNDenseMatrix_Columns(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Data).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix)>()
 external ffi.Pointer<sunrealtype> SUNDenseMatrix_Data(SUNMatrix A);
 
@@ -18923,6 +20379,7 @@ external ffi.Pointer<sunrealtype> SUNDenseMatrix_Data(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_LData).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNDenseMatrix_LData(SUNMatrix A);
 
@@ -18930,12 +20387,15 @@ external int SUNDenseMatrix_LData(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNDenseMatrix_Rows).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNDenseMatrix_Rows(SUNMatrix A);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<DlsMat>)>()
 external void SUNDlsMat_AddIdentity(ffi.Pointer<DlsMat> A);
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<DlsMat>,
@@ -18951,6 +20411,7 @@ external void SUNDlsMat_BandCopy(
   int copyml,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   sunindextype Function(ffi.Pointer<DlsMat>, ffi.Pointer<sunindextype>)
 >()
@@ -18959,6 +20420,7 @@ external int SUNDlsMat_BandGBTRF(
   ffi.Pointer<sunindextype> p,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<DlsMat>,
@@ -18972,6 +20434,7 @@ external void SUNDlsMat_BandGBTRS(
   ffi.Pointer<sunrealtype> b,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<DlsMat>,
@@ -18985,9 +20448,11 @@ external void SUNDlsMat_BandMatvec(
   ffi.Pointer<sunrealtype> y,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<DlsMat>, ffi.Pointer<DlsMat>)>()
 external void SUNDlsMat_DenseCopy(ffi.Pointer<DlsMat> A, ffi.Pointer<DlsMat> B);
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<DlsMat>,
@@ -19001,6 +20466,7 @@ external int SUNDlsMat_DenseGEQRF(
   ffi.Pointer<sunrealtype> wrk,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   sunindextype Function(ffi.Pointer<DlsMat>, ffi.Pointer<sunindextype>)
 >()
@@ -19009,6 +20475,7 @@ external int SUNDlsMat_DenseGETRF(
   ffi.Pointer<sunindextype> p,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<DlsMat>,
@@ -19022,6 +20489,7 @@ external void SUNDlsMat_DenseGETRS(
   ffi.Pointer<sunrealtype> b,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<DlsMat>,
@@ -19035,6 +20503,7 @@ external void SUNDlsMat_DenseMatvec(
   ffi.Pointer<sunrealtype> y,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<DlsMat>,
@@ -19052,24 +20521,30 @@ external int SUNDlsMat_DenseORMQR(
   ffi.Pointer<sunrealtype> wrk,
 );
 
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(ffi.Pointer<DlsMat>)>()
 external int SUNDlsMat_DensePOTRF(ffi.Pointer<DlsMat> A);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<DlsMat>, ffi.Pointer<sunrealtype>)>()
 external void SUNDlsMat_DensePOTRS(
   ffi.Pointer<DlsMat> A,
   ffi.Pointer<sunrealtype> b,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(sunrealtype, ffi.Pointer<DlsMat>)>()
 external void SUNDlsMat_DenseScale(double c, ffi.Pointer<DlsMat> A);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void SUNDlsMat_DestroyArray(ffi.Pointer<ffi.Void> p);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<DlsMat>)>()
 external void SUNDlsMat_DestroyMat(ffi.Pointer<DlsMat> A);
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<DlsMat> Function(
     sunindextype,
@@ -19085,21 +20560,27 @@ external ffi.Pointer<DlsMat> SUNDlsMat_NewBandMat(
   int smu,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<DlsMat> Function(sunindextype, sunindextype)>()
 external ffi.Pointer<DlsMat> SUNDlsMat_NewDenseMat(int M, int N);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunindextype> Function(sunindextype)>()
 external ffi.Pointer<sunindextype> SUNDlsMat_NewIndexArray(int N);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Int> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Int> SUNDlsMat_NewIntArray(int N);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(sunindextype)>()
 external ffi.Pointer<sunrealtype> SUNDlsMat_NewRealArray(int N);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<DlsMat>)>()
 external void SUNDlsMat_SetToZero(ffi.Pointer<DlsMat> A);
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19121,6 +20602,7 @@ external void SUNDlsMat_bandCopy(
   int copyml,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   sunindextype Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19140,6 +20622,7 @@ external int SUNDlsMat_bandGBTRF(
   ffi.Pointer<sunindextype> p,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19159,6 +20642,7 @@ external void SUNDlsMat_bandGBTRS(
   ffi.Pointer<sunrealtype> b,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19180,6 +20664,7 @@ external void SUNDlsMat_bandMatvec(
   int smu,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     sunrealtype,
@@ -19199,6 +20684,7 @@ external void SUNDlsMat_bandScale(
   int smu,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(ffi.Pointer<ffi.Pointer<sunrealtype>>, sunindextype)
 >()
@@ -19207,6 +20693,7 @@ external void SUNDlsMat_denseAddIdentity(
   int n,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19222,6 +20709,7 @@ external void SUNDlsMat_denseCopy(
   int n,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19239,6 +20727,7 @@ external int SUNDlsMat_denseGEQRF(
   ffi.Pointer<sunrealtype> wrk,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   sunindextype Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19254,6 +20743,7 @@ external int SUNDlsMat_denseGETRF(
   ffi.Pointer<sunindextype> p,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19269,6 +20759,7 @@ external void SUNDlsMat_denseGETRS(
   ffi.Pointer<sunrealtype> b,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19286,6 +20777,7 @@ external void SUNDlsMat_denseMatvec(
   int n,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19307,6 +20799,7 @@ external int SUNDlsMat_denseORMQR(
   ffi.Pointer<sunrealtype> wrk,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   sunindextype Function(ffi.Pointer<ffi.Pointer<sunrealtype>>, sunindextype)
 >()
@@ -19315,6 +20808,7 @@ external int SUNDlsMat_densePOTRF(
   int m,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Pointer<ffi.Pointer<sunrealtype>>,
@@ -19328,6 +20822,7 @@ external void SUNDlsMat_densePOTRS(
   ffi.Pointer<sunrealtype> b,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     sunrealtype,
@@ -19343,12 +20838,15 @@ external void SUNDlsMat_denseScale(
   int n,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void SUNDlsMat_destroyArray(ffi.Pointer<ffi.Void> v);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Pointer<sunrealtype>>)>()
 external void SUNDlsMat_destroyMat(ffi.Pointer<ffi.Pointer<sunrealtype>> a);
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Pointer<sunrealtype>> Function(
     sunindextype,
@@ -19362,6 +20860,7 @@ external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNDlsMat_newBandMat(
   int ml,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Pointer<sunrealtype>> Function(sunindextype, sunindextype)
 >()
@@ -19370,12 +20869,15 @@ external ffi.Pointer<ffi.Pointer<sunrealtype>> SUNDlsMat_newDenseMat(
   int n,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunindextype> Function(sunindextype)>()
 external ffi.Pointer<sunindextype> SUNDlsMat_newIndexArray(int n);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Int> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Int> SUNDlsMat_newIntArray(int n);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(sunindextype)>()
 external ffi.Pointer<sunrealtype> SUNDlsMat_newRealArray(int m);
 
@@ -19383,6 +20885,7 @@ external ffi.Pointer<sunrealtype> SUNDlsMat_newRealArray(int m);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNDomEigEstimator>)>()
 external int SUNDomEigEstimator_Destroy(ffi.Pointer<SUNDomEigEstimator> DEEptr);
 
@@ -19390,6 +20893,7 @@ external int SUNDomEigEstimator_Destroy(ffi.Pointer<SUNDomEigEstimator> DEEptr);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNDomEigEstimator>)>()
 external int SUNDomEigEstimator_Destroy_Power(
   ffi.Pointer<SUNDomEigEstimator> DEEptr,
@@ -19401,6 +20905,7 @@ external int SUNDomEigEstimator_Destroy_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Estimate).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNDomEigEstimator,
@@ -19418,6 +20923,7 @@ external int SUNDomEigEstimator_Estimate(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Estimate).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNDomEigEstimator,
@@ -19439,6 +20945,7 @@ external int SUNDomEigEstimator_Estimate_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_FreeEmpty).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNDomEigEstimator)>()
 external void SUNDomEigEstimator_FreeEmpty(SUNDomEigEstimator DEE);
 
@@ -19447,6 +20954,7 @@ external void SUNDomEigEstimator_FreeEmpty(SUNDomEigEstimator DEE);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumATimesCalls).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumATimesCalls(
   SUNDomEigEstimator DEE,
@@ -19457,6 +20965,7 @@ external int SUNDomEigEstimator_GetNumATimesCalls(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumATimesCalls).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumATimesCalls_Power(
   SUNDomEigEstimator DEE,
@@ -19468,6 +20977,7 @@ external int SUNDomEigEstimator_GetNumATimesCalls_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumIters(
   SUNDomEigEstimator DEE,
@@ -19478,6 +20988,7 @@ external int SUNDomEigEstimator_GetNumIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumIters_Power(
   SUNDomEigEstimator DEE,
@@ -19489,6 +21000,7 @@ external int SUNDomEigEstimator_GetNumIters_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumRhsEvals(
   SUNDomEigEstimator DEE,
@@ -19499,6 +21011,7 @@ external int SUNDomEigEstimator_GetNumRhsEvals(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetNumRhsEvals).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Long>)>()
 external int SUNDomEigEstimator_GetNumRhsEvals_Power(
   SUNDomEigEstimator DEE,
@@ -19510,6 +21023,7 @@ external int SUNDomEigEstimator_GetNumRhsEvals_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetRes).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<sunrealtype>)>()
 external int SUNDomEigEstimator_GetRes(
   SUNDomEigEstimator DEE,
@@ -19520,6 +21034,7 @@ external int SUNDomEigEstimator_GetRes(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_GetRes).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<sunrealtype>)>()
 external int SUNDomEigEstimator_GetRes_Power(
   SUNDomEigEstimator DEE,
@@ -19531,6 +21046,7 @@ external int SUNDomEigEstimator_GetRes_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Initialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator)>()
 external int SUNDomEigEstimator_Initialize(SUNDomEigEstimator DEE);
 
@@ -19538,6 +21054,7 @@ external int SUNDomEigEstimator_Initialize(SUNDomEigEstimator DEE);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Initialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator)>()
 external int SUNDomEigEstimator_Initialize_Power(SUNDomEigEstimator DEE);
 
@@ -19547,6 +21064,7 @@ external int SUNDomEigEstimator_Initialize_Power(SUNDomEigEstimator DEE);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_NewEmpty).
+@meta.RecordUse()
 @ffi.Native<SUNDomEigEstimator Function(SUNContext)>()
 external SUNDomEigEstimator SUNDomEigEstimator_NewEmpty(SUNContext sunctx);
 
@@ -19555,6 +21073,7 @@ external SUNDomEigEstimator SUNDomEigEstimator_NewEmpty(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_Power).
+@meta.RecordUse()
 @ffi.Native<
   SUNDomEigEstimator Function(N_Vector, ffi.Long, sunrealtype, SUNContext)
 >()
@@ -19571,6 +21090,7 @@ external SUNDomEigEstimator SUNDomEigEstimator_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -19584,6 +21104,7 @@ external int SUNDomEigEstimator_SetATimes(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -19597,6 +21118,7 @@ external int SUNDomEigEstimator_SetATimes_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetInitialGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, N_Vector)>()
 external int SUNDomEigEstimator_SetInitialGuess(
   SUNDomEigEstimator DEE,
@@ -19607,6 +21129,7 @@ external int SUNDomEigEstimator_SetInitialGuess(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetInitialGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, N_Vector)>()
 external int SUNDomEigEstimator_SetInitialGuess_Power(
   SUNDomEigEstimator DEE,
@@ -19619,6 +21142,7 @@ external int SUNDomEigEstimator_SetInitialGuess_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetIsReal_Power).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Int)>()
 external int SUNDomEigEstimator_SetIsReal_Power(
   SUNDomEigEstimator DEE,
@@ -19629,6 +21153,7 @@ external int SUNDomEigEstimator_SetIsReal_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetMaxIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Long)>()
 external int SUNDomEigEstimator_SetMaxIters(
   SUNDomEigEstimator DEE,
@@ -19639,6 +21164,7 @@ external int SUNDomEigEstimator_SetMaxIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetMaxIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Long)>()
 external int SUNDomEigEstimator_SetMaxIters_Power(
   SUNDomEigEstimator DEE,
@@ -19651,6 +21177,7 @@ external int SUNDomEigEstimator_SetMaxIters_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetNumPreprocessIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Int)>()
 external int SUNDomEigEstimator_SetNumPreprocessIters(
   SUNDomEigEstimator DEE,
@@ -19661,6 +21188,7 @@ external int SUNDomEigEstimator_SetNumPreprocessIters(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetNumPreprocessIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, ffi.Int)>()
 external int SUNDomEigEstimator_SetNumPreprocessIters_Power(
   SUNDomEigEstimator DEE,
@@ -19671,6 +21199,7 @@ external int SUNDomEigEstimator_SetNumPreprocessIters_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetOptions).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNDomEigEstimator,
@@ -19692,6 +21221,7 @@ external int SUNDomEigEstimator_SetOptions(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRelTol).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype)>()
 external int SUNDomEigEstimator_SetRelTol(SUNDomEigEstimator DEE, double tol);
 
@@ -19699,6 +21229,7 @@ external int SUNDomEigEstimator_SetRelTol(SUNDomEigEstimator DEE, double tol);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRelTol_Power).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype)>()
 external int SUNDomEigEstimator_SetRelTol_Power(
   SUNDomEigEstimator DEE,
@@ -19714,6 +21245,7 @@ external int SUNDomEigEstimator_SetRelTol_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhs).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNRhsFn)
 >()
@@ -19728,6 +21260,7 @@ external int SUNDomEigEstimator_SetRhs(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhsLinearizationPoint).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype, N_Vector)>()
 external int SUNDomEigEstimator_SetRhsLinearizationPoint(
   SUNDomEigEstimator DEE,
@@ -19739,6 +21272,7 @@ external int SUNDomEigEstimator_SetRhsLinearizationPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhsLinearizationPoint).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNDomEigEstimator, sunrealtype, N_Vector)>()
 external int SUNDomEigEstimator_SetRhsLinearizationPoint_Power(
   SUNDomEigEstimator DEE,
@@ -19750,6 +21284,7 @@ external int SUNDomEigEstimator_SetRhsLinearizationPoint_Power(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundomeigest/SUNDomEigEst_links.html#c.SUNDomEigEstimator_SetRhs).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNDomEigEstimator, ffi.Pointer<ffi.Void>, SUNRhsFn)
 >()
@@ -19759,6 +21294,7 @@ external int SUNDomEigEstimator_SetRhs_Power(
   SUNRhsFn RHSfn,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNErrHandlerFn,
@@ -19772,6 +21308,7 @@ external int SUNErrHandler_Create(
   ffi.Pointer<SUNErrHandler> eh_out,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<SUNErrHandler>)>()
 external void SUNErrHandler_Destroy(ffi.Pointer<SUNErrHandler> eh);
 
@@ -19779,9 +21316,11 @@ external void SUNErrHandler_Destroy(ffi.Pointer<SUNErrHandler> eh);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNGetErrMsg).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(SUNErrCode)>()
 external ffi.Pointer<ffi.Char> SUNGetErrMsg(int code);
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Int,
@@ -19799,6 +21338,7 @@ external void SUNGlobalFallbackErrHandler(
   int code,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(ffi.Int, ffi.Int)>()
 external int SUNIpowerI(int base, int exponent);
 
@@ -19806,6 +21346,7 @@ external int SUNIpowerI(int base, int exponent);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree(SUNLinearSolver S);
 
@@ -19817,6 +21358,7 @@ external int SUNLinSolFree(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFreeEmpty).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNLinearSolver)>()
 external void SUNLinSolFreeEmpty(SUNLinearSolver S);
 
@@ -19824,6 +21366,7 @@ external void SUNLinSolFreeEmpty(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_Band(SUNLinearSolver S);
 
@@ -19831,6 +21374,7 @@ external int SUNLinSolFree_Band(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_Dense(SUNLinearSolver S);
 
@@ -19838,6 +21382,7 @@ external int SUNLinSolFree_Dense(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_PCG(SUNLinearSolver S);
 
@@ -19845,6 +21390,7 @@ external int SUNLinSolFree_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPBCGS(SUNLinearSolver S);
 
@@ -19852,6 +21398,7 @@ external int SUNLinSolFree_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPFGMR(SUNLinearSolver S);
 
@@ -19859,6 +21406,7 @@ external int SUNLinSolFree_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPGMR(SUNLinearSolver S);
 
@@ -19866,6 +21414,7 @@ external int SUNLinSolFree_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolFree_SPTFQMR(SUNLinearSolver S);
 
@@ -19874,6 +21423,7 @@ external int SUNLinSolFree_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID(SUNLinearSolver S);
 
@@ -19881,6 +21431,7 @@ external int SUNLinSolGetID(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_Band(SUNLinearSolver S);
 
@@ -19888,6 +21439,7 @@ external int SUNLinSolGetID_Band(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_Dense(SUNLinearSolver S);
 
@@ -19895,6 +21447,7 @@ external int SUNLinSolGetID_Dense(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_PCG(SUNLinearSolver S);
 
@@ -19902,6 +21455,7 @@ external int SUNLinSolGetID_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPBCGS(SUNLinearSolver S);
 
@@ -19909,6 +21463,7 @@ external int SUNLinSolGetID_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPFGMR(SUNLinearSolver S);
 
@@ -19916,6 +21471,7 @@ external int SUNLinSolGetID_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPGMR(SUNLinearSolver S);
 
@@ -19923,6 +21479,7 @@ external int SUNLinSolGetID_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetID_SPTFQMR(SUNLinearSolver S);
 
@@ -19930,6 +21487,7 @@ external int SUNLinSolGetID_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType(SUNLinearSolver S);
 
@@ -19937,6 +21495,7 @@ external int SUNLinSolGetType(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_Band(SUNLinearSolver S);
 
@@ -19944,6 +21503,7 @@ external int SUNLinSolGetType_Band(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_Dense(SUNLinearSolver S);
 
@@ -19951,6 +21511,7 @@ external int SUNLinSolGetType_Dense(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_PCG(SUNLinearSolver S);
 
@@ -19958,6 +21519,7 @@ external int SUNLinSolGetType_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPBCGS(SUNLinearSolver S);
 
@@ -19965,6 +21527,7 @@ external int SUNLinSolGetType_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPFGMR(SUNLinearSolver S);
 
@@ -19972,6 +21535,7 @@ external int SUNLinSolGetType_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPGMR(SUNLinearSolver S);
 
@@ -19979,6 +21543,7 @@ external int SUNLinSolGetType_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNLinearSolver)>()
 external int SUNLinSolGetType_SPTFQMR(SUNLinearSolver S);
 
@@ -19987,6 +21552,7 @@ external int SUNLinSolGetType_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize(SUNLinearSolver S);
 
@@ -19994,6 +21560,7 @@ external int SUNLinSolInitialize(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_Band(SUNLinearSolver S);
 
@@ -20001,6 +21568,7 @@ external int SUNLinSolInitialize_Band(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_Dense(SUNLinearSolver S);
 
@@ -20008,6 +21576,7 @@ external int SUNLinSolInitialize_Dense(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_PCG(SUNLinearSolver S);
 
@@ -20015,6 +21584,7 @@ external int SUNLinSolInitialize_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPBCGS(SUNLinearSolver S);
 
@@ -20022,6 +21592,7 @@ external int SUNLinSolInitialize_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPFGMR(SUNLinearSolver S);
 
@@ -20029,6 +21600,7 @@ external int SUNLinSolInitialize_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPGMR(SUNLinearSolver S);
 
@@ -20036,6 +21608,7 @@ external int SUNLinSolInitialize_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver)>()
 external int SUNLinSolInitialize_SPTFQMR(SUNLinearSolver S);
 
@@ -20046,6 +21619,7 @@ external int SUNLinSolInitialize_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag(SUNLinearSolver S);
 
@@ -20053,6 +21627,7 @@ external int SUNLinSolLastFlag(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_Band(SUNLinearSolver S);
 
@@ -20060,6 +21635,7 @@ external int SUNLinSolLastFlag_Band(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_Dense(SUNLinearSolver S);
 
@@ -20067,6 +21643,7 @@ external int SUNLinSolLastFlag_Dense(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_PCG(SUNLinearSolver S);
 
@@ -20074,6 +21651,7 @@ external int SUNLinSolLastFlag_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPBCGS(SUNLinearSolver S);
 
@@ -20081,6 +21659,7 @@ external int SUNLinSolLastFlag_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPFGMR(SUNLinearSolver S);
 
@@ -20088,6 +21667,7 @@ external int SUNLinSolLastFlag_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPGMR(SUNLinearSolver S);
 
@@ -20095,6 +21675,7 @@ external int SUNLinSolLastFlag_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolLastFlag).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNLinearSolver)>()
 external int SUNLinSolLastFlag_SPTFQMR(SUNLinearSolver S);
 
@@ -20104,6 +21685,7 @@ external int SUNLinSolLastFlag_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNewEmpty).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(SUNContext)>()
 external SUNLinearSolver SUNLinSolNewEmpty(SUNContext sunctx);
 
@@ -20112,6 +21694,7 @@ external SUNLinearSolver SUNLinSolNewEmpty(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters(SUNLinearSolver S);
 
@@ -20119,6 +21702,7 @@ external int SUNLinSolNumIters(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_PCG(SUNLinearSolver S);
 
@@ -20126,6 +21710,7 @@ external int SUNLinSolNumIters_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPBCGS(SUNLinearSolver S);
 
@@ -20133,6 +21718,7 @@ external int SUNLinSolNumIters_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPFGMR(SUNLinearSolver S);
 
@@ -20140,6 +21726,7 @@ external int SUNLinSolNumIters_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPGMR(SUNLinearSolver S);
 
@@ -20147,6 +21734,7 @@ external int SUNLinSolNumIters_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolNumIters).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver)>()
 external int SUNLinSolNumIters_SPTFQMR(SUNLinearSolver S);
 
@@ -20155,6 +21743,7 @@ external int SUNLinSolNumIters_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm(SUNLinearSolver S);
 
@@ -20162,6 +21751,7 @@ external double SUNLinSolResNorm(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_PCG(SUNLinearSolver S);
 
@@ -20169,6 +21759,7 @@ external double SUNLinSolResNorm_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPBCGS(SUNLinearSolver S);
 
@@ -20176,6 +21767,7 @@ external double SUNLinSolResNorm_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPFGMR(SUNLinearSolver S);
 
@@ -20183,6 +21775,7 @@ external double SUNLinSolResNorm_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPGMR(SUNLinearSolver S);
 
@@ -20190,6 +21783,7 @@ external double SUNLinSolResNorm_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResNorm).
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(SUNLinearSolver)>()
 external double SUNLinSolResNorm_SPTFQMR(SUNLinearSolver S);
 
@@ -20202,6 +21796,7 @@ external double SUNLinSolResNorm_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid(SUNLinearSolver S);
 
@@ -20209,6 +21804,7 @@ external N_Vector SUNLinSolResid(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_PCG(SUNLinearSolver S);
 
@@ -20216,6 +21812,7 @@ external N_Vector SUNLinSolResid_PCG(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPBCGS(SUNLinearSolver S);
 
@@ -20223,6 +21820,7 @@ external N_Vector SUNLinSolResid_SPBCGS(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPFGMR(SUNLinearSolver S);
 
@@ -20230,6 +21828,7 @@ external N_Vector SUNLinSolResid_SPFGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPGMR(SUNLinearSolver S);
 
@@ -20237,6 +21836,7 @@ external N_Vector SUNLinSolResid_SPGMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolResid).
+@meta.RecordUse()
 @ffi.Native<N_Vector Function(SUNLinearSolver)>()
 external N_Vector SUNLinSolResid_SPTFQMR(SUNLinearSolver S);
 
@@ -20244,6 +21844,7 @@ external N_Vector SUNLinSolResid_SPTFQMR(SUNLinearSolver S);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -20257,6 +21858,7 @@ external int SUNLinSolSetATimes(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -20270,6 +21872,7 @@ external int SUNLinSolSetATimes_PCG(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -20283,6 +21886,7 @@ external int SUNLinSolSetATimes_SPBCGS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -20296,6 +21900,7 @@ external int SUNLinSolSetATimes_SPFGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -20309,6 +21914,7 @@ external int SUNLinSolSetATimes_SPGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetATimes).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNLinearSolver, ffi.Pointer<ffi.Void>, SUNATimesFn)
 >()
@@ -20323,6 +21929,7 @@ external int SUNLinSolSetATimes_SPTFQMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetOptions).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20348,6 +21955,7 @@ external int SUNLinSolSetOptions(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20367,6 +21975,7 @@ external int SUNLinSolSetPreconditioner(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20386,6 +21995,7 @@ external int SUNLinSolSetPreconditioner_PCG(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20405,6 +22015,7 @@ external int SUNLinSolSetPreconditioner_SPBCGS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20424,6 +22035,7 @@ external int SUNLinSolSetPreconditioner_SPFGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20443,6 +22055,7 @@ external int SUNLinSolSetPreconditioner_SPGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetPreconditioner).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20467,6 +22080,7 @@ external int SUNLinSolSetPreconditioner_SPTFQMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors(
   SUNLinearSolver S,
@@ -20478,6 +22092,7 @@ external int SUNLinSolSetScalingVectors(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_PCG(
   SUNLinearSolver S,
@@ -20489,6 +22104,7 @@ external int SUNLinSolSetScalingVectors_PCG(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPBCGS(
   SUNLinearSolver S,
@@ -20500,6 +22116,7 @@ external int SUNLinSolSetScalingVectors_SPBCGS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPFGMR(
   SUNLinearSolver S,
@@ -20511,6 +22128,7 @@ external int SUNLinSolSetScalingVectors_SPFGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPGMR(
   SUNLinearSolver S,
@@ -20522,6 +22140,7 @@ external int SUNLinSolSetScalingVectors_SPGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetScalingVectors).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, N_Vector, N_Vector)>()
 external int SUNLinSolSetScalingVectors_SPTFQMR(
   SUNLinearSolver S,
@@ -20535,6 +22154,7 @@ external int SUNLinSolSetScalingVectors_SPTFQMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess(SUNLinearSolver S, int onoff);
 
@@ -20542,6 +22162,7 @@ external int SUNLinSolSetZeroGuess(SUNLinearSolver S, int onoff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_PCG(SUNLinearSolver S, int onoff);
 
@@ -20549,6 +22170,7 @@ external int SUNLinSolSetZeroGuess_PCG(SUNLinearSolver S, int onoff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPBCGS(SUNLinearSolver S, int onoff);
 
@@ -20556,6 +22178,7 @@ external int SUNLinSolSetZeroGuess_SPBCGS(SUNLinearSolver S, int onoff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPFGMR(SUNLinearSolver S, int onoff);
 
@@ -20563,6 +22186,7 @@ external int SUNLinSolSetZeroGuess_SPFGMR(SUNLinearSolver S, int onoff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPGMR(SUNLinearSolver S, int onff);
 
@@ -20570,6 +22194,7 @@ external int SUNLinSolSetZeroGuess_SPGMR(SUNLinearSolver S, int onff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetZeroGuess).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSolSetZeroGuess_SPTFQMR(SUNLinearSolver S, int onoff);
 
@@ -20580,6 +22205,7 @@ external int SUNLinSolSetZeroGuess_SPTFQMR(SUNLinearSolver S, int onoff);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup(SUNLinearSolver S, SUNMatrix A);
 
@@ -20587,6 +22213,7 @@ external int SUNLinSolSetup(SUNLinearSolver S, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_Band(SUNLinearSolver S, SUNMatrix A);
 
@@ -20594,6 +22221,7 @@ external int SUNLinSolSetup_Band(SUNLinearSolver S, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_Dense(SUNLinearSolver S, SUNMatrix A);
 
@@ -20601,6 +22229,7 @@ external int SUNLinSolSetup_Dense(SUNLinearSolver S, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_PCG(SUNLinearSolver S, SUNMatrix nul);
 
@@ -20608,6 +22237,7 @@ external int SUNLinSolSetup_PCG(SUNLinearSolver S, SUNMatrix nul);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPBCGS(SUNLinearSolver S, SUNMatrix A);
 
@@ -20615,6 +22245,7 @@ external int SUNLinSolSetup_SPBCGS(SUNLinearSolver S, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPFGMR(SUNLinearSolver S, SUNMatrix A);
 
@@ -20622,6 +22253,7 @@ external int SUNLinSolSetup_SPFGMR(SUNLinearSolver S, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPGMR(SUNLinearSolver S, SUNMatrix A);
 
@@ -20629,6 +22261,7 @@ external int SUNLinSolSetup_SPGMR(SUNLinearSolver S, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSetup).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNLinearSolver, SUNMatrix)>()
 external int SUNLinSolSetup_SPTFQMR(SUNLinearSolver S, SUNMatrix A);
 
@@ -20636,6 +22269,7 @@ external int SUNLinSolSetup_SPTFQMR(SUNLinearSolver S, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20651,6 +22285,7 @@ external int SUNLinSolSolve(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20666,6 +22301,7 @@ external int SUNLinSolSolve_Band(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20681,6 +22317,7 @@ external int SUNLinSolSolve_Dense(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20696,6 +22333,7 @@ external int SUNLinSolSolve_PCG(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20711,6 +22349,7 @@ external int SUNLinSolSolve_SPBCGS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20726,6 +22365,7 @@ external int SUNLinSolSolve_SPFGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20741,6 +22381,7 @@ external int SUNLinSolSolve_SPGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNLinearSolver, SUNMatrix, N_Vector, N_Vector, sunrealtype)
 >()
@@ -20758,6 +22399,7 @@ external int SUNLinSolSolve_SPTFQMR(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20776,6 +22418,7 @@ external int SUNLinSolSpace(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20794,6 +22437,7 @@ external int SUNLinSolSpace_Band(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20812,6 +22456,7 @@ external int SUNLinSolSpace_Dense(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20830,6 +22475,7 @@ external int SUNLinSolSpace_PCG(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20848,6 +22494,7 @@ external int SUNLinSolSpace_SPBCGS(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20866,6 +22513,7 @@ external int SUNLinSolSpace_SPFGMR(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20884,6 +22532,7 @@ external int SUNLinSolSpace_SPGMR(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_API_link.html#c.SUNLinSolSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLinearSolver,
@@ -20901,6 +22550,7 @@ external int SUNLinSolSpace_SPTFQMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_Band).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(N_Vector, SUNMatrix, SUNContext)>()
 external SUNLinearSolver SUNLinSol_Band(
   N_Vector y,
@@ -20912,6 +22562,7 @@ external SUNLinearSolver SUNLinSol_Band(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_Dense).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(N_Vector, SUNMatrix, SUNContext)>()
 external SUNLinearSolver SUNLinSol_Dense(
   N_Vector y,
@@ -20924,6 +22575,7 @@ external SUNLinearSolver SUNLinSol_Dense(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_PCG).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_PCG(
   N_Vector y,
@@ -20936,6 +22588,7 @@ external SUNLinearSolver SUNLinSol_PCG(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_PCGSetMaxl).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_PCGSetMaxl(SUNLinearSolver S, int maxl);
 
@@ -20943,6 +22596,7 @@ external int SUNLinSol_PCGSetMaxl(SUNLinearSolver S, int maxl);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_PCGSetPrecType).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_PCGSetPrecType(SUNLinearSolver S, int pretype);
 
@@ -20951,6 +22605,7 @@ external int SUNLinSol_PCGSetPrecType(SUNLinearSolver S, int pretype);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPBCGS).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPBCGS(
   N_Vector y,
@@ -20963,6 +22618,7 @@ external SUNLinearSolver SUNLinSol_SPBCGS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPBCGSSetMaxl).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPBCGSSetMaxl(SUNLinearSolver S, int maxl);
 
@@ -20970,6 +22626,7 @@ external int SUNLinSol_SPBCGSSetMaxl(SUNLinearSolver S, int maxl);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPBCGSSetPrecType).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPBCGSSetPrecType(SUNLinearSolver S, int pretype);
 
@@ -20978,6 +22635,7 @@ external int SUNLinSol_SPBCGSSetPrecType(SUNLinearSolver S, int pretype);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMR).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPFGMR(
   N_Vector y,
@@ -20990,6 +22648,7 @@ external SUNLinearSolver SUNLinSol_SPFGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMRSetGSType).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPFGMRSetGSType(SUNLinearSolver S, int gstype);
 
@@ -20997,6 +22656,7 @@ external int SUNLinSol_SPFGMRSetGSType(SUNLinearSolver S, int gstype);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMRSetMaxRestarts).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPFGMRSetMaxRestarts(SUNLinearSolver S, int maxrs);
 
@@ -21004,6 +22664,7 @@ external int SUNLinSol_SPFGMRSetMaxRestarts(SUNLinearSolver S, int maxrs);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPFGMRSetPrecType).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPFGMRSetPrecType(SUNLinearSolver S, int pretype);
 
@@ -21012,6 +22673,7 @@ external int SUNLinSol_SPFGMRSetPrecType(SUNLinearSolver S, int pretype);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMR).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPGMR(
   N_Vector y,
@@ -21024,6 +22686,7 @@ external SUNLinearSolver SUNLinSol_SPGMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMRSetGSType).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPGMRSetGSType(SUNLinearSolver S, int gstype);
 
@@ -21031,6 +22694,7 @@ external int SUNLinSol_SPGMRSetGSType(SUNLinearSolver S, int gstype);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMRSetMaxRestarts).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPGMRSetMaxRestarts(SUNLinearSolver S, int maxrs);
 
@@ -21038,6 +22702,7 @@ external int SUNLinSol_SPGMRSetMaxRestarts(SUNLinearSolver S, int maxrs);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPGMRSetPrecType).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPGMRSetPrecType(SUNLinearSolver S, int pretype);
 
@@ -21046,6 +22711,7 @@ external int SUNLinSol_SPGMRSetPrecType(SUNLinearSolver S, int pretype);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPTFQMR).
+@meta.RecordUse()
 @ffi.Native<SUNLinearSolver Function(N_Vector, ffi.Int, ffi.Int, SUNContext)>()
 external SUNLinearSolver SUNLinSol_SPTFQMR(
   N_Vector y,
@@ -21058,6 +22724,7 @@ external SUNLinearSolver SUNLinSol_SPTFQMR(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPTFQMRSetMaxl).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPTFQMRSetMaxl(SUNLinearSolver S, int maxl);
 
@@ -21065,6 +22732,7 @@ external int SUNLinSol_SPTFQMRSetMaxl(SUNLinearSolver S, int maxl);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunlinsol/SUNLinSol_links.html#c.SUNLinSol_SPTFQMRSetPrecType).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLinearSolver, ffi.Int)>()
 external int SUNLinSol_SPTFQMRSetPrecType(SUNLinearSolver S, int pretype);
 
@@ -21073,6 +22741,7 @@ external int SUNLinSol_SPTFQMRSetPrecType(SUNLinearSolver S, int pretype);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Errors_link.html#c.SUNLogErrHandlerFn).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Void Function(
     ffi.Int,
@@ -21098,6 +22767,7 @@ external void SUNLogErrHandlerFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_Create).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNComm, ffi.Int, ffi.Pointer<SUNLogger>)>()
 external int SUNLogger_Create(
   int comm,
@@ -21110,6 +22780,7 @@ external int SUNLogger_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_CreateFromEnv).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNComm, ffi.Pointer<SUNLogger>)>()
 external int SUNLogger_CreateFromEnv(int comm, ffi.Pointer<SUNLogger> logger);
 
@@ -21117,6 +22788,7 @@ external int SUNLogger_CreateFromEnv(int comm, ffi.Pointer<SUNLogger> logger);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNLogger>)>()
 external int SUNLogger_Destroy(ffi.Pointer<SUNLogger> logger);
 
@@ -21124,6 +22796,7 @@ external int SUNLogger_Destroy(ffi.Pointer<SUNLogger> logger);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_Flush).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Int)>()
 external int SUNLogger_Flush(SUNLogger logger, int lvl);
 
@@ -21131,6 +22804,7 @@ external int SUNLogger_Flush(SUNLogger logger, int lvl);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_GetOutputRank).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Int>)>()
 external int SUNLogger_GetOutputRank(
   SUNLogger logger,
@@ -21141,6 +22815,7 @@ external int SUNLogger_GetOutputRank(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetDebugFilename).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetDebugFilename(
   SUNLogger logger,
@@ -21151,6 +22826,7 @@ external int SUNLogger_SetDebugFilename(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetErrorFilename).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetErrorFilename(
   SUNLogger logger,
@@ -21161,6 +22837,7 @@ external int SUNLogger_SetErrorFilename(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetInfoFilename).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetInfoFilename(
   SUNLogger logger,
@@ -21171,6 +22848,7 @@ external int SUNLogger_SetInfoFilename(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetQueueAndFlushMsgFns).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNLogger,
@@ -21190,6 +22868,7 @@ external int SUNLogger_SetQueueAndFlushMsgFns(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Logging_link.html#c.SUNLogger_SetWarningFilename).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNLogger, ffi.Pointer<ffi.Char>)>()
 external int SUNLogger_SetWarningFilename(
   SUNLogger logger,
@@ -21202,6 +22881,7 @@ external int SUNLogger_SetWarningFilename(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone(SUNMatrix A);
 
@@ -21209,6 +22889,7 @@ external SUNMatrix SUNMatClone(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone_Band(SUNMatrix A);
 
@@ -21216,6 +22897,7 @@ external SUNMatrix SUNMatClone_Band(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone_Dense(SUNMatrix A);
 
@@ -21223,6 +22905,7 @@ external SUNMatrix SUNMatClone_Dense(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatClone).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(SUNMatrix)>()
 external SUNMatrix SUNMatClone_Sparse(SUNMatrix A);
 
@@ -21231,6 +22914,7 @@ external SUNMatrix SUNMatClone_Sparse(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy(SUNMatrix A, SUNMatrix B);
 
@@ -21239,6 +22923,7 @@ external int SUNMatCopy(SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopyOps).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopyOps(SUNMatrix A, SUNMatrix B);
 
@@ -21246,6 +22931,7 @@ external int SUNMatCopyOps(SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy_Band(SUNMatrix A, SUNMatrix B);
 
@@ -21253,6 +22939,7 @@ external int SUNMatCopy_Band(SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy_Dense(SUNMatrix A, SUNMatrix B);
 
@@ -21260,6 +22947,7 @@ external int SUNMatCopy_Dense(SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatCopy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, SUNMatrix)>()
 external int SUNMatCopy_Sparse(SUNMatrix A, SUNMatrix B);
 
@@ -21267,6 +22955,7 @@ external int SUNMatCopy_Sparse(SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy(SUNMatrix A);
 
@@ -21274,6 +22963,7 @@ external void SUNMatDestroy(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy_Band(SUNMatrix A);
 
@@ -21281,6 +22971,7 @@ external void SUNMatDestroy_Band(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy_Dense(SUNMatrix A);
 
@@ -21288,6 +22979,7 @@ external void SUNMatDestroy_Dense(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatDestroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatDestroy_Sparse(SUNMatrix A);
 
@@ -21298,6 +22990,7 @@ external void SUNMatDestroy_Sparse(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatFreeEmpty).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNMatrix)>()
 external void SUNMatFreeEmpty(SUNMatrix A);
 
@@ -21309,6 +23002,7 @@ external void SUNMatFreeEmpty(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID(SUNMatrix A);
 
@@ -21316,6 +23010,7 @@ external int SUNMatGetID(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID_Band(SUNMatrix A);
 
@@ -21323,6 +23018,7 @@ external int SUNMatGetID_Band(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID_Dense(SUNMatrix A);
 
@@ -21330,6 +23026,7 @@ external int SUNMatGetID_Dense(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatGetID).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNMatrix)>()
 external int SUNMatGetID_Sparse(SUNMatrix A);
 
@@ -21340,6 +23037,7 @@ external int SUNMatGetID_Sparse(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec(SUNMatrix A, N_Vector x, N_Vector y);
 
@@ -21347,6 +23045,7 @@ external int SUNMatHermitianTransposeVec(SUNMatrix A, N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec_Band(
   SUNMatrix A,
@@ -21358,6 +23057,7 @@ external int SUNMatHermitianTransposeVec_Band(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec_Dense(
   SUNMatrix A,
@@ -21369,6 +23069,7 @@ external int SUNMatHermitianTransposeVec_Dense(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatHermitianTransposeVec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatHermitianTransposeVec_Sparse(
   SUNMatrix A,
@@ -21383,6 +23084,7 @@ external int SUNMatHermitianTransposeVec_Sparse(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec(SUNMatrix A, N_Vector x, N_Vector y);
 
@@ -21393,6 +23095,7 @@ external int SUNMatMatvec(SUNMatrix A, N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvecSetup).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatMatvecSetup(SUNMatrix A);
 
@@ -21400,6 +23103,7 @@ external int SUNMatMatvecSetup(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec_Band(SUNMatrix A, N_Vector x, N_Vector y);
 
@@ -21407,6 +23111,7 @@ external int SUNMatMatvec_Band(SUNMatrix A, N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec_Dense(SUNMatrix A, N_Vector x, N_Vector y);
 
@@ -21414,6 +23119,7 @@ external int SUNMatMatvec_Dense(SUNMatrix A, N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatMatvec).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, N_Vector, N_Vector)>()
 external int SUNMatMatvec_Sparse(SUNMatrix A, N_Vector x, N_Vector y);
 
@@ -21423,6 +23129,7 @@ external int SUNMatMatvec_Sparse(SUNMatrix A, N_Vector x, N_Vector y);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatNewEmpty).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(SUNContext)>()
 external SUNMatrix SUNMatNewEmpty(SUNContext sunctx);
 
@@ -21431,6 +23138,7 @@ external SUNMatrix SUNMatNewEmpty(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd(double c, SUNMatrix A, SUNMatrix B);
 
@@ -21439,6 +23147,7 @@ external int SUNMatScaleAdd(double c, SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI(double c, SUNMatrix A);
 
@@ -21446,6 +23155,7 @@ external int SUNMatScaleAddI(double c, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI_Band(double c, SUNMatrix A);
 
@@ -21453,6 +23163,7 @@ external int SUNMatScaleAddI_Band(double c, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI_Dense(double c, SUNMatrix A);
 
@@ -21460,6 +23171,7 @@ external int SUNMatScaleAddI_Dense(double c, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAddI).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix)>()
 external int SUNMatScaleAddI_Sparse(double c, SUNMatrix A);
 
@@ -21467,6 +23179,7 @@ external int SUNMatScaleAddI_Sparse(double c, SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd_Band(double c, SUNMatrix A, SUNMatrix B);
 
@@ -21474,6 +23187,7 @@ external int SUNMatScaleAdd_Band(double c, SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd_Dense(double c, SUNMatrix A, SUNMatrix B);
 
@@ -21481,6 +23195,7 @@ external int SUNMatScaleAdd_Dense(double c, SUNMatrix A, SUNMatrix B);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatScaleAdd).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(sunrealtype, SUNMatrix, SUNMatrix)>()
 external int SUNMatScaleAdd_Sparse(double c, SUNMatrix A, SUNMatrix B);
 
@@ -21491,6 +23206,7 @@ external int SUNMatScaleAdd_Sparse(double c, SUNMatrix A, SUNMatrix B);
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
 >()
@@ -21505,6 +23221,7 @@ external int SUNMatSpace(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
 >()
@@ -21519,6 +23236,7 @@ external int SUNMatSpace_Band(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
 >()
@@ -21533,6 +23251,7 @@ external int SUNMatSpace_Dense(
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatSpace).
 @Deprecated('Work space functions will be removed in version 8.0.0')
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNMatrix, ffi.Pointer<ffi.Long>, ffi.Pointer<ffi.Long>)
 >()
@@ -21547,6 +23266,7 @@ external int SUNMatSpace_Sparse(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero(SUNMatrix A);
 
@@ -21554,6 +23274,7 @@ external int SUNMatZero(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero_Band(SUNMatrix A);
 
@@ -21561,6 +23282,7 @@ external int SUNMatZero_Band(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero_Dense(SUNMatrix A);
 
@@ -21568,6 +23290,7 @@ external int SUNMatZero_Dense(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_API_link.html#c.SUNMatZero).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNMatZero_Sparse(SUNMatrix A);
 
@@ -21577,6 +23300,7 @@ external int SUNMatZero_Sparse(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Alias).
+@meta.RecordUse()
 @ffi.Native<SUNMemory Function(SUNMemoryHelper, SUNMemory)>()
 external SUNMemory SUNMemoryHelper_Alias(SUNMemoryHelper arg0, SUNMemory mem);
 
@@ -21586,6 +23310,7 @@ external SUNMemory SUNMemoryHelper_Alias(SUNMemoryHelper arg0, SUNMemory mem);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Alloc).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21610,6 +23335,7 @@ external int SUNMemoryHelper_Alloc(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_AllocStrided).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21633,6 +23359,7 @@ external int SUNMemoryHelper_AllocStrided(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_AllocStrided).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21656,6 +23383,7 @@ external int SUNMemoryHelper_AllocStrided_Sys(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Alloc).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21677,6 +23405,7 @@ external int SUNMemoryHelper_Alloc_Sys(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Clone).
+@meta.RecordUse()
 @ffi.Native<SUNMemoryHelper Function(SUNMemoryHelper)>()
 external SUNMemoryHelper SUNMemoryHelper_Clone(SUNMemoryHelper arg0);
 
@@ -21684,6 +23413,7 @@ external SUNMemoryHelper SUNMemoryHelper_Clone(SUNMemoryHelper arg0);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Clone).
+@meta.RecordUse()
 @ffi.Native<SUNMemoryHelper Function(SUNMemoryHelper)>()
 external SUNMemoryHelper SUNMemoryHelper_Clone_Sys(SUNMemoryHelper helper);
 
@@ -21695,6 +23425,7 @@ external SUNMemoryHelper SUNMemoryHelper_Clone_Sys(SUNMemoryHelper helper);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Copy).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21722,6 +23453,7 @@ external int SUNMemoryHelper_Copy(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_CopyAsync).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21744,6 +23476,7 @@ external int SUNMemoryHelper_CopyAsync(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_CopyOps).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper, SUNMemoryHelper)>()
 external int SUNMemoryHelper_CopyOps(SUNMemoryHelper src, SUNMemoryHelper dst);
 
@@ -21751,6 +23484,7 @@ external int SUNMemoryHelper_CopyOps(SUNMemoryHelper src, SUNMemoryHelper dst);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Copy).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21773,6 +23507,7 @@ external int SUNMemoryHelper_Copy_Sys(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Dealloc).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNMemoryHelper, SUNMemory, ffi.Pointer<ffi.Void>)
 >()
@@ -21786,6 +23521,7 @@ external int SUNMemoryHelper_Dealloc(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Dealloc).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNMemoryHelper, SUNMemory, ffi.Pointer<ffi.Void>)
 >()
@@ -21799,6 +23535,7 @@ external int SUNMemoryHelper_Dealloc_Sys(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper)>()
 external int SUNMemoryHelper_Destroy(SUNMemoryHelper arg0);
 
@@ -21806,6 +23543,7 @@ external int SUNMemoryHelper_Destroy(SUNMemoryHelper arg0);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper)>()
 external int SUNMemoryHelper_Destroy_Sys(SUNMemoryHelper helper);
 
@@ -21813,6 +23551,7 @@ external int SUNMemoryHelper_Destroy_Sys(SUNMemoryHelper helper);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_GetAllocStats).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21836,6 +23575,7 @@ external int SUNMemoryHelper_GetAllocStats(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_GetAllocStats).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNMemoryHelper,
@@ -21855,6 +23595,7 @@ external int SUNMemoryHelper_GetAllocStats_Sys(
   ffi.Pointer<ffi.Size> bytes_high_watermark,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNMemoryHelper)>()
 external int SUNMemoryHelper_ImplementsRequiredOps(SUNMemoryHelper arg0);
 
@@ -21863,6 +23604,7 @@ external int SUNMemoryHelper_ImplementsRequiredOps(SUNMemoryHelper arg0);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_NewEmpty).
+@meta.RecordUse()
 @ffi.Native<SUNMemoryHelper Function(SUNContext)>()
 external SUNMemoryHelper SUNMemoryHelper_NewEmpty(SUNContext sunctx);
 
@@ -21870,6 +23612,7 @@ external SUNMemoryHelper SUNMemoryHelper_NewEmpty(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_SetDefaultQueue).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMemoryHelper, ffi.Pointer<ffi.Void>)>()
 external int SUNMemoryHelper_SetDefaultQueue(
   SUNMemoryHelper arg0,
@@ -21881,6 +23624,7 @@ external int SUNMemoryHelper_SetDefaultQueue(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Sys).
+@meta.RecordUse()
 @ffi.Native<SUNMemoryHelper Function(SUNContext)>()
 external SUNMemoryHelper SUNMemoryHelper_Sys(SUNContext sunctx);
 
@@ -21891,6 +23635,7 @@ external SUNMemoryHelper SUNMemoryHelper_Sys(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryHelper_Wrap).
+@meta.RecordUse()
 @ffi.Native<
   SUNMemory Function(SUNMemoryHelper, ffi.Pointer<ffi.Void>, ffi.UnsignedInt)
 >()
@@ -21904,9 +23649,11 @@ external SUNMemory SUNMemoryHelper_Wrap(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmemory/SUNMemory_links.html#c.SUNMemoryNewEmpty).
+@meta.RecordUse()
 @ffi.Native<SUNMemory Function(SUNContext)>()
 external SUNMemory SUNMemoryNewEmpty(SUNContext sunctx);
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -21928,6 +23675,7 @@ external int SUNModifiedGS(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree(SUNNonlinearSolver NLS);
 
@@ -21939,9 +23687,11 @@ external int SUNNonlinSolFree(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFreeEmpty).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(SUNNonlinearSolver)>()
 external void SUNNonlinSolFreeEmpty(SUNNonlinearSolver NLS);
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree_Auto(SUNNonlinearSolver NLS);
 
@@ -21949,6 +23699,7 @@ external int SUNNonlinSolFree_Auto(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree_FixedPoint(SUNNonlinearSolver NLS);
 
@@ -21956,6 +23707,7 @@ external int SUNNonlinSolFree_FixedPoint(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolFree).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolFree_Newton(SUNNonlinearSolver NLS);
 
@@ -21963,6 +23715,7 @@ external int SUNNonlinSolFree_Newton(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetActiveSolverType_Auto).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.UnsignedInt>)
 >()
@@ -21978,12 +23731,14 @@ external int SUNNonlinSolGetActiveSolverType_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetCurIter).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Int>)>()
 external int SUNNonlinSolGetCurIter(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Int> iter,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Int>)>()
 external int SUNNonlinSolGetCurIter_Auto(
   SUNNonlinearSolver NLS,
@@ -21994,6 +23749,7 @@ external int SUNNonlinSolGetCurIter_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetCurIter).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Int>)>()
 external int SUNNonlinSolGetCurIter_FixedPoint(
   SUNNonlinearSolver NLS,
@@ -22004,6 +23760,7 @@ external int SUNNonlinSolGetCurIter_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetCurIter).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Int>)>()
 external int SUNNonlinSolGetCurIter_Newton(
   SUNNonlinearSolver NLS,
@@ -22016,6 +23773,7 @@ external int SUNNonlinSolGetCurIter_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetFixedPointSolver_Auto).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinearSolver>)
 >()
@@ -22030,6 +23788,7 @@ external int SUNNonlinSolGetFixedPointSolver_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetNewtonSolver_Auto).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinearSolver>)
 >()
@@ -22045,12 +23804,14 @@ external int SUNNonlinSolGetNewtonSolver_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumConvFails).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumConvFails(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Long> nconvfails,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumConvFails_Auto(
   SUNNonlinearSolver NLS,
@@ -22061,6 +23822,7 @@ external int SUNNonlinSolGetNumConvFails_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumConvFails).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumConvFails_FixedPoint(
   SUNNonlinearSolver NLS,
@@ -22071,6 +23833,7 @@ external int SUNNonlinSolGetNumConvFails_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumConvFails).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumConvFails_Newton(
   SUNNonlinearSolver NLS,
@@ -22084,12 +23847,14 @@ external int SUNNonlinSolGetNumConvFails_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumIters(
   SUNNonlinearSolver NLS,
   ffi.Pointer<ffi.Long> niters,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumIters_Auto(
   SUNNonlinearSolver NLS,
@@ -22100,6 +23865,7 @@ external int SUNNonlinSolGetNumIters_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumIters_FixedPoint(
   SUNNonlinearSolver NLS,
@@ -22110,6 +23876,7 @@ external int SUNNonlinSolGetNumIters_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetNumIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetNumIters_Newton(
   SUNNonlinearSolver NLS,
@@ -22120,6 +23887,7 @@ external int SUNNonlinSolGetNumIters_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetStiffnessRatio_Newton).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<sunrealtype>)>()
 external int SUNNonlinSolGetStiffnessRatio_Newton(
   SUNNonlinearSolver NLS,
@@ -22131,6 +23899,7 @@ external int SUNNonlinSolGetStiffnessRatio_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetSwitchCount_Auto).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<ffi.Long>)>()
 external int SUNNonlinSolGetSwitchCount_Auto(
   SUNNonlinearSolver NLS,
@@ -22141,6 +23910,7 @@ external int SUNNonlinSolGetSwitchCount_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetSysFn_FixedPoint).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinSolSysFn>)
 >()
@@ -22153,6 +23923,7 @@ external int SUNNonlinSolGetSysFn_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetSysFn_Newton).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, ffi.Pointer<SUNNonlinSolSysFn>)
 >()
@@ -22166,6 +23937,7 @@ external int SUNNonlinSolGetSysFn_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetTotalNumConvFailsByType_Auto).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22184,6 +23956,7 @@ external int SUNNonlinSolGetTotalNumConvFailsByType_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolGetTotalNumItersByType_Auto).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22201,9 +23974,11 @@ external int SUNNonlinSolGetTotalNumItersByType_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType(SUNNonlinearSolver NLS);
 
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType_Auto(SUNNonlinearSolver NLS);
 
@@ -22211,6 +23986,7 @@ external int SUNNonlinSolGetType_Auto(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType_FixedPoint(SUNNonlinearSolver NLS);
 
@@ -22218,6 +23994,7 @@ external int SUNNonlinSolGetType_FixedPoint(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolGetType).
+@meta.RecordUse()
 @ffi.Native<ffi.UnsignedInt Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolGetType_Newton(SUNNonlinearSolver NLS);
 
@@ -22226,9 +24003,11 @@ external int SUNNonlinSolGetType_Newton(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize(SUNNonlinearSolver NLS);
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize_Auto(SUNNonlinearSolver NLS);
 
@@ -22236,6 +24015,7 @@ external int SUNNonlinSolInitialize_Auto(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize_FixedPoint(SUNNonlinearSolver NLS);
 
@@ -22243,6 +24023,7 @@ external int SUNNonlinSolInitialize_FixedPoint(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolInitialize).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver)>()
 external int SUNNonlinSolInitialize_Newton(SUNNonlinearSolver NLS);
 
@@ -22252,6 +24033,7 @@ external int SUNNonlinSolInitialize_Newton(SUNNonlinearSolver NLS);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolNewEmpty).
+@meta.RecordUse()
 @ffi.Native<SUNNonlinearSolver Function(SUNContext)>()
 external SUNNonlinearSolver SUNNonlinSolNewEmpty(SUNContext sunctx);
 
@@ -22260,6 +24042,7 @@ external SUNNonlinearSolver SUNNonlinSolNewEmpty(SUNContext sunctx);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolSetComputeStiffnessRatio_Newton).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetComputeStiffnessRatio_Newton(
   SUNNonlinearSolver NLS,
@@ -22273,6 +24056,7 @@ external int SUNNonlinSolSetComputeStiffnessRatio_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetConvTestFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22286,6 +24070,7 @@ external int SUNNonlinSolSetConvTestFn(
   ffi.Pointer<ffi.Void> ctest_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22303,6 +24088,7 @@ external int SUNNonlinSolSetConvTestFn_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetConvTestFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22320,6 +24106,7 @@ external int SUNNonlinSolSetConvTestFn_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetConvTestFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22338,6 +24125,7 @@ external int SUNNonlinSolSetConvTestFn_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolSetDamping_FixedPoint).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, sunrealtype)>()
 external int SUNNonlinSolSetDamping_FixedPoint(
   SUNNonlinearSolver NLS,
@@ -22352,6 +24140,7 @@ external int SUNNonlinSolSetDamping_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetConvRateFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22365,6 +24154,7 @@ external int SUNNonlinSolSetGetConvRateFn(
   ffi.Pointer<ffi.Void> getconvrate_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22385,6 +24175,7 @@ external int SUNNonlinSolSetGetConvRateFn_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetUpdateNormFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22398,6 +24189,7 @@ external int SUNNonlinSolSetGetUpdateNormFn(
   ffi.Pointer<ffi.Void> getupdatenorm_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22415,6 +24207,7 @@ external int SUNNonlinSolSetGetUpdateNormFn_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetUpdateNormFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22432,6 +24225,7 @@ external int SUNNonlinSolSetGetUpdateNormFn_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetGetUpdateNormFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22450,12 +24244,14 @@ external int SUNNonlinSolSetGetUpdateNormFn_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSetupFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSetupFn)>()
 external int SUNNonlinSolSetLSetupFn(
   SUNNonlinearSolver NLS,
   SUNNonlinSolLSetupFn SetupFn,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSetupFn)>()
 external int SUNNonlinSolSetLSetupFn_Auto(
   SUNNonlinearSolver NLS,
@@ -22466,6 +24262,7 @@ external int SUNNonlinSolSetLSetupFn_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSetupFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSetupFn)>()
 external int SUNNonlinSolSetLSetupFn_Newton(
   SUNNonlinearSolver NLS,
@@ -22477,12 +24274,14 @@ external int SUNNonlinSolSetLSetupFn_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSolveFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSolveFn)>()
 external int SUNNonlinSolSetLSolveFn(
   SUNNonlinearSolver NLS,
   SUNNonlinSolLSolveFn SolveFn,
 );
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSolveFn)>()
 external int SUNNonlinSolSetLSolveFn_Auto(
   SUNNonlinearSolver NLS,
@@ -22493,6 +24292,7 @@ external int SUNNonlinSolSetLSolveFn_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetLSolveFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolLSolveFn)>()
 external int SUNNonlinSolSetLSolveFn_Newton(
   SUNNonlinearSolver NLS,
@@ -22505,9 +24305,11 @@ external int SUNNonlinSolSetLSolveFn_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetMaxIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters(SUNNonlinearSolver NLS, int maxiters);
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters_Auto(SUNNonlinearSolver NLS, int maxiters);
 
@@ -22515,6 +24317,7 @@ external int SUNNonlinSolSetMaxIters_Auto(SUNNonlinearSolver NLS, int maxiters);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetMaxIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters_FixedPoint(
   SUNNonlinearSolver NLS,
@@ -22525,6 +24328,7 @@ external int SUNNonlinSolSetMaxIters_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetMaxIters).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, ffi.Int)>()
 external int SUNNonlinSolSetMaxIters_Newton(
   SUNNonlinearSolver NLS,
@@ -22540,6 +24344,7 @@ external int SUNNonlinSolSetMaxIters_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetNormFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22553,6 +24358,7 @@ external int SUNNonlinSolSetNormFn(
   ffi.Pointer<ffi.Void> norm_fn_data,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22570,6 +24376,7 @@ external int SUNNonlinSolSetNormFn_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetNormFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22587,6 +24394,7 @@ external int SUNNonlinSolSetNormFn_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetNormFn).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22605,6 +24413,7 @@ external int SUNNonlinSolSetNormFn_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetOptions).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22622,6 +24431,7 @@ external int SUNNonlinSolSetOptions(
   ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22643,6 +24453,7 @@ external int SUNNonlinSolSetOptions_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetOptions).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22665,6 +24476,7 @@ external int SUNNonlinSolSetOptions_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSolSetSwitchingParameters_Auto).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNNonlinearSolver,
@@ -22689,6 +24501,7 @@ external int SUNNonlinSolSetSwitchingParameters_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn)>()
 external int SUNNonlinSolSetSysFn(
   SUNNonlinearSolver NLS,
@@ -22699,6 +24512,7 @@ external int SUNNonlinSolSetSysFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn)>()
 external int SUNNonlinSolSetSysFn_FixedPoint(
   SUNNonlinearSolver NLS,
@@ -22709,6 +24523,7 @@ external int SUNNonlinSolSetSysFn_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn)>()
 external int SUNNonlinSolSetSysFn_Newton(
   SUNNonlinearSolver NLS,
@@ -22722,6 +24537,7 @@ external int SUNNonlinSolSetSysFn_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetSysFns).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn, SUNNonlinSolSysFn)
 >()
@@ -22731,6 +24547,7 @@ external int SUNNonlinSolSetSysFns(
   SUNNonlinSolSysFn fixed_point_fn,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNNonlinearSolver, SUNNonlinSolSysFn, SUNNonlinSolSysFn)
 >()
@@ -22745,6 +24562,7 @@ external int SUNNonlinSolSetSysFns_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSetup).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(SUNNonlinearSolver, N_Vector, ffi.Pointer<ffi.Void>)
 >()
@@ -22758,6 +24576,7 @@ external int SUNNonlinSolSetup(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     SUNNonlinearSolver,
@@ -22779,6 +24598,7 @@ external int SUNNonlinSolSolve(
   ffi.Pointer<ffi.Void> mem,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     SUNNonlinearSolver,
@@ -22804,6 +24624,7 @@ external int SUNNonlinSolSolve_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     SUNNonlinearSolver,
@@ -22829,6 +24650,7 @@ external int SUNNonlinSolSolve_FixedPoint(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_API_link.html#c.SUNNonlinSolSolve).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     SUNNonlinearSolver,
@@ -22855,6 +24677,7 @@ external int SUNNonlinSolSolve_Newton(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSol_Auto).
+@meta.RecordUse()
 @ffi.Native<
   SUNNonlinearSolver Function(N_Vector, ffi.Int, ffi.UnsignedInt, SUNContext)
 >()
@@ -22870,6 +24693,7 @@ external SUNNonlinearSolver SUNNonlinSol_Auto(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSol_FixedPoint).
+@meta.RecordUse()
 @ffi.Native<SUNNonlinearSolver Function(N_Vector, ffi.Int, SUNContext)>()
 external SUNNonlinearSolver SUNNonlinSol_FixedPoint(
   N_Vector y,
@@ -22877,6 +24701,7 @@ external SUNNonlinearSolver SUNNonlinSol_FixedPoint(
   SUNContext sunctx,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNNonlinearSolver Function(ffi.Int, N_Vector, ffi.Int, SUNContext)
 >()
@@ -22892,9 +24717,11 @@ external SUNNonlinearSolver SUNNonlinSol_FixedPointSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunnonlinsol/SUNNonlinSol_links.html#c.SUNNonlinSol_Newton).
+@meta.RecordUse()
 @ffi.Native<SUNNonlinearSolver Function(N_Vector, SUNContext)>()
 external SUNNonlinearSolver SUNNonlinSol_Newton(N_Vector y, SUNContext sunctx);
 
+@meta.RecordUse()
 @ffi.Native<SUNNonlinearSolver Function(ffi.Int, N_Vector, SUNContext)>()
 external SUNNonlinearSolver SUNNonlinSol_NewtonSens(
   int count,
@@ -22906,6 +24733,7 @@ external SUNNonlinearSolver SUNNonlinSol_NewtonSens(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Begin).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNProfiler, ffi.Pointer<ffi.Char>)>()
 external int SUNProfiler_Begin(SUNProfiler p, ffi.Pointer<ffi.Char> name);
 
@@ -22913,6 +24741,7 @@ external int SUNProfiler_Begin(SUNProfiler p, ffi.Pointer<ffi.Char> name);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Create).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNComm, ffi.Pointer<ffi.Char>, ffi.Pointer<SUNProfiler>)
 >()
@@ -22926,6 +24755,7 @@ external int SUNProfiler_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_End).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNProfiler, ffi.Pointer<ffi.Char>)>()
 external int SUNProfiler_End(SUNProfiler p, ffi.Pointer<ffi.Char> name);
 
@@ -22933,6 +24763,7 @@ external int SUNProfiler_End(SUNProfiler p, ffi.Pointer<ffi.Char> name);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Free).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNProfiler>)>()
 external int SUNProfiler_Free(ffi.Pointer<SUNProfiler> p);
 
@@ -22940,6 +24771,7 @@ external int SUNProfiler_Free(ffi.Pointer<SUNProfiler> p);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_GetElapsedTime).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNProfiler,
@@ -22957,6 +24789,7 @@ external int SUNProfiler_GetElapsedTime(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_GetTimerResolution).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNProfiler, ffi.Pointer<ffi.Double>)>()
 external int SUNProfiler_GetTimerResolution(
   SUNProfiler p,
@@ -22967,9 +24800,11 @@ external int SUNProfiler_GetTimerResolution(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sundials/Profiling_link.html#c.SUNProfiler_Reset).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNProfiler)>()
 external int SUNProfiler_Reset(SUNProfiler p);
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -22989,6 +24824,7 @@ external int SUNQRAdd_CGS2(
   ffi.Pointer<ffi.Void> QRdata,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -23008,6 +24844,7 @@ external int SUNQRAdd_DCGS2(
   ffi.Pointer<ffi.Void> QRdata,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -23027,6 +24864,7 @@ external int SUNQRAdd_DCGS2_SB(
   ffi.Pointer<ffi.Void> QRdata,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -23046,6 +24884,7 @@ external int SUNQRAdd_ICWY(
   ffi.Pointer<ffi.Void> QRdata,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -23065,6 +24904,7 @@ external int SUNQRAdd_ICWY_SB(
   ffi.Pointer<ffi.Void> QRdata,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     ffi.Pointer<N_Vector>,
@@ -23084,6 +24924,7 @@ external int SUNQRAdd_MGS(
   ffi.Pointer<ffi.Void> QRdata,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Int,
@@ -23099,6 +24940,7 @@ external int SUNQRfact(
   int job,
 );
 
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Int,
@@ -23114,12 +24956,15 @@ external int SUNQRsol(
   ffi.Pointer<sunrealtype> b_1d,
 );
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(sunrealtype, sunrealtype)>()
 external int SUNRCompare(double a, double b);
 
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(sunrealtype, sunrealtype, sunrealtype)>()
 external int SUNRCompareTol(double a, double b, double tol);
 
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(sunrealtype, ffi.Int)>()
 external double SUNRpowerI(double base, int exponent);
 
@@ -23129,6 +24974,7 @@ external double SUNRpowerI(double base, int exponent);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseFromBandMatrix).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(SUNMatrix, sunrealtype, ffi.Int)>()
 external SUNMatrix SUNSparseFromBandMatrix(
   SUNMatrix A,
@@ -23142,6 +24988,7 @@ external SUNMatrix SUNSparseFromBandMatrix(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseFromDenseMatrix).
+@meta.RecordUse()
 @ffi.Native<SUNMatrix Function(SUNMatrix, sunrealtype, ffi.Int)>()
 external SUNMatrix SUNSparseFromDenseMatrix(
   SUNMatrix A,
@@ -23157,6 +25004,7 @@ external SUNMatrix SUNSparseFromDenseMatrix(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix).
+@meta.RecordUse()
 @ffi.Native<
   SUNMatrix Function(
     sunindextype,
@@ -23178,6 +25026,7 @@ external SUNMatrix SUNSparseMatrix(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Columns).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_Columns(SUNMatrix A);
 
@@ -23186,6 +25035,7 @@ external int SUNSparseMatrix_Columns(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Data).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunrealtype> Function(SUNMatrix)>()
 external ffi.Pointer<sunrealtype> SUNSparseMatrix_Data(SUNMatrix A);
 
@@ -23196,6 +25046,7 @@ external ffi.Pointer<sunrealtype> SUNSparseMatrix_Data(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_IndexPointers).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunindextype> Function(SUNMatrix)>()
 external ffi.Pointer<sunindextype> SUNSparseMatrix_IndexPointers(SUNMatrix A);
 
@@ -23205,6 +25056,7 @@ external ffi.Pointer<sunindextype> SUNSparseMatrix_IndexPointers(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_IndexValues).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<sunindextype> Function(SUNMatrix)>()
 external ffi.Pointer<sunindextype> SUNSparseMatrix_IndexValues(SUNMatrix A);
 
@@ -23213,6 +25065,7 @@ external ffi.Pointer<sunindextype> SUNSparseMatrix_IndexValues(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_NNZ).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_NNZ(SUNMatrix A);
 
@@ -23221,6 +25074,7 @@ external int SUNSparseMatrix_NNZ(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_NP).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_NP(SUNMatrix A);
 
@@ -23231,6 +25085,7 @@ external int SUNSparseMatrix_NP(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Realloc).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix)>()
 external int SUNSparseMatrix_Realloc(SUNMatrix A);
 
@@ -23240,6 +25095,7 @@ external int SUNSparseMatrix_Realloc(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Reallocate).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, sunindextype)>()
 external int SUNSparseMatrix_Reallocate(SUNMatrix A, int NNZ);
 
@@ -23247,6 +25103,7 @@ external int SUNSparseMatrix_Reallocate(SUNMatrix A, int NNZ);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_Rows).
+@meta.RecordUse()
 @ffi.Native<sunindextype Function(SUNMatrix)>()
 external int SUNSparseMatrix_Rows(SUNMatrix A);
 
@@ -23255,12 +25112,15 @@ external int SUNSparseMatrix_Rows(SUNMatrix A);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunmatrix/SUNMatrix_links.html#c.SUNSparseMatrix_SparseType).
+@meta.RecordUse()
 @ffi.Native<ffi.Int Function(SUNMatrix)>()
 external int SUNSparseMatrix_SparseType(SUNMatrix A);
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, ffi.Pointer<SUNMatrix>)>()
 external int SUNSparseMatrix_ToCSC(SUNMatrix A, ffi.Pointer<SUNMatrix> Bout);
 
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNMatrix, ffi.Pointer<SUNMatrix>)>()
 external int SUNSparseMatrix_ToCSR(SUNMatrix A, ffi.Pointer<SUNMatrix> Bout);
 
@@ -23269,6 +25129,7 @@ external int SUNSparseMatrix_ToCSR(SUNMatrix A, ffi.Pointer<SUNMatrix> Bout);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Create).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNContext, ffi.Pointer<SUNStepper>)>()
 external int SUNStepper_Create(
   SUNContext sunctx,
@@ -23281,6 +25142,7 @@ external int SUNStepper_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Destroy).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(ffi.Pointer<SUNStepper>)>()
 external int SUNStepper_Destroy(ffi.Pointer<SUNStepper> stepper);
 
@@ -23289,6 +25151,7 @@ external int SUNStepper_Destroy(ffi.Pointer<SUNStepper> stepper);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Evolve).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -23310,6 +25173,7 @@ external int SUNStepper_Evolve(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_FullRhs).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -23332,6 +25196,7 @@ external int SUNStepper_FullRhs(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_GetContent).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(SUNStepper, ffi.Pointer<ffi.Pointer<ffi.Void>>)
 >()
@@ -23346,6 +25211,7 @@ external int SUNStepper_GetContent(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_GetLastFlag).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Pointer<ffi.Int>)>()
 external int SUNStepper_GetLastFlag(
   SUNStepper stepper,
@@ -23357,6 +25223,7 @@ external int SUNStepper_GetLastFlag(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_GetNumSteps).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Pointer<suncountertype>)>()
 external int SUNStepper_GetNumSteps(
   SUNStepper stepper,
@@ -23368,6 +25235,7 @@ external int SUNStepper_GetNumSteps(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_OneStep).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -23388,6 +25256,7 @@ external int SUNStepper_OneStep(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_ReInit).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype, N_Vector)>()
 external int SUNStepper_ReInit(SUNStepper stepper, double t0, N_Vector v0);
 
@@ -23396,6 +25265,7 @@ external int SUNStepper_ReInit(SUNStepper stepper, double t0, N_Vector v0);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_Reset).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype, N_Vector)>()
 external int SUNStepper_Reset(SUNStepper stepper, double tR, N_Vector vR);
 
@@ -23404,6 +25274,7 @@ external int SUNStepper_Reset(SUNStepper stepper, double tR, N_Vector vR);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_ResetCheckpointIndex).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, suncountertype)>()
 external int SUNStepper_ResetCheckpointIndex(SUNStepper stepper, int ckptIdxR);
 
@@ -23412,6 +25283,7 @@ external int SUNStepper_ResetCheckpointIndex(SUNStepper stepper, int ckptIdxR);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetContent).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Pointer<ffi.Void>)>()
 external int SUNStepper_SetContent(
   SUNStepper stepper,
@@ -23424,6 +25296,7 @@ external int SUNStepper_SetContent(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetDestroyFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperDestroyFn)>()
 external int SUNStepper_SetDestroyFn(
   SUNStepper stepper,
@@ -23435,6 +25308,7 @@ external int SUNStepper_SetDestroyFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetEvolveFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperEvolveFn)>()
 external int SUNStepper_SetEvolveFn(SUNStepper stepper, SUNStepperEvolveFn fn);
 
@@ -23445,6 +25319,7 @@ external int SUNStepper_SetEvolveFn(SUNStepper stepper, SUNStepperEvolveFn fn);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetForcing).
+@meta.RecordUse()
 @ffi.Native<
   SUNErrCode Function(
     SUNStepper,
@@ -23467,6 +25342,7 @@ external int SUNStepper_SetForcing(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetForcingFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperSetForcingFn)>()
 external int SUNStepper_SetForcingFn(
   SUNStepper stepper,
@@ -23478,6 +25354,7 @@ external int SUNStepper_SetForcingFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetFullRhsFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperFullRhsFn)>()
 external int SUNStepper_SetFullRhsFn(
   SUNStepper stepper,
@@ -23489,6 +25366,7 @@ external int SUNStepper_SetFullRhsFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetGetNumStepsFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperGetNumStepsFn)>()
 external int SUNStepper_SetGetNumStepsFn(
   SUNStepper stepper,
@@ -23501,6 +25379,7 @@ external int SUNStepper_SetGetNumStepsFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetLastFlag).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, ffi.Int)>()
 external int SUNStepper_SetLastFlag(SUNStepper stepper, int last_flag);
 
@@ -23509,6 +25388,7 @@ external int SUNStepper_SetLastFlag(SUNStepper stepper, int last_flag);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetOneStepFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperOneStepFn)>()
 external int SUNStepper_SetOneStepFn(
   SUNStepper stepper,
@@ -23520,6 +25400,7 @@ external int SUNStepper_SetOneStepFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetReInitFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperReInitFn)>()
 external int SUNStepper_SetReInitFn(SUNStepper stepper, SUNStepperReInitFn fn);
 
@@ -23528,6 +25409,7 @@ external int SUNStepper_SetReInitFn(SUNStepper stepper, SUNStepperReInitFn fn);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetResetCheckpointIndexFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperResetCheckpointIndexFn)>()
 external int SUNStepper_SetResetCheckpointIndexFn(
   SUNStepper stepper,
@@ -23539,6 +25421,7 @@ external int SUNStepper_SetResetCheckpointIndexFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetResetFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperResetFn)>()
 external int SUNStepper_SetResetFn(SUNStepper stepper, SUNStepperResetFn fn);
 
@@ -23546,6 +25429,7 @@ external int SUNStepper_SetResetFn(SUNStepper stepper, SUNStepperResetFn fn);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStepDirection).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype)>()
 external int SUNStepper_SetStepDirection(SUNStepper stepper, double stepdir);
 
@@ -23554,6 +25438,7 @@ external int SUNStepper_SetStepDirection(SUNStepper stepper, double stepdir);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStepDirectionFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperSetStepDirectionFn)>()
 external int SUNStepper_SetStepDirectionFn(
   SUNStepper stepper,
@@ -23565,6 +25450,7 @@ external int SUNStepper_SetStepDirectionFn(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStopTime).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, sunrealtype)>()
 external int SUNStepper_SetStopTime(SUNStepper stepper, double tstop);
 
@@ -23573,12 +25459,14 @@ external int SUNStepper_SetStopTime(SUNStepper stepper, double tstop);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/sunstepper/SUNStepper_links.html#c.SUNStepper_SetStopTimeFn).
+@meta.RecordUse()
 @ffi.Native<SUNErrCode Function(SUNStepper, SUNStepperSetStopTimeFn)>()
 external int SUNStepper_SetStopTimeFn(
   SUNStepper stepper,
   SUNStepperSetStopTimeFn fn,
 );
 
+@meta.RecordUse()
 @ffi.Native<sunrealtype Function(ffi.Pointer<ffi.Char>)>()
 external double SUNStrToReal(ffi.Pointer<ffi.Char> str);
 
@@ -23586,6 +25474,7 @@ external double SUNStrToReal(ffi.Pointer<ffi.Char> str);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Alloc).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int, ffi.Int, ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Alloc(
   int sequential_methods,
@@ -23597,6 +25486,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_Alloc(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Copy).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(SplittingStepCoefficients)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Copy(
   SplittingStepCoefficients coefficients,
@@ -23607,6 +25497,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_Copy(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Create).
+@meta.RecordUse()
 @ffi.Native<
   SplittingStepCoefficients Function(
     ffi.Int,
@@ -23630,6 +25521,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_Create(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Destroy).
+@meta.RecordUse()
 @ffi.Native<ffi.Void Function(ffi.Pointer<SplittingStepCoefficients>)>()
 external void SplittingStepCoefficients_Destroy(
   ffi.Pointer<SplittingStepCoefficients> coefficients,
@@ -23641,6 +25533,7 @@ external void SplittingStepCoefficients_Destroy(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_IDToName).
+@meta.RecordUse()
 @ffi.Native<ffi.Pointer<ffi.Char> Function(ffi.Int)>()
 external ffi.Pointer<ffi.Char> SplittingStepCoefficients_IDToName(int id);
 
@@ -23649,6 +25542,7 @@ external ffi.Pointer<ffi.Char> SplittingStepCoefficients_IDToName(int id);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_LieTrotter).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_LieTrotter(
   int partitions,
@@ -23660,11 +25554,13 @@ external SplittingStepCoefficients SplittingStepCoefficients_LieTrotter(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_LoadCoefficients).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_LoadCoefficients(
   int id,
 );
 
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Pointer<ffi.Char>)>()
 external SplittingStepCoefficients
 SplittingStepCoefficients_LoadCoefficientsByName(ffi.Pointer<ffi.Char> name);
@@ -23673,6 +25569,7 @@ SplittingStepCoefficients_LoadCoefficientsByName(ffi.Pointer<ffi.Char> name);
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Parallel).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Parallel(
   int partitions,
@@ -23683,6 +25580,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_Parallel(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_Strang).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_Strang(
   int partitions,
@@ -23692,6 +25590,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_Strang(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_SuzukiFractal).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int, ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_SuzukiFractal(
   int partitions,
@@ -23703,6 +25602,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_SuzukiFractal(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_SymmetricParallel).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_SymmetricParallel(
   int partitions,
@@ -23712,6 +25612,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_SymmetricParallel(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_ThirdOrderSuzuki).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_ThirdOrderSuzuki(
   int partitions,
@@ -23721,6 +25622,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_ThirdOrderSuzuki(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/SplittingStepCoefficients.html#c.SplittingStepCoefficients_TripleJump).
+@meta.RecordUse()
 @ffi.Native<SplittingStepCoefficients Function(ffi.Int, ffi.Int)>()
 external SplittingStepCoefficients SplittingStepCoefficients_TripleJump(
   int partitions,
@@ -23732,6 +25634,7 @@ external SplittingStepCoefficients SplittingStepCoefficients_TripleJump(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepCreate).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Pointer<ffi.Void> Function(
     ffi.Pointer<SUNStepper>,
@@ -23754,6 +25657,7 @@ external ffi.Pointer<ffi.Void> SplittingStepCreate(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepGetNumEvolves).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int, ffi.Pointer<ffi.Long>)
 >()
@@ -23768,6 +25672,7 @@ external int SplittingStepGetNumEvolves(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepReInit).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(
     ffi.Pointer<ffi.Void>,
@@ -23789,6 +25694,7 @@ external int SplittingStepReInit(
 ///
 /// See the SUNDIALS
 /// [documentation](https://sundials.readthedocs.io/en/v7.9.0/arkode/Usage/SplittingStep/User_callable.html#c.SplittingStepSetCoefficients).
+@meta.RecordUse()
 @ffi.Native<
   ffi.Int Function(ffi.Pointer<ffi.Void>, SplittingStepCoefficients)
 >()
@@ -23796,6 +25702,26 @@ external int SplittingStepSetCoefficients(
   ffi.Pointer<ffi.Void> arkode_mem,
   SplittingStepCoefficients coefficients,
 );
+
+/// The addresses of the functions releasing SUNDIALS objects, for
+/// `NativeFinalizer`s.
+///
+/// Use these instead of `Native.addressOf`, which is not recorded as a
+/// use of the function, so the link hook would drop it.
+const sundialsAddresses = SundialsSymbolAddresses._(null);
+
+/// The type of [sundialsAddresses].
+extension type const SundialsSymbolAddresses._(Null _) {
+  /// The address of [N_VDestroy], for a `NativeFinalizer`.
+  @meta.RecordUse()
+  ffi.Pointer<ffi.NativeFunction<ffi.Void Function(N_Vector)>> get N_VDestroy =>
+      ffi.Native.addressOf(self.N_VDestroy);
+
+  /// The address of [SUNMatDestroy], for a `NativeFinalizer`.
+  @meta.RecordUse()
+  ffi.Pointer<ffi.NativeFunction<ffi.Void Function(SUNMatrix)>>
+  get SUNMatDestroy => ffi.Native.addressOf(self.SUNMatDestroy);
+}
 
 /// The type of error accumulation that ARKODE should use.
 ///
