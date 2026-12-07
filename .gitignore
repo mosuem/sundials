@@ -17,6 +17,8 @@ Thumbs.db
 *.so.*
 *.dylib
 *.dll
+*.a
+*.lib
 
 # Python bytecode
 __pycache__/

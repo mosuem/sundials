@@ -10,6 +10,7 @@ import 'package:sundials_solvers/src/hook_helpers/build_options.dart';
 import 'package:sundials_solvers/src/hook_helpers/fetcher.dart';
 import 'package:sundials_solvers/src/hook_helpers/hashes.dart'
     show fileHashes, version;
+import 'package:sundials_solvers/src/hook_helpers/prebuilt.dart';
 import 'package:sundials_solvers/src/hook_helpers/target.dart';
 
 /// Entry point for the `sundials` native build hook.
@@ -196,33 +197,35 @@ Future<void> _addFetchedAsset({
   required String releaseVersion,
   required ArtifactFetcher fetcher,
 }) async {
-  final validatedVersion = SundialsBuildOptions.validateReleaseVersion(
-    releaseVersion,
+  final prebuilt = SundialsPrebuiltLibraries(
+    input: input,
+    options: options,
+    target: target,
+    hashes: hashes,
+    releaseVersion: releaseVersion,
+    fetcher: fetcher,
   );
-  final expectedHash = hashes[target.artifactName];
-  if (expectedHash == null) {
-    throw StateError(
-      'Missing pinned SHA-256 digest for ${target.artifactName} '
-      'in hashes.dart (version: $validatedVersion).',
+  // When linking is enabled (`dart build`, and Flutter's profile and release
+  // builds), hook/link.dart links a dynamic library with only the functions
+  // the application uses from the static library.
+  final linking = input.config.linkingEnabled;
+  if (linking && !prebuilt.hasStaticLibrary) {
+    stdout.writeln(
+      'sundials_solvers: release ${prebuilt.releaseVersion} has no static '
+      'library for ${target.targetKey}, so the dynamic library is bundled '
+      'without tree-shaking.',
     );
   }
-
-  final cachedFile = await fetcher.fetchVerified(
-    outputDirectoryShared: input.outputDirectoryShared,
-    version: validatedVersion,
-    targetKey: target.targetKey,
-    artifactName: target.artifactName,
-    canonicalFileName: target.canonicalName,
-    downloadUri: options.artifactUri(validatedVersion, target.artifactName),
-    expectedSha256: expectedHash,
-  );
+  final static = linking && prebuilt.hasStaticLibrary;
+  final library = await prebuilt.fetch(static: static);
 
   output.assets.code.add(
     CodeAsset(
       package: input.packageName,
       name: sundialsAssetName,
-      linkMode: DynamicLoadingBundled(),
-      file: cachedFile,
+      linkMode: static ? StaticLinking() : DynamicLoadingBundled(),
+      file: library,
     ),
+    routing: static ? ToLinkHook(input.packageName) : const ToAppBundle(),
   );
 }

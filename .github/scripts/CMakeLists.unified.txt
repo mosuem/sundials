@@ -11,6 +11,12 @@
 #   - macOS / iOS:     libsundials.dylib (install_name @rpath/libsundials.dylib)
 #   - Windows:         sundials.dll (static MSVC runtime /MT)
 #
+# With -DSUNDIALS_BUILD_STATIC=ON, it builds a position-independent static
+# library instead (libsundials.a or sundials.lib), which the package's link
+# hook links into a shared library with only the functions an application
+# uses. Each function gets a section of its own, so that the linker can drop
+# the unused ones.
+#
 # Usage:
 #   cmake -S <dir-containing-this-file> -B <build-dir> \
 #     -DSUNDIALS_SOURCE_DIR=/path/to/sundials-7.9.0
@@ -301,9 +307,25 @@ list(LENGTH SUNDIALS_SOURCES _src_count)
 message(STATUS "Unified SUNDIALS sources: ${_src_count} C files")
 
 # ------------------------------------------------------------------------------
-# Unified shared library target
+# Unified shared (or static) library target
 # ------------------------------------------------------------------------------
-add_library(sundials SHARED ${SUNDIALS_SOURCES})
+option(SUNDIALS_BUILD_STATIC "Build a static instead of a shared library" OFF)
+if(SUNDIALS_BUILD_STATIC)
+  add_library(sundials STATIC ${SUNDIALS_SOURCES})
+  set_target_properties(sundials PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  if(MSVC)
+    # No __declspec(dllexport): a module-definition file decides what the
+    # linked DLL exports. /Gy gives each function a section of its own.
+    target_compile_definitions(sundials PRIVATE SUNDIALS_STATIC_DEFINE)
+    target_compile_options(sundials PRIVATE /Gy)
+  else()
+    # Keeps the default visibility of the exported functions, so that they
+    # can be exported from the linked shared library.
+    target_compile_options(sundials PRIVATE -ffunction-sections -fdata-sections)
+  endif()
+else()
+  add_library(sundials SHARED ${SUNDIALS_SOURCES})
+endif()
 
 set_target_properties(sundials PROPERTIES
   C_STANDARD 99

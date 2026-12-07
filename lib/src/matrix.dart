@@ -97,9 +97,8 @@ final class SundialsDenseMatrix implements ffi.Finalizable {
   }
 
   static final ffi.NativeFinalizer _finalizer = ffi.NativeFinalizer(
-    ffi.Native.addressOf<ffi.NativeFunction<ffi.Void Function(raw.SUNMatrix)>>(
-      raw.SUNMatDestroy,
-    ).cast<ffi.NativeFinalizerFunction>(),
+    // Recorded, unlike `Native.addressOf`, so the link hook keeps it.
+    raw.sundialsAddresses.SUNMatDestroy.cast<ffi.NativeFinalizerFunction>(),
   );
 
   // Kept alive so the underlying SUNContext outlives this SUNMatrix.
@@ -329,9 +328,8 @@ final class SundialsBandMatrix implements ffi.Finalizable {
   }
 
   static final ffi.NativeFinalizer _finalizer = ffi.NativeFinalizer(
-    ffi.Native.addressOf<ffi.NativeFunction<ffi.Void Function(raw.SUNMatrix)>>(
-      raw.SUNMatDestroy,
-    ).cast<ffi.NativeFinalizerFunction>(),
+    // Recorded, unlike `Native.addressOf`, so the link hook keeps it.
+    raw.sundialsAddresses.SUNMatDestroy.cast<ffi.NativeFinalizerFunction>(),
   );
 
   // Kept alive so the underlying SUNContext outlives this SUNMatrix.

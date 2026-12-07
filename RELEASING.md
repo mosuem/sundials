@@ -12,13 +12,25 @@ shared library (`libsundials.so`, `libsundials.dylib`, or `sundials.dll`)
 combining core, CVODES, ARKODE, IDAS, KINSOL, serial and manyvector `N_Vector`,
 dense/band/sparse `SUNMatrix`, dense/band/Krylov `SUNLinearSolver`, and
 Newton/fixed-point/auto `SUNNonlinearSolver`, with no Fortran or C++ runtime
-dependencies. That makes 11 binaries plus a `SHA256SUMS.txt`.
+dependencies. The same code is also built as a position-independent static
+library (for example `libsundials-linux-x64.a` or `sundials-windows-x64.lib`).
+That makes 22 binaries plus a `SHA256SUMS.txt`.
+
+The build hook bundles the shared library, and `hook/link.dart` links the
+static one into a tree-shaken shared library when linking is enabled. The
+workflow links each static library into a shared library the same way and
+smoke-tests it where the runner can, and runs `dart build cli` on a small app
+through the link hook on the desktop runners other than Windows.
 
 On pull requests which touch the native build, it only builds and smoke-tests
 them (including iOS simulator C smoke tests and desktop Dart smoke tests
 across all 6 desktop targets). On `main`, it publishes them as an immutable
 `binaries-<sundials version>-<date>-<commit>` release and opens a pull request
 which pins their tag and hashes in `lib/src/hook_helpers/hashes.dart`.
+
+Releases from before the link hook only have the shared libraries. While one
+of them is pinned, the build hook bundles the shared library even when linking
+is enabled, so nothing is tree-shaken.
 
 `ci.yml` fails for a release version whose pinned libraries were not built
 from the SUNDIALS version that `artifacts-build.yml` pins.

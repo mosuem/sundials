@@ -33,7 +33,9 @@ hooks:
 `dart test` runs three layers of tests:
 
 - `test/hook_test.dart` covers the build hook modes, downloading and caching,
-  and the SHA-256 checks.
+  and the SHA-256 checks. `test/link_hook_test.dart` covers the routing to the
+  link hook, the symbol selection from recorded uses, and the link hook
+  itself, with a small static library built by the C compiler of the host.
 - `test/ffi_smoke_test.dart` and `test/sundials_api_test.dart` cover the
   binding ABI, memory lifecycle, isolate safety, and the high-level solver API.
 - `test/conformance/` is a differential suite (tags `tier1`..`tier4`). It
@@ -55,9 +57,12 @@ dart test -t tier1          # a single tier
 `dart run tool/ffigen.dart` regenerates the raw bindings in
 `lib/src/bindings/sundials_bindings.g.dart` from `ffigen.yaml` and the vendored
 headers in `third_party/headers/`. Do not run `dart run ffigen` directly, as
-the tool also adds the doc comments. The headers have next to no comments, so
-the tool takes the summaries and links from the SUNDIALS documentation of the
-vendored version (its `objects.inv` inventory and pages), which it caches in
+the tool also adds the doc comments, the `@RecordUse()` annotations, and the
+recorded address getters (`sundialsAddresses`) which the link hook relies on.
+
+The headers have next to no comments, so the tool takes the summaries and
+links from the SUNDIALS documentation of the vendored version (its
+`objects.inv` inventory and pages), which it caches in
 `.dart_tool/sundials_docs/`.
 
 ## Pull requests

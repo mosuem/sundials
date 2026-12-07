@@ -4,8 +4,11 @@
 /// Generates the raw SUNDIALS bindings in lib/src/bindings/ from ffigen.yaml.
 ///
 /// Run with `dart run tool/ffigen.dart` instead of `dart run ffigen`: on top
-/// of the YAML configuration, this adds a doc comment to every binding which
-/// the SUNDIALS documentation describes. The vendored headers have next to no
+/// of the YAML configuration, this annotates every function with
+/// `@RecordUse()` so that hook/link.dart only keeps the functions an
+/// application uses, generates recorded getters for the addresses of the
+/// functions that release SUNDIALS objects (for `NativeFinalizer`s), and adds
+/// a doc comment to every binding which the SUNDIALS documentation describes. The vendored headers have next to no
 /// comments, so the summaries and links come from the Sphinx inventory
 /// (`objects.inv`) and the pages of the SUNDIALS documentation of the version
 /// in third_party/headers/sundials/sundials_config.h. The pages are cached in
@@ -19,6 +22,12 @@ import 'package:ffigen/ffigen.dart';
 import 'package:logging/logging.dart';
 
 const _bindingsPath = 'lib/src/bindings/sundials_bindings.g.dart';
+const _recordUseMappingPath =
+    'lib/src/bindings/sundials_record_use_mapping.g.dart';
+
+/// The functions which release SUNDIALS objects, and so need a recorded
+/// address getter for a `NativeFinalizer`.
+const _finalizers = {'N_VDestroy', 'SUNMatDestroy'};
 
 Future<void> main() async {
   final packageRoot = Platform.script.resolve('../');
@@ -39,6 +48,10 @@ Future<void> main() async {
     input: config.input,
     output: Output(
       dart: DartOutput(path: bindings.uri),
+      // Maps the Dart names of the functions to their symbols, for the link
+      // hook.
+      // ignore: experimental_member_use
+      recordUseMapping: packageRoot.resolve(_recordUseMappingPath),
       symbolFile: config.output.symbolFile,
       commentType: config.output.commentType,
       preamble: config.output.preamble,
@@ -46,10 +59,23 @@ Future<void> main() async {
       style: config.output.style,
     ),
     importType: config.importType,
-    visitors: config.visitors,
+    visitors: [
+      ...config.visitors,
+      Visitor(
+        func: (node) {
+          // Lets the link hook keep only the functions an application uses.
+          node.recordUse = true;
+          if (_finalizers.contains(node.originalName)) {
+            node.exposeSymbolAddress = true;
+          }
+        },
+      ),
+    ],
     // ignore: deprecated_member_use
     libclangDylib: config.libclangDylib,
   ).generate(logger: logger);
+
+  _recordAddressUses(bindings);
 
   final version = _sundialsVersion(packageRoot);
   final docs = await SundialsDocs.load(
@@ -78,6 +104,58 @@ Future<void> main() async {
   stdout.writeln(
     'Generated $_bindingsPath, with doc comments for $documented of $total '
     'declarations.',
+  );
+}
+
+/// Moves the `addresses` getters into the public extension type
+/// `SundialsSymbolAddresses` and annotates them with `@RecordUse()`, so that
+/// the link hook keeps the functions whose addresses are used.
+///
+/// `Native.addressOf` is not recorded as a use of the function, and ffigen
+/// generates the getters as instance members of a private class, which can't
+/// be recorded.
+void _recordAddressUses(File bindings) {
+  const classHeader =
+      'const addresses = _SymbolAddresses();\n'
+      '\n'
+      'class _SymbolAddresses {\n'
+      '  const _SymbolAddresses();\n';
+  final source = bindings.readAsStringSync();
+  final start = source.indexOf(classHeader);
+  final end = source.indexOf('\n}\n', start);
+  if (start < 0 || end < 0) {
+    throw StateError('Could not find _SymbolAddresses in ${bindings.path}.');
+  }
+
+  final getters = source.substring(start + classHeader.length, end + 1);
+  final annotated = getters.replaceAllMapped(
+    RegExp(r'^  (?=ffi\.Pointer<)((?:.|\n)*?) get (\w+) =>', multiLine: true),
+    (m) =>
+        '  /// The address of [${m[2]}], for a `NativeFinalizer`.\n'
+        '  @meta.RecordUse()\n'
+        '  ${m[1]} get ${m[2]} =>',
+  );
+  final getterCount = RegExp(r'\bget \w+ =>').allMatches(getters).length;
+  final annotationCount = '@meta.RecordUse'.allMatches(annotated).length;
+  if (getterCount != _finalizers.length || getterCount != annotationCount) {
+    throw StateError(
+      'Annotated $annotationCount of $getterCount address getters.',
+    );
+  }
+
+  bindings.writeAsStringSync(
+    '${source.substring(0, start)}'
+    '/// The addresses of the functions releasing SUNDIALS objects, for\n'
+    '/// `NativeFinalizer`s.\n'
+    '///\n'
+    '/// Use these instead of `Native.addressOf`, which is not recorded as a\n'
+    '/// use of the function, so the link hook would drop it.\n'
+    'const sundialsAddresses = SundialsSymbolAddresses._(null);\n'
+    '\n'
+    '/// The type of [sundialsAddresses].\n'
+    'extension type const SundialsSymbolAddresses._(Null _) {\n'
+    '$annotated'
+    '${source.substring(end + 1)}',
   );
 }
 
