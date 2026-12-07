@@ -25,7 +25,7 @@ from the SUNDIALS version that `artifacts-build.yml` pins.
 
 ## Updates and releases
 
-1. Every Monday, `upstream-update.yml` checks for a new SUNDIALS release. If
+1. Every day, `upstream-update.yml` checks for a new SUNDIALS release. If
    there is one, it opens a pull request which updates the pinned tarball
    (version and SHA-256) and the changelog.
 2. Once that is merged, `artifacts-build.yml` publishes the new libraries and
@@ -46,6 +46,8 @@ To release other changes, run `release.yml` by hand.
 - The `PR_TOKEN` repository secret holds a token with contents,
   pull-requests, and workflows write access. Pull requests created with the
   default `GITHUB_TOKEN` do not trigger CI and cannot be auto-merged, and the
-  update pull request edits a workflow file.
+  update pull request edits a workflow file. With actions write access too,
+  `rerun-cancelled.yml` re-runs jobs with it, which the release job of
+  `artifacts-build.yml` needs to create the release.
 - Automated publishing is enabled on the pub.dev admin page of
   `sundials_solvers`, for this repository and the tag pattern `v{{version}}`.
