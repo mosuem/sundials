@@ -1,3 +1,7 @@
+## 0.1.2-wip
+
+- Move `path` to `dev_dependencies`, as only the tests and tools use it.
+
 ## 0.1.1
 
 - Rewrite the README and move contributor and release docs to CONTRIBUTING.md and RELEASING.md.
