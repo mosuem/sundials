@@ -21,7 +21,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Read pinned SUNDIALS version
         id: sundials
@@ -51,7 +51,7 @@ jobs:
 
       - name: Cache built SUNDIALS library
         id: cache-sundials
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/sundials-lib
           key: ${{ runner.os }}-${{ runner.arch }}-sundials-${{ steps.sundials.outputs.version }}-${{ steps.sundials.outputs.sha256 }}-${{ hashFiles('.github/scripts/**') }}
@@ -79,7 +79,7 @@ jobs:
           tail -n 8 pubspec.yaml
 
       - name: Setup Python for the reference oracle
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -115,7 +115,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 

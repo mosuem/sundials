@@ -58,7 +58,7 @@ jobs:
     outputs:
       native: ${{ steps.diff.outputs.native }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -101,7 +101,7 @@ jobs:
             lib_out: libsundials-linux-arm64.so
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download and verify SUNDIALS sources
         run: bash .github/scripts/fetch_sundials.sh sundials-src
@@ -138,7 +138,7 @@ jobs:
           ./smoke_test "$PWD/static-check/libsundials.so"
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target_key }}
           path: artifacts/*
@@ -167,7 +167,7 @@ jobs:
       MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment_target }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download and verify SUNDIALS sources
         run: bash .github/scripts/fetch_sundials.sh sundials-src
@@ -203,7 +203,7 @@ jobs:
           ./smoke_test "$PWD/static-check/libsundials.dylib"
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target_key }}
           path: artifacts/*
@@ -247,7 +247,7 @@ jobs:
             lib_out: libsundials-ios-x64-sim.dylib
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download and verify SUNDIALS sources
         run: bash .github/scripts/fetch_sundials.sh sundials-src
@@ -306,7 +306,7 @@ jobs:
           xcrun simctl shutdown "${UDID}" || true
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target_key }}
           path: artifacts/*
@@ -333,7 +333,7 @@ jobs:
             lib_out: libsundials-android-x64.so
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
@@ -386,7 +386,7 @@ jobs:
             bash .github/scripts/check_artifacts.sh elf static-check/libsundials.so
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target_key }}
           path: artifacts/*
@@ -416,7 +416,7 @@ jobs:
         shell: bash
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup MSVC developer environment
         uses: ilammy/msvc-dev-cmd@v1
@@ -468,7 +468,7 @@ jobs:
           ./smoke_test.exe static-check/sundials.dll
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target_key }}
           path: artifacts/*
@@ -502,12 +502,12 @@ jobs:
         shell: bash
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: sundials
 
       - name: Download ${{ matrix.target_key }} artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ matrix.target_key }}
           path: prebuilt
@@ -557,10 +557,10 @@ jobs:
     needs: [build-linux, build-macos, build-ios, build-android, build-windows, dart-smoke]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           # Only the per-target libraries: a re-run also sees the artifacts
           # uploaded by earlier attempts of this run.
@@ -642,7 +642,7 @@ jobs:
           cat hashes.generated.dart
 
       - name: Upload generated hashes.dart
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hashes-dart
           path: hashes.generated.dart
@@ -710,7 +710,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
@@ -739,7 +739,7 @@ jobs:
 
       - name: Create pull request
         id: create-pr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.PR_TOKEN || github.token }}
           base: main

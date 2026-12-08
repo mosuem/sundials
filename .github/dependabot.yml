@@ -1,0 +1,14 @@
+# Keeps the GitHub Actions used by the workflows up to date, with one weekly
+# pull request for all of them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+    groups:
+      github-actions:
+        patterns:
+          - '*'

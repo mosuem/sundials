@@ -35,7 +35,7 @@ jobs:
     env:
       HAS_PR_TOKEN: ${{ secrets.PR_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -57,7 +57,7 @@ jobs:
       - name: Create pull request
         id: create-pr
         if: steps.version.outputs.release != ''
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.PR_TOKEN || github.token }}
           base: main
@@ -90,7 +90,7 @@ jobs:
     env:
       HAS_PR_TOKEN: ${{ secrets.PR_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_PR_TOKEN == 'true'
         with:
           token: ${{ secrets.PR_TOKEN }}
