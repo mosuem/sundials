@@ -1,3 +1,7 @@
+## 0.1.4-wip
+
+- Use the prebuilt libraries of `binaries-7.9.0-20261208-2eb47633bf40`.
+
 ## 0.1.3
 
 - Add forward sensitivity analysis to `CvodeSolver` and `solveOde` with the new `ForwardSensitivity` (CVODES). The sensitivities are in `OdeSolution.sensitivities` and `CvodeSolver.getSensitivities()`, computed from finite differences or an analytical sensitivity right-hand side. So far, they were only reachable through the raw bindings, even though 0.1.0 listed them.
