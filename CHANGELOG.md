@@ -1,3 +1,7 @@
+## 0.1.3-wip
+
+- Add forward sensitivity analysis to `CvodeSolver` and `solveOde` with the new `ForwardSensitivity` (CVODES). The sensitivities are in `OdeSolution.sensitivities` and `CvodeSolver.getSensitivities()`, computed from finite differences or an analytical sensitivity right-hand side. So far, they were only reachable through the raw bindings, even though 0.1.0 listed them.
+
 ## 0.1.2
 
 - Move `path` to `dev_dependencies`, as only the tests and tools use it.
