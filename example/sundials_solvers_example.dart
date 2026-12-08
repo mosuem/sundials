@@ -45,7 +45,38 @@ void main() {
     throw StateError('Expected Van der Pol zero-crossing root event.');
   }
 
-  // 3. ARKODE (IMEX): Stiff linear decay + non-stiff harmonic forcing.
+  // 3. CVODES forward sensitivity: how the solution of the logistic equation
+  //    y' = r * y * (1 - y / K) depends on the growth rate r and the capacity
+  //    K. The right-hand side reads the parameters from the sensitivity, so
+  //    that CVODES can perturb them.
+  final sensitivity = ForwardSensitivity(parameters: [0.8, 10.0]);
+  final p = sensitivity.parameters;
+  final logistic = solveOde(
+    t0: 0.0,
+    y0: [1.0],
+    tEval: [5.0],
+    rhs: (t, y, ydot) {
+      ydot[0] = p[0] * y[0] * (1.0 - y[0] / p[1]);
+    },
+    rtol: 1e-8,
+    atol: 1e-10,
+    sensitivity: sensitivity,
+  );
+  // Exact: y = K / (1 + (K - 1) * exp(-r t)) for y(0) = 1.
+  final e = math.exp(-0.8 * 5.0);
+  final denominator = 1.0 + 9.0 * e;
+  final exactDr = 10.0 * 9.0 * 5.0 * e / (denominator * denominator);
+  final exactDk = (denominator - 10.0 * e) / (denominator * denominator);
+  final [dr, dk] = logistic.sensitivities!.last;
+  print(
+    'CVODES sensitivities at t = 5: dy/dr = ${dr[0].toStringAsFixed(6)}, '
+    'dy/dK = ${dk[0].toStringAsFixed(6)}',
+  );
+  if ((dr[0] - exactDr).abs() > 1e-5 || (dk[0] - exactDk).abs() > 1e-5) {
+    throw StateError('CVODES sensitivity check failed.');
+  }
+
+  // 4. ARKODE (IMEX): Stiff linear decay + non-stiff harmonic forcing.
   //    y' = -50 * y + cos(t),  y(0) = 1
   const lambda = 50.0;
   final ark = solveArkode(
@@ -76,7 +107,7 @@ void main() {
     throw StateError('ARKODE IMEX error too large: $arkErr');
   }
 
-  // 4. IDA (DAE with consistent IC calculation): Robertson chemical kinetics.
+  // 5. IDA (DAE with consistent IC calculation): Robertson chemical kinetics.
   //    y0' = -0.04*y0 + 1e4*y1*y2
   //    y1' =  0.04*y0 - 1e4*y1*y2 - 3e7*y1^2
   //    0   =  y0 + y1 + y2 - 1  (algebraic conservation constraint)
@@ -107,7 +138,7 @@ void main() {
     throw StateError('IDA Robertson solution mismatch: y=$yRob');
   }
 
-  // 5. KINSOL (line-search Newton): 2D nonlinear system.
+  // 6. KINSOL (line-search Newton): 2D nonlinear system.
   //    u0^2 + u1^2 - 4 = 0
   //    u0 - u1^2       = 0
   final kin = solveNonlinear(

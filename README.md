@@ -22,6 +22,9 @@ install needed.
   nonlinear solvers with Anderson acceleration).
 - Dense, banded, and matrix-free Krylov linear solvers (SPGMR, SPFGMR, SPBCGS,
   and SPTFQMR), with optional analytical Jacobian and rootfinding callbacks.
+- Forward sensitivity analysis with CVODES (`ForwardSensitivity`), for the
+  derivatives of the solution with respect to the parameters of the model,
+  from finite differences or an analytical sensitivity right-hand side.
 - One-shot helpers such as `solveOde` and `solveNonlinear`, plus reusable
   solver instances (`CvodeSolver`, `ArkodeSolver`, `IdaSolver`,
   `KinsolSolver`) with zero-copy `Float64List` views over native `N_Vector`
@@ -64,7 +67,8 @@ step repeatedly or re-solve with different initial conditions, keep a
 `reInit(...)`, and call `dispose()` when done.
 
 [`example/sundials_solvers_example.dart`](example/sundials_solvers_example.dart)
-has a longer tour covering CVODE, ARKODE IMEX, IDA, and KINSOL, and the
+has a longer tour covering CVODE, CVODES sensitivities, ARKODE IMEX, IDA, and
+KINSOL, and the
 [API reference](https://pub.dev/documentation/sundials_solvers/latest/) covers
 everything else.
 

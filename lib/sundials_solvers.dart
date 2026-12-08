@@ -15,4 +15,5 @@ export 'src/ida.dart';
 export 'src/kinsol.dart';
 export 'src/linear_solver.dart' hide createNativeLinearSolver;
 export 'src/matrix.dart';
+export 'src/sensitivity.dart';
 export 'src/vector.dart';

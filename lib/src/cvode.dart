@@ -12,6 +12,7 @@ import 'context.dart';
 import 'exceptions.dart';
 import 'linear_solver.dart';
 import 'matrix.dart';
+import 'sensitivity.dart';
 import 'vector.dart';
 
 /// Right-hand-side callback $y' = f(t, y)$ for ODE solvers (CVODE / ARKODE).
@@ -127,6 +128,7 @@ final class OdeSolution {
     required this.y,
     required this.events,
     required this.stats,
+    this.sensitivities,
   });
 
   /// Output time points.
@@ -134,6 +136,12 @@ final class OdeSolution {
 
   /// State vector snapshots corresponding to [t].
   final List<Float64List> y;
+
+  /// The sensitivities corresponding to [t], with [ForwardSensitivity], or
+  /// `null` without.
+  ///
+  /// `sensitivities[k][i][j]` is $\partial y_j / \partial p_i$ at `t[k]`.
+  final List<List<Float64List>>? sensitivities;
 
   /// Rootfinding events encountered during integration.
   final List<OdeEvent> events;
@@ -170,6 +178,20 @@ typedef _NativeCvJacFn =
       raw.N_Vector tmp3,
     );
 
+typedef _NativeCvSensRhs1Fn =
+    ffi.Int Function(
+      ffi.Int ns,
+      raw.sunrealtype t,
+      raw.N_Vector y,
+      raw.N_Vector ydot,
+      ffi.Int iS,
+      raw.N_Vector yS,
+      raw.N_Vector ySdot,
+      ffi.Pointer<ffi.Void> userData,
+      raw.N_Vector tmp1,
+      raw.N_Vector tmp2,
+    );
+
 final class _CvodeResources {
   _CvodeResources({
     required this.context,
@@ -188,6 +210,12 @@ final class _CvodeResources {
   ffi.NativeCallable<_NativeCvRhsFn>? rhsCallable;
   ffi.NativeCallable<_NativeCvRootFn>? rootCallable;
   ffi.NativeCallable<_NativeCvJacFn>? jacCallable;
+  ffi.NativeCallable<_NativeCvSensRhs1Fn>? sensRhsCallable;
+
+  /// Keeps the native parameters alive, which CVODES points to.
+  ForwardSensitivity? sensitivity;
+  ffi.Pointer<raw.N_Vector> sensVectors = ffi.nullptr;
+  int sensCount = 0;
 
   Object? pendingError;
   StackTrace? pendingStackTrace;
@@ -224,6 +252,10 @@ final class _CvodeResources {
       raw.SUNMatDestroy(matrix);
       matrix = ffi.nullptr;
     }
+    if (sensVectors != ffi.nullptr) {
+      raw.N_VDestroyVectorArray(sensVectors, sensCount);
+      sensVectors = ffi.nullptr;
+    }
     if (yVec != ffi.nullptr) {
       raw.N_VDestroy(yVec);
       yVec = ffi.nullptr;
@@ -234,6 +266,9 @@ final class _CvodeResources {
     rootCallable = null;
     jacCallable?.close();
     jacCallable = null;
+    sensRhsCallable?.close();
+    sensRhsCallable = null;
+    sensitivity = null;
     if (ownsContext) {
       context.dispose();
     }
@@ -242,7 +277,8 @@ final class _CvodeResources {
 
 /// High-level CVODE/CVODES ODE initial-value problem solver supporting stiff
 /// BDF and non-stiff Adams-Moulton methods, direct and Krylov linear solvers,
-/// analytical dense/banded Jacobians, constraints, and rootfinding.
+/// analytical dense/banded Jacobians, constraints, rootfinding, and forward
+/// sensitivity analysis ([ForwardSensitivity]).
 final class CvodeSolver implements ffi.Finalizable {
   /// Creates and initializes a [CvodeSolver] at initial time [t0] and state
   /// [y0] for the ODE system $y' = \text{rhs}(t, y)$.
@@ -265,6 +301,7 @@ final class CvodeSolver implements ffi.Finalizable {
     double? minStep,
     double? maxStep,
     Float64List? constraints,
+    ForwardSensitivity? sensitivity,
     SundialsContext? context,
   }) {
     if (!t0.isFinite) {
@@ -333,6 +370,8 @@ final class CvodeSolver implements ffi.Finalizable {
         'Expected length $n, got ${constraints.length}.',
       );
     }
+
+    sensitivity?.checkStateLength(n);
 
     final ownsContext = context == null;
     final ctx = context ?? SundialsContext();
@@ -577,6 +616,10 @@ final class CvodeSolver implements ffi.Finalizable {
         }
       }
 
+      if (sensitivity != null) {
+        _initSensitivity(resources, sensitivity, mem, n);
+      }
+
       return CvodeSolver._(
         resources,
         length: n,
@@ -587,6 +630,113 @@ final class CvodeSolver implements ffi.Finalizable {
       resources.dispose();
       rethrow;
     }
+  }
+
+  static int _sensitivityMethodCode(SensitivityMethod method) =>
+      switch (method) {
+        SensitivityMethod.simultaneous => raw.CV_SIMULTANEOUS,
+        SensitivityMethod.staggered => raw.CV_STAGGERED,
+      };
+
+  static void _initSensitivity(
+    _CvodeResources resources,
+    ForwardSensitivity sensitivity,
+    ffi.Pointer<ffi.Void> mem,
+    int n,
+  ) {
+    final ctx = resources.context;
+    final ns = sensitivity.count;
+    resources.sensitivity = sensitivity;
+    final yS = raw.N_VCloneVectorArray(ns, resources.yVec);
+    if (yS == ffi.nullptr) {
+      throw SundialsException(
+        solver: 'CVODES',
+        operation: 'N_VCloneVectorArray',
+        code: raw.SUNErrCode_.SUN_ERR_MEM_FAIL,
+        message: 'Failed to allocate the sensitivity vectors.',
+        detail: ctx.lastErrorMessage,
+      );
+    }
+    resources.sensVectors = yS;
+    resources.sensCount = ns;
+    for (var i = 0; i < ns; i++) {
+      sensitivity.initialSensitivity(
+        i,
+        raw.N_VGetArrayPointer(yS[i]).asTypedList(n),
+      );
+    }
+
+    final ism = _sensitivityMethodCode(sensitivity.method);
+    final sensRhs = sensitivity.rhs;
+    if (sensRhs != null) {
+      final callable = ffi.NativeCallable<_NativeCvSensRhs1Fn>.isolateLocal((
+        int ns,
+        double t,
+        raw.N_Vector y,
+        raw.N_Vector ydot,
+        int iS,
+        raw.N_Vector yS,
+        raw.N_Vector ySdot,
+        ffi.Pointer<ffi.Void> userData,
+        raw.N_Vector tmp1,
+        raw.N_Vector tmp2,
+      ) {
+        try {
+          sensRhs(
+            t,
+            raw.N_VGetArrayPointer(y).asTypedList(n),
+            raw.N_VGetArrayPointer(ydot).asTypedList(n),
+            iS,
+            raw.N_VGetArrayPointer(yS).asTypedList(n),
+            raw.N_VGetArrayPointer(ySdot).asTypedList(n),
+          );
+          return 0;
+        } catch (error, stackTrace) {
+          resources.pendingError = error;
+          resources.pendingStackTrace = stackTrace;
+          return -1;
+        }
+      }, exceptionalReturn: -1);
+      resources.sensRhsCallable = callable;
+      checkSundialsCode(
+        raw.CVodeSensInit1(mem, ns, ism, callable.nativeFunction, yS),
+        solver: 'CVODES',
+        operation: 'CVodeSensInit1',
+        detail: ctx.lastErrorMessage,
+      );
+    } else {
+      checkSundialsCode(
+        raw.CVodeSensInit(mem, ns, ism, ffi.nullptr, yS),
+        solver: 'CVODES',
+        operation: 'CVodeSensInit',
+        detail: ctx.lastErrorMessage,
+      );
+    }
+
+    using((arena) {
+      // CVODES copies the scales, but keeps the pointer to the parameters,
+      // which the resources keep alive.
+      final scales = arena<raw.sunrealtype>(ns);
+      scales.asTypedList(ns).setAll(0, sensitivity.scales);
+      checkSundialsCode(
+        raw.CVodeSetSensParams(mem, sensitivity.pointer, scales, ffi.nullptr),
+        solver: 'CVODES',
+        operation: 'CVodeSetSensParams',
+        detail: ctx.lastErrorMessage,
+      );
+    });
+    checkSundialsCode(
+      raw.CVodeSensEEtolerances(mem),
+      solver: 'CVODES',
+      operation: 'CVodeSensEEtolerances',
+      detail: ctx.lastErrorMessage,
+    );
+    checkSundialsCode(
+      raw.CVodeSetSensErrCon(mem, sensitivity.errorControl ? 1 : 0),
+      solver: 'CVODES',
+      operation: 'CVodeSetSensErrCon',
+      detail: ctx.lastErrorMessage,
+    );
   }
 
   CvodeSolver._(
@@ -605,6 +755,9 @@ final class CvodeSolver implements ffi.Finalizable {
 
   final _CvodeResources _resources;
   final int _length;
+
+  /// Whether [step] was called since the creation or the last [reInit].
+  bool _stepped = false;
   final int _rootCount;
   double _currentT;
 
@@ -616,6 +769,48 @@ final class CvodeSolver implements ffi.Finalizable {
 
   /// Whether [dispose] has been called on this solver.
   bool get isDisposed => _resources.disposed;
+
+  /// The forward sensitivity analysis of this solver, if any.
+  ForwardSensitivity? get sensitivity => _resources.sensitivity;
+
+  /// Returns the sensitivities at [currentT], one list per parameter of
+  /// [sensitivity], where `[i][j]` is $\partial y_j / \partial p_i$.
+  ///
+  /// Throws a [StateError] if the solver was created without
+  /// [ForwardSensitivity].
+  List<Float64List> getSensitivities() {
+    _ensureNotDisposed();
+    if (_resources.sensitivity == null) {
+      throw StateError('CvodeSolver was created without ForwardSensitivity.');
+    }
+    final sensitivity = _resources.sensitivity!;
+    if (!_stepped) {
+      // CVodeGetSens does not return the initial sensitivities before the
+      // first step.
+      return [
+        for (var i = 0; i < sensitivity.count; i++)
+          _initialSensitivity(sensitivity, i),
+      ];
+    }
+    return using((arena) {
+      final tRet = arena<raw.sunrealtype>();
+      final yS = _resources.sensVectors;
+      checkSundialsCode(
+        raw.CVodeGetSens(_resources.memCell.value, tRet, yS),
+        solver: 'CVODES',
+        operation: 'CVodeGetSens',
+        detail: _resources.context.lastErrorMessage,
+      );
+      final result = [
+        for (var i = 0; i < _resources.sensCount; i++)
+          Float64List.fromList(
+            raw.N_VGetArrayPointer(yS[i]).asTypedList(_length),
+          ),
+      ];
+      keepAlive(this);
+      return result;
+    });
+  }
 
   /// Advances the ODE solution toward [tOut] using `CV_NORMAL`.
   ///
@@ -633,6 +828,7 @@ final class CvodeSolver implements ffi.Finalizable {
       final mem = _resources.memCell.value;
       final rc = raw.CVode(mem, tOut, _resources.yVec, tRetPtr, raw.CV_NORMAL);
       keepAlive(this);
+      _stepped = true;
       _resources.rethrowPendingErrorIfAny();
 
       if (rc == raw.CV_ROOT_RETURN) {
@@ -677,12 +873,16 @@ final class CvodeSolver implements ffi.Finalizable {
     final tOut = <double>[];
     final yOut = <Float64List>[];
     final events = <OdeEvent>[];
+    final sensOut = _resources.sensitivity == null
+        ? null
+        : <List<Float64List>>[];
 
     var stopped = false;
     for (final tTarget in tEval) {
       if (tTarget == _currentT) {
         tOut.add(_currentT);
         yOut.add(_copyCurrentY());
+        sensOut?.add(getSensitivities());
         continue;
       }
 
@@ -694,18 +894,21 @@ final class CvodeSolver implements ffi.Finalizable {
           if (stopOnRoot) {
             tOut.add(result.t);
             yOut.add(result.y);
+            sensOut?.add(getSensitivities());
             stopped = true;
             break;
           }
           if (result.t == tTarget) {
             tOut.add(result.t);
             yOut.add(result.y);
+            sensOut?.add(getSensitivities());
             break;
           }
           continue;
         }
         tOut.add(result.t);
         yOut.add(result.y);
+        sensOut?.add(getSensitivities());
         break;
       }
 
@@ -714,11 +917,19 @@ final class CvodeSolver implements ffi.Finalizable {
       }
     }
 
-    return OdeSolution(t: tOut, y: yOut, events: events, stats: getStats());
+    return OdeSolution(
+      t: tOut,
+      y: yOut,
+      events: events,
+      stats: getStats(),
+      sensitivities: sensOut,
+    );
   }
 
   /// Reinitializes the solver with a new initial time [t0] and state [y0]
   /// without reallocating native solver memory.
+  ///
+  /// With [sensitivity], the sensitivities restart from the initial ones.
   void reInit(double t0, List<double> y0) {
     _ensureNotDisposed();
     if (!t0.isFinite) {
@@ -741,7 +952,36 @@ final class CvodeSolver implements ffi.Finalizable {
       operation: 'CVodeReInit',
       detail: _resources.context.lastErrorMessage,
     );
+    final sensitivity = _resources.sensitivity;
+    if (sensitivity != null) {
+      final yS = _resources.sensVectors;
+      for (var i = 0; i < sensitivity.count; i++) {
+        sensitivity.initialSensitivity(
+          i,
+          raw.N_VGetArrayPointer(yS[i]).asTypedList(_length),
+        );
+      }
+      final sensRc = raw.CVodeSensReInit(
+        _resources.memCell.value,
+        _sensitivityMethodCode(sensitivity.method),
+        yS,
+      );
+      keepAlive(this);
+      checkSundialsCode(
+        sensRc,
+        solver: 'CVODES',
+        operation: 'CVodeSensReInit',
+        detail: _resources.context.lastErrorMessage,
+      );
+    }
     _currentT = t0;
+    _stepped = false;
+  }
+
+  Float64List _initialSensitivity(ForwardSensitivity sensitivity, int index) {
+    final initial = Float64List(_length);
+    sensitivity.initialSensitivity(index, initial);
+    return initial;
   }
 
   /// Queries cumulative CVODE solver statistics.
@@ -862,6 +1102,7 @@ OdeSolution solveOde({
   double? minStep,
   double? maxStep,
   Float64List? constraints,
+  ForwardSensitivity? sensitivity,
   SundialsContext? context,
 }) {
   final solver = CvodeSolver(
@@ -883,6 +1124,7 @@ OdeSolution solveOde({
     minStep: minStep,
     maxStep: maxStep,
     constraints: constraints,
+    sensitivity: sensitivity,
     context: context,
   );
   try {
