@@ -3,7 +3,7 @@ description: >-
   SUNDIALS for Dart - raw FFI bindings and an ODE, DAE, and nonlinear solver
   API (CVODES, ARKODE, IDAS, KINSOL), with the native library shipped as a
   native asset.
-version: 0.1.4-wip
+version: 0.1.4
 repository: https://github.com/mosuem/sundials
 topics:
   - ode
