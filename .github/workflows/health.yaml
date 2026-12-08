@@ -16,7 +16,7 @@ on:
 
 jobs:
   health:
-    uses: dart-lang/ecosystem/.github/workflows/health.yaml@089511113298a25fed9c0b9d05bda0e8a0bb18bf # main
+    uses: dart-lang/ecosystem/.github/workflows/health.yaml@aee1240714c2b46f7de66338b6b9ede6cb9d4540 # main
     with:
       checks: "changelog,breaking,publish,do-not-submit,leaking,unused-dependencies"
       fail_on: "changelog,breaking,publish,do-not-submit"
