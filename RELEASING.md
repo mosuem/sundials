@@ -58,8 +58,9 @@ To release other changes, run `release.yml` by hand.
 - The `PR_TOKEN` repository secret holds a token with contents,
   pull-requests, and workflows write access. Pull requests created with the
   default `GITHUB_TOKEN` do not trigger CI and cannot be auto-merged, and the
-  update pull request edits a workflow file. With actions write access too,
-  `rerun-cancelled.yml` re-runs jobs with it, which the release job of
-  `artifacts-build.yml` needs to create the release.
+  update pull request edits a workflow file. The release job of
+  `artifacts-build.yml` creates the release with it, as the default token
+  sometimes gets HTTP 403 there. With actions write access too,
+  `rerun-cancelled.yml` re-runs jobs with it.
 - Automated publishing is enabled on the pub.dev admin page of
   `sundials_solvers`, for this repository and the tag pattern `v{{version}}`.
