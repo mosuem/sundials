@@ -1,4 +1,4 @@
-# Daily (and on manual runs), updates the upstream SUNDIALS release that
+# Every six hours, after each push to main and on manual runs, updates the upstream SUNDIALS release that
 # artifacts-build.yml builds from to the latest one and opens a pull request.
 #
 # Modeled on the `refresh` job of package:boring (dart-lang/tools):
@@ -19,7 +19,11 @@ permissions:
 
 on:
   schedule:
-    - cron: '23 5 * * *' # Daily at 05:23 UTC, off the full hour
+    # GitHub drops scheduled runs often, so check several times a day and
+    # after each push to main as well.
+    - cron: '23 */6 * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
