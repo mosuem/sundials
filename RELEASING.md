@@ -37,9 +37,9 @@ from the SUNDIALS version that `artifacts-build.yml` pins.
 
 ## Updates and releases
 
-1. Every day, `upstream-update.yml` checks for a new SUNDIALS release. If
-   there is one, it opens a pull request which updates the pinned tarball
-   (version and SHA-256) and the changelog.
+1. Every six hours and after each push to `main`, `upstream-update.yml` checks
+   for a new SUNDIALS release. If there is one, it opens a pull request which
+   updates the pinned tarball (version and SHA-256) and the changelog.
 2. Once that is merged, `artifacts-build.yml` publishes the new libraries and
    opens the pin pull request.
 3. Once the pin pull request is merged, `release.yml` opens a pull request
